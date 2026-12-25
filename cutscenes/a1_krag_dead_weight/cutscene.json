@@ -1,0 +1,717 @@
+{
+  "id": "a1_krag_dead_weight",
+  "title": "Dead-Weight: Face to Face with Krag",
+  "mission": "a1_krag",
+  "phase": "Dead-Weight",
+  "queue": {
+    "order": 2,
+    "approved": "2026-12-23"
+  },
+  "style": {
+    "still": "Rich inked comic style: dark ink outlines of varying weight, painted shading with soft gradients and fine hatching, detailed worn textures, slightly muted colours, cinematic light, no halftone dots. No text, no borders, no logos.",
+    "motion": "Keep the inked comic look and the dark outlines constant in every frame. One continuous shot. Serious, tense drama. Faces stay restrained: mouths closed, nobody speaks, no grins, no teeth showing."
+  },
+  "batches": [
+    {
+      "name": "Look test",
+      "jobs": [
+        "3 still",
+        "2 still",
+        "5 still"
+      ],
+      "goal": "Find out whether Krag's face, the size difference and the anchor work, for the price of three pictures.",
+      "stop": "Show the user all three. Go on only if Krag matches his portrait, the patch is on the correct eye and the anchor looks like one real object. If shot 5 fails twice, fix its pose in `board/stage.py` before paying for a third try."
+    },
+    {
+      "name": "The other stills",
+      "jobs": [
+        "5 end still",
+        "4 still",
+        "6 still",
+        "7 still",
+        "8 still",
+        "1 still"
+      ],
+      "goal": "Finish every first and last frame. Shot 5's last frame is an edit of its first, so that one must be approved first.",
+      "stop": "Run `python3 tools/cutscene.py build a1_krag_dead_weight --animatic`. It now cuts the real stills together, and shots 1 and 8 are finished. Show the user, and settle every join here, where a fix costs 1.5 credits."
+    },
+    {
+      "name": "The meeting and the slam",
+      "jobs": [
+        "3 video",
+        "5 video",
+        "2 video"
+      ],
+      "goal": "The clips that carry the scene: Krag's face, the anchor coming down, and the first sight of him.",
+      "stop": "If Krag's face and the anchor hold up, the rest is safe to buy. If they drift, stop and rethink before spending more."
+    },
+    {
+      "name": "The rest",
+      "jobs": [
+        "6 video",
+        "7 video",
+        "4 video"
+      ],
+      "goal": "In order of need. If credits run out partway, use the free version named under each shot that is left.",
+      "stop": "Build the movie and review it before paying for any retake."
+    }
+  ],
+  "handoff": [
+    "Phase: mission `a1_krag`, \"Dead-Weight\". Add `\"movie\": \"a1_krag_dead_weight\"` to it in `campaign_content.json`.",
+    "The movie replaces the whole scene, and all four spoken lines are in it. After a movie the game still plays the phase's in-engine scene and `lines` (`CampaignScreens.ContinueAfterMovie`), so remove `\"cutscene\": \"a1_krag_dead_weight\"` and set `\"lines\": []`, or the meeting plays twice.",
+    "Move `Resources/Cutscenes/a1_krag_dead_weight.json` out of `Resources`, because `CutsceneTests` fail on a scene file no phase plays. Ask the user where to keep it. Don't delete it.",
+    "`script.md` is written from those lines, so they will drop out of it. Ask the user whether `gen_story_docs.py` should learn to print movie lines first.",
+    "Keep `\"boardOnly\": true`. The scene only happens if the player captured the Iron Maw.",
+    "The movie always shows the captain's default outfit, even if the player has bought another style.",
+    "The boss fight after it plays `leviathan_of_the_upper_winds`, and so does the end of the movie. Listen for a clumsy restart after the fade.",
+    "Run `python3 tools/gen_story_docs.py` in the Unity project, then `unity-clone-test --filter CutsceneTests`."
+  ],
+  "shots": [
+    {
+      "id": 1,
+      "name": "the Iron Maw",
+      "duration": 4,
+      "tier": "camera",
+      "camera": {
+        "zoom": [
+          1,
+          1.1
+        ]
+      },
+      "refs": [
+        "a1_krag_dead_weight/board/shot_01_start.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the layout, the poses and which side everyone is on. A huge scrap-built pirate airship, seen from the side, hangs in thick olive-green haze. Its balloon is a patchwork of rust-red and dirty cream panels with dark iron ribs. Its barge-like hull has two prows, both bristling with iron spikes, like an open jaw. One heavy, taut iron chain runs from between the prows down to the lower right and out of the picture. Thin dark battle smoke trails from the balloon to the upper left. Far below, the green cloud turns in a slow, wide whirlpool. No other ship and no people in the picture.",
+      "motion": "Slow push in on the ship. The smoke drifts up and to the left. The chain stays taut. The haze slides slowly past.",
+      "use_audio": false,
+      "check": [
+        "First frame: one ship only. The player's ship changes from player to player, so it must not appear",
+        "First frame: patchwork rust and cream balloon and a spiked double prow, like the game's Iron Maw",
+        "First frame: one chain, taut, leaving at the lower right",
+        "First frame: no lettering or flags with symbols"
+      ],
+      "fallback": "This shot is already free: the camera moves over the still. If the still fails too, use `board/shot_01_start.png` redrawn from the ship's icon, `T_Icon_Ship_IronMaw_HQ.png`.",
+      "board": {
+        "function": "Establish",
+        "size": "Extreme wide, 35mm",
+        "start": "The Iron Maw in the haze, chain running down out of frame.",
+        "end": "Closer. The ship fills more of the frame.",
+        "why": "We are pulled in, like everything else on that chain.",
+        "light": "Pale sun through green haze.",
+        "sound": "Wind, a hull creak, the chain taking the strain.",
+        "emotion": "Dread",
+        "gives": "His ship is a trap, and we are attached to it.",
+        "eye": "The spiked prow, then down the chain",
+        "details": [
+          "Taut chain",
+          "Battle smoke",
+          "The Undertow turning below"
+        ],
+        "join": {
+          "id": "in",
+          "type": "Fade up from black, 0.45 s",
+          "picture": "The deck fight with the winch crew has just ended. An outside view resets the place.",
+          "sound": "Wind rises with the picture.",
+          "watch": ""
+        },
+        "zoom": [
+          1,
+          1.1
+        ],
+        "turn": [
+          0.5,
+          0.4
+        ],
+        "arrows": [
+          [
+            "end",
+            "M640 640 V560",
+            "push in"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "name": "he was waiting",
+      "duration": 6,
+      "tier": "budget",
+      "refs": [
+        "a1_krag_dead_weight/board/shot_02_fix.png"
+      ],
+      "still": "This picture is nearly finished. Keep the big bearded man at the right, his anchor, the sky and the camera exactly as they are. The man at the left was pasted in. Blend him into the picture so it looks like one finished drawing, lit by the same green haze. We see only his back. He is turned away from us, towards the big man, and his face is hidden. Never turn him around. From behind we see shaggy dark brown hair, the knot and tails of a red headband, the back of a dark navy coat-shirt with sleeves rolled to the elbow, one brown leather strap running diagonally across his back, a wide brown belt with pouches, metal clips and a coil of rope, brown fingerless gloves and dark trousers. His right arm hangs at his side and that hand holds one curved cutlass with a brass hand guard, blade up. Keep his size, his build and his clothes. Behind him, finish the blurred parts of the rail and the deck so the rusted rail and the long planks run on cleanly to the left edge. Exactly two people. Both mouths are closed. The black patch stays over the big man's eye on the left-hand side of his face.",
+      "motion": "The camera drifts slowly forward past the captain's shoulder towards the big man. The big man stands planted and lets his head tilt slightly to one side, sizing him up. The anchor stays upright in his fist. The captain does not move. The crane hook sways a little. Haze drifts behind them.",
+      "use_audio": false,
+      "check": [
+        "First frame: exactly two people, the captain from behind at the left and Krag at the right",
+        "First frame: the captain has his back to us. The 23 December take turned him round",
+        "First frame: the captain matches `bible/characters/CaptainHeist.png`: tall and broad-shouldered, normal-sized head, shaggy dark hair, long navy coat-shirt, pouch belt, cuffed boots",
+        "First frame: the patch is over the eye on the LEFT of the picture",
+        "First frame: one anchor, on one shaft, in one fist",
+        "First frame: the captain wears the long navy coat-shirt, wide belt with pouches and red headband from the prologue movie",
+        "First frame: Krag's face and the anchor's head are above y=568 (the dialogue box covers everything below)",
+        "Clip: the captain never turns round",
+        "Clip: the anchor keeps its shape and stays in the same hand",
+        "Clip: Krag's mouth stays closed under the beard",
+        "First frame: the cutlass has a brass hand guard, as in shot 5"
+      ],
+      "fallback": "Free: change `tier` to `camera` with `\"camera\": {\"zoom\": [1, 1.1]}`. The drift forward carries the shot.",
+      "board": {
+        "function": "Meet him",
+        "size": "Wide, over the shoulder, 28mm",
+        "start": "The captain's back at left. Krag waiting at right with the anchor upright.",
+        "end": "Closer to Krag. The captain's shoulder fills the left edge.",
+        "why": "We walk up behind the captain and see what he sees.",
+        "light": "Green haze behind. Orange glow from the bay at right.",
+        "sound": "Wind and a low chain creak.",
+        "emotion": "Threat",
+        "gives": "He was waiting for us, and he is enormous.",
+        "eye": "The anchor, then Krag's face",
+        "details": [
+          "Swaying hook",
+          "Anchor taller than a man",
+          "Open bay behind him"
+        ],
+        "join": {
+          "id": "1>2",
+          "type": "Straight cut",
+          "picture": "Outside to on deck. The green haze and pale sun are in both.",
+          "sound": "The same wind runs under both.",
+          "watch": "If the haze is a different green, match it before animating."
+        },
+        "zoom": [
+          1,
+          1
+        ],
+        "turn": [
+          2.4,
+          1.2
+        ],
+        "arrows": [
+          [
+            "end",
+            "M420 600 L640 470",
+            "drift in"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "name": "Krag",
+      "duration": 6,
+      "tier": "budget",
+      "refs": [
+        "a1_krag_dead_weight/board/shot_03_start.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the layout, the poses and which side everyone is on. Close-up from slightly below of a huge pirate at the right of the picture. He keeps the same face, swept-back red hair, long braided red beard with metal rings, black eyepatch over the eye on the left of the picture, and spiked dark iron shoulder plates with crossed brown leather straps. Finish the shoulder at the left so it runs naturally out of the bottom of the picture. His one good eye looks to the left, at someone just out of frame. His mouth is closed, hard and calm. Behind him, softly out of focus, an iron crane post and the murky olive-green sky with a small pale sun. A dull orange glow lights him from the lower right.",
+      "motion": "He holds the stare to the left. His eye narrows slowly. His chest rises and falls with one heavy breath and the rings in his beard shift. The haze drifts behind him. Very slow push in. His mouth stays closed.",
+      "use_audio": false,
+      "check": [
+        "First frame: the face matches Krag's portrait: red hair, braided beard with rings, scowl",
+        "First frame: the patch is over the eye on the LEFT of the picture. If it swapped sides, reject it",
+        "First frame: his good eye looks LEFT, not at us",
+        "First frame: the shoulder at the left is whole, with no straight cut edge",
+        "Clip: the patch never moves or turns into an eye",
+        "Clip: his mouth stays closed, with no teeth",
+        "Clip: the beard rings and shoulder spikes keep their number and shape"
+      ],
+      "fallback": "Free: `camera` tier with `\"zoom\": [1, 1.1]`. A still stare suits him.",
+      "board": {
+        "function": "Introduce him",
+        "size": "Close-up, low angle, 85mm",
+        "start": "Krag at the right, staring left.",
+        "end": "Closer. His eye has narrowed.",
+        "why": "The camera looks up at him because the captain has to.",
+        "light": "Orange from below right. Pale green behind.",
+        "sound": "Krag's own sting, then wind.",
+        "emotion": "Menace",
+        "gives": "Nobody has ever got this far. He finds that interesting.",
+        "eye": "The patch, then the good eye",
+        "details": [
+          "One slow breath",
+          "Beard rings shifting",
+          "Eye narrowing"
+        ],
+        "join": {
+          "id": "2>3",
+          "type": "Straight cut",
+          "picture": "Krag is right of centre in both, so the eye stays put.",
+          "sound": "The sting lands on the cut.",
+          "watch": "He must look left, or the next cut won't read as an answer."
+        },
+        "zoom": [
+          1,
+          1
+        ],
+        "turn": [
+          2.6,
+          1
+        ],
+        "arrows": [
+          [
+            "start",
+            "M760 250 H560",
+            "looks left"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "name": "first time for everything",
+      "duration": 3.5,
+      "tier": "budget",
+      "refs": [
+        "a1_krag_dead_weight/board/shot_04_start.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the layout and the pose. Close-up of a rugged man in his thirties at the left of the picture, in profile, looking to the right and slightly upwards at someone taller just out of frame. He keeps the same face, strong jaw, stubble, shaggy dark brown hair falling over a red headband tied at the back, a dark navy coat-shirt with wide lapels open over a laced cream shirt, and one brown leather strap across his chest. His mouth is closed, with the faintest trace of a smirk at one corner. Behind him, softly out of focus, a big iron winch wound with pale rope, a rusted rail and the murky olive-green sky with a small pale sun.",
+      "motion": "He keeps his eyes up and to the right. One eyebrow lifts slightly and the corner of his closed mouth tightens into a small smirk. The ends of the headband stir in the wind. Camera locked.",
+      "use_audio": false,
+      "check": [
+        "First frame: the face and hair match `bible/characters/CaptainHeist.png`",
+        "First frame: he is at the left and looks RIGHT and slightly up",
+        "First frame: navy coat-shirt with wide lapels, laced cream shirt, one strap, red headband",
+        "Clip: the smirk stays small, with no teeth and no grin",
+        "Clip: his eyes never leave the right side"
+      ],
+      "fallback": "Free: `camera` tier with `\"zoom\": [1, 1.05]`. The smirk is already in the still.",
+      "board": {
+        "function": "Answer",
+        "size": "Close-up, 85mm",
+        "start": "The captain at left, looking up to the right.",
+        "end": "The same, with one eyebrow up and a small smirk.",
+        "why": "No move. He isn't giving ground.",
+        "light": "Pale green sky light. Shadow on the far cheek.",
+        "sound": "The end of the sting, then only wind.",
+        "emotion": "Nerve",
+        "gives": "He is outmatched and enjoying it.",
+        "eye": "His eyes, then the corner of his mouth",
+        "details": [
+          "Headband in the wind",
+          "One eyebrow",
+          "The winch he beat behind him"
+        ],
+        "join": {
+          "id": "3>4",
+          "type": "Straight cut",
+          "picture": "Krag right looking left, captain left looking right. They face each other across the cut.",
+          "sound": "The sting fades under his line.",
+          "watch": "The two eyelines must cross."
+        },
+        "zoom": [
+          1,
+          1.06
+        ],
+        "turn": [
+          1.4,
+          0.6
+        ],
+        "arrows": [
+          [
+            "end",
+            "M500 290 L690 230",
+            "looks up at him"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "name": "the anchor falls",
+      "duration": 3,
+      "tier": "budget",
+      "refs": [
+        "a1_krag_dead_weight/board/shot_05_fix.png"
+      ],
+      "still": "This picture is nearly finished. Keep the big bearded man at the right, his anchor, the sky and the camera exactly as they are. The man at the left was pasted in. Blend him into the picture so it looks like one finished drawing, lit by the same green haze. He is a tall, broad-shouldered man in his thirties, a full-grown adult with natural, realistic proportions and a normal-sized head. He keeps the same rugged face with a strong jaw and stubble, shaggy dark brown hair falling over a red headband tied at the back, a long dark navy coat-shirt with wide lapels and sleeves rolled to the elbow, open over a cream shirt, one brown leather strap across his chest, brown fingerless gloves, a wide brown belt with pouches, metal clips and a coil of rope, dark trousers and brown knee boots with folded cuffs. He stands in a wide, low fighting stance facing right, holding one curved cutlass with a brass hand guard up in front of him. Draw his legs and boots properly, both boots flat on the deck and pointing to the right. Keep his size, his face and his clothes. Exactly two people. The winch at the left, the rail and the crane post stay where they are. Both mouths are closed. The black patch stays over the big man's eye on the left-hand side of his face.",
+      "end_still": "Keep this exact picture: the same two men, clothes, deck, winch, rail, crane post, sky and camera. Change only the moment. The big man has brought the anchor down: he is bent forward with both feet planted, and the anchor's head is buried in smashed planks in the middle of the deck. Broken splinters and a low burst of dust fly up around it. The other man has jumped back to the left, close to the winch, on his feet in a low crouch, unhurt, cutlass still in his hand. The black patch stays over the big man's eye on the left-hand side of his face, and his mouth stays closed. Both men stay exactly the same size.",
+      "end_refs": [
+        "a1_krag_dead_weight/stills/shot_05.png"
+      ],
+      "motion": "The big man brings the anchor down in one huge swing to the left. The captain springs back to the left, clear of it. The anchor's head smashes into the deck between them and planks burst upwards in splinters and dust. The camera jolts once on the impact, then holds still.",
+      "use_audio": false,
+      "check": [
+        "First frame: the anchor is above Krag's head and all of it is in the picture",
+        "First frame: the captain matches `bible/characters/CaptainHeist.png`: tall and broad-shouldered, normal-sized head, shaggy dark hair, long navy coat-shirt, pouch belt, cuffed boots",
+        "First frame: exactly two people, the captain at the left and Krag at the right, with clear deck between them",
+        "First frame: Krag is about a head taller and twice as broad",
+        "Last frame: the anchor's head is in the broken deck between them, and touches nobody",
+        "Last frame: the captain is on his feet, further left, unhurt",
+        "Last frame: the winch, rail and crane post are where they were in the first frame",
+        "Clip: one swing, one impact, and nobody passes through anything",
+        "Clip: note when the anchor lands. The slam sound expects it 1.5 seconds in. Set `trim_start`, or move the cues",
+        "Last frame: the patch is on the LEFT side of Krag's face, and the captain is no smaller than in the first frame"
+      ],
+      "fallback": "About free: use both stills with the `camera` tier and `\"camera\": {\"zoom\": [1, 1.05], \"turn\": [1.45, 0.06]}`. It snaps from raised to landed on the slam sound, like a comic.",
+      "board": {
+        "function": "Strike",
+        "size": "Full shot, side on, 35mm",
+        "start": "Anchor at the top of its swing. The captain ready.",
+        "end": "Anchor buried in the deck. The captain clear, further left.",
+        "why": "Side on, so we can see exactly how close it was.",
+        "light": "Green haze. Orange from the bay at right.",
+        "sound": "Whoosh, then the slam. The battle music starts on the slam.",
+        "emotion": "Shock",
+        "gives": "One hit from that would end it.",
+        "eye": "The anchor's head, all the way down",
+        "details": [
+          "Splinters",
+          "Dust",
+          "The gap where he stood"
+        ],
+        "join": {
+          "id": "4>5",
+          "type": "Straight cut",
+          "picture": "From his smirk to the anchor already in the air: Krag's answer.",
+          "sound": "The whoosh starts just before the swing.",
+          "watch": "If the clip opens with a pause, trim it."
+        },
+        "zoom": [
+          1,
+          1
+        ],
+        "turn": [
+          1.45,
+          0.06
+        ],
+        "arrows": [
+          [
+            "start",
+            "M690 180 C560 260 520 420 540 560",
+            "anchor falls"
+          ],
+          [
+            "end",
+            "M420 470 H280",
+            "springs clear"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "name": "steel on iron",
+      "duration": 3.5,
+      "tier": "budget",
+      "refs": [
+        "a1_krag_dead_weight/board/shot_06_start.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the layout, the poses and which side everyone is on. Medium shot from the side, both men from the knees up, pressed close together. Exactly two people. At the left, a tall, broad-shouldered man in his thirties, a full-grown adult with natural, realistic proportions and a normal-sized head. He keeps the same rugged face with a strong jaw and stubble, shaggy dark brown hair falling over a red headband tied at the back, a long dark navy coat-shirt with wide lapels and sleeves rolled to the elbow, open over a cream shirt, one brown leather strap across his chest, brown fingerless gloves, a wide brown belt with pouches, metal clips and a coil of rope, dark trousers and brown knee boots with folded cuffs. He drives one curved cutlass with a brass hand guard forward and up. At the right, a huge, heavy-set pirate, a head taller than the other man, who keeps the same face, swept-back red hair, long braided red beard with metal rings, and a black eyepatch over the eye on the left of the picture, with spiked dark iron shoulder plates, crossed brown leather straps over a grey-green tunic, bare arms, a clawed iron gauntlet on the hand at the right, a brown leather apron, a wide brown belt, dark trousers and heavy iron-grey boots, blocks with the long leather-wrapped iron shaft of a ship's anchor, held upright between them. The blade is locked hard against the shaft and one bright burst of orange sparks flies from where they touch. The other man looks up at the big man. The big man looks down at him. Both mouths are closed. The deck of a scrap-built airship: rusted red-brown plates and dark planks, a low rusted rail, a tall iron crane post. Behind them a murky olive-green sky full of drifting haze, with a small pale sun. A dull orange glow comes from below at the lower right. The black patch covers the big man's eye on the left-hand side of his face, the side nearest the other man, even though he faces left. The other man is only about a head shorter than him.",
+      "motion": "They strain against each other, blade against shaft, sparks spitting where the metal grinds. The captain leans in and shoves. The blade scrapes along the shaft towards the big man's iron shoulder plate with a brighter burst of sparks, and the big man is forced half a step back to the right. Slight handheld shake.",
+      "use_audio": false,
+      "check": [
+        "First frame: one cutlass and one anchor shaft, touching at the sparks",
+        "First frame: the captain matches `bible/characters/CaptainHeist.png`: tall and broad-shouldered, normal-sized head, shaggy dark hair, long navy coat-shirt, pouch belt, cuffed boots",
+        "First frame: hands are whole and hold what they should",
+        "First frame: both faces match their portraits, with the patch on the LEFT of Krag's face",
+        "Clip: no blood and no broken armour. Krag looks unhurt when the fight starts",
+        "Clip: Krag is the one who gives ground",
+        "Clip: the blade never bends or passes through the shaft or anyone",
+        "First frame: the captain is a tall grown man about a head shorter than Krag, not half his size (shot 5's first take got this wrong)",
+        "First frame: outfits, anchor and deck match shots 2 and 5",
+        "First frame: the cutlass has a brass hand guard, as in shot 5"
+      ],
+      "fallback": "Free: `camera` tier with `\"zoom\": [1.02, 1.12]`. The still holds the clash, and the sound does the rest.",
+      "board": {
+        "function": "Turn",
+        "size": "Medium two-shot, 50mm",
+        "start": "Blade locked on the anchor shaft. First sparks.",
+        "end": "Bigger sparks. Krag pushed half a step back.",
+        "why": "Close and shaky: for the first time they are the same size.",
+        "light": "Sparks light both faces. Orange from below right.",
+        "sound": "Steel on iron, a long ringing scrape. Music.",
+        "emotion": "Defiance",
+        "gives": "He can be moved.",
+        "eye": "The sparks, then Krag's face",
+        "details": [
+          "Sparks",
+          "Blade grinding on iron",
+          "Half a step back"
+        ],
+        "join": {
+          "id": "5>6",
+          "type": "Straight cut",
+          "picture": "Dust and splinters to sparks. The captain has come back in at him. He is still at the left.",
+          "sound": "The clash starts 2 frames before the cut.",
+          "watch": "If it reads as a jump, add a 0.1 s `flash`."
+        },
+        "zoom": [
+          1,
+          1.05
+        ],
+        "turn": [
+          1.2,
+          0.3
+        ],
+        "arrows": [
+          [
+            "end",
+            "M560 420 H760",
+            "drives him back"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "name": "little bird",
+      "duration": 5,
+      "tier": "budget",
+      "refs": [
+        "a1_krag_dead_weight/board/shot_07_start.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the layout, the poses and which side everyone is on. Medium shot, from the thighs up, of a huge, heavy-set pirate who keeps the same face, swept-back red hair, long braided red beard with metal rings, and a black eyepatch over the eye on the left of the picture, with spiked dark iron shoulder plates, crossed brown leather straps over a grey-green tunic, bare arms, a clawed iron gauntlet on the hand at the right, a brown leather apron, a wide brown belt, dark trousers and heavy iron-grey boots. He stands right of centre and his good eye looks to the left, at someone out of frame. In his fist at the left he holds one ship's anchor upright on a long leather-wrapped iron shaft. His other arm, with the gauntlet, hangs open at his side. His mouth is closed, and his good eye is amused. The deck of a scrap-built airship: rusted red-brown plates and dark planks, a low rusted rail, a tall iron crane post. Two wooden crates by the rail at the left. Behind them a murky olive-green sky full of drifting haze, with a small pale sun. A dull orange glow comes from below at the lower right. No other people.",
+      "motion": "He gives one short, amused snort through his nose and his shoulders jolt once. Then the amusement drains away and his stare to the left goes cold. The clawed gauntlet closes slowly into a fist. The anchor stays upright. Slow push in. His mouth stays closed.",
+      "use_audio": false,
+      "check": [
+        "First frame: the patch is on the LEFT of the picture and he looks LEFT",
+        "First frame: one anchor in one fist, one gauntlet on the other hand",
+        "First frame: no fresh damage to the armour",
+        "Clip: his mouth stays closed. If he laughs with teeth, reject it",
+        "Clip: the gauntlet keeps its shape as it closes",
+        "Clip: he ends colder than he began",
+        "First frame: outfits, anchor and deck match shots 2 and 5"
+      ],
+      "fallback": "Free: `camera` tier with `\"zoom\": [1, 1.07]`. The line carries the change of mood.",
+      "board": {
+        "function": "Respect, then threat",
+        "size": "Medium, 50mm",
+        "start": "Krag upright again, amused.",
+        "end": "Closer. Amusement gone, gauntlet clenched.",
+        "why": "We close in as the joke dies.",
+        "light": "Orange from below right, stronger than before.",
+        "sound": "Music drops back under the line. The chain creaks.",
+        "emotion": "Menace",
+        "gives": "He likes the captain. It won't save him.",
+        "eye": "The good eye, then the gauntlet",
+        "details": [
+          "One snort",
+          "Gauntlet closing",
+          "The bay glowing behind him"
+        ],
+        "join": {
+          "id": "6>7",
+          "type": "Straight cut",
+          "picture": "Krag was pushed right, and he is still right of centre here.",
+          "sound": "Music carries through. The scrape rings out under the cut.",
+          "watch": "He must not look hurt."
+        },
+        "zoom": [
+          1,
+          1.06
+        ],
+        "turn": [
+          2.4,
+          0.8
+        ],
+        "arrows": [
+          [
+            "end",
+            "M900 560 L900 480",
+            "fist closes"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "name": "a long way down",
+      "duration": 3.5,
+      "tier": "camera",
+      "camera": {
+        "zoom": [
+          1.08,
+          1
+        ]
+      },
+      "refs": [
+        "a1_krag_dead_weight/board/shot_08_start.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the layout, the poses and which side everyone is on. Wide shot from high up, both men small in the picture. Exactly two people. At the left, a tall, broad-shouldered man in his thirties, a full-grown adult with natural, realistic proportions and a normal-sized head. He keeps the same rugged face with a strong jaw and stubble, shaggy dark brown hair falling over a red headband tied at the back, a long dark navy coat-shirt with wide lapels and sleeves rolled to the elbow, open over a cream shirt, one brown leather strap across his chest, brown fingerless gloves, a wide brown belt with pouches, metal clips and a coil of rope, dark trousers and brown knee boots with folded cuffs. He stands ready with one curved cutlass with a brass hand guard. Right of centre, facing him, a huge, heavy-set pirate, a head taller than the other man, who keeps the same face, swept-back red hair, long braided red beard with metal rings, and a black eyepatch over the eye on the left of the picture, with spiked dark iron shoulder plates, crossed brown leather straps over a grey-green tunic, bare arms, a clawed iron gauntlet on the hand at the right, a brown leather apron, a wide brown belt, dark trousers and heavy iron-grey boots, holds one ship's anchor on a long shaft. Bare deck lies between them. Close behind the big man, at the right, a wide square cargo bay stands open in the deck, edged with worn orange paint, and far below through it dark green cloud turns in a slow whirlpool with a dull orange glow. The deck of a scrap-built airship: rusted red-brown plates and dark planks, a low rusted rail, a tall iron crane post. At the far left, an iron winch wound with pale rope. Behind them a murky olive-green sky full of drifting haze, with a small pale sun. The black patch covers the big man's eye on the left-hand side of his face, the side nearest the other man, even though he faces left. The other man is only about a head shorter than him.",
+      "motion": "Slow pull back. The two men stand still, facing each other. Haze drifts across the deck.",
+      "use_audio": false,
+      "check": [
+        "First frame: exactly two people, the captain left, Krag right, both easy to tell apart at this size",
+        "First frame: the captain matches `bible/characters/CaptainHeist.png`: tall and broad-shouldered, normal-sized head, shaggy dark hair, long navy coat-shirt, pouch belt, cuffed boots",
+        "First frame: the open bay is behind Krag and clearly a drop, not a carpet or a table",
+        "First frame: the bay is mostly above y=568",
+        "First frame: the captain's whole body is inside the picture, away from the left edge",
+        "First frame: the captain is a tall grown man about a head shorter than Krag, not half his size (shot 5's first take got this wrong)",
+        "First frame: the patch is on the LEFT side of Krag's face",
+        "First frame: outfits, anchor and deck match shots 2 and 5",
+        "First frame: the cutlass has a brass hand guard, as in shot 5"
+      ],
+      "fallback": "This shot is already free: the camera moves over the still. If the still fails, use `board/shot_08_end.png` through the image model with a shorter prompt.",
+      "board": {
+        "function": "Promise",
+        "size": "Wide, high angle, 24mm",
+        "start": "The two men facing off, the open bay behind Krag.",
+        "end": "Wider. More of the drop in the picture.",
+        "why": "We back away to give them room, and to show the hole.",
+        "light": "Orange glow from the bay is the brightest thing.",
+        "sound": "Music at full. Distant thunder.",
+        "emotion": "Anticipation",
+        "gives": "The fight will end at that hole.",
+        "eye": "The two men, then the bay",
+        "details": [
+          "The open drop",
+          "Bare deck between them",
+          "Haze crossing"
+        ],
+        "join": {
+          "id": "7>8",
+          "type": "Straight cut",
+          "picture": "The glow at Krag's right turns out to be the open bay.",
+          "sound": "Music swells back up after his line.",
+          "watch": "Krag must stay right of the captain."
+        },
+        "zoom": [
+          1,
+          1
+        ],
+        "turn": [
+          0.5,
+          0.4
+        ],
+        "arrows": [
+          [
+            "end",
+            "M640 560 V640",
+            "pull back"
+          ]
+        ]
+      }
+    }
+  ],
+  "music": null,
+  "cues": [
+    {
+      "file": "audio/wind_long.wav",
+      "at": 0,
+      "gain_db": -13,
+      "seconds": 34.5,
+      "fade_in": 0.4,
+      "fade_out": 1
+    },
+    {
+      "file": "audio/HullCreak.wav",
+      "at": 0.9,
+      "gain_db": -23
+    },
+    {
+      "file": "audio/ChainTaut.wav",
+      "at": 2.2,
+      "gain_db": -24
+    },
+    {
+      "file": "audio/ChainTaut.wav",
+      "at": 8.6,
+      "gain_db": -20
+    },
+    {
+      "file": "audio/dead_weight_sting.wav",
+      "at": 9.92,
+      "gain_db": -10,
+      "fade_out": 0.8
+    },
+    {
+      "file": "audio/NearMiss.wav",
+      "at": 20.65,
+      "gain_db": -7
+    },
+    {
+      "file": "audio/slam_deck.wav",
+      "at": 20.95,
+      "gain_db": 5
+    },
+    {
+      "file": "audio/BodyFall.wav",
+      "at": 21.5,
+      "gain_db": -13
+    },
+    {
+      "file": "audio/leviathan_of_the_upper_winds_base_loop.wav",
+      "at": 21.0,
+      "gain_db": -7,
+      "seconds": 5.2,
+      "fade_in": 0.05,
+      "fade_out": 0.4
+    },
+    {
+      "file": "audio/clash.wav",
+      "at": 22.42,
+      "gain_db": 3
+    },
+    {
+      "file": "audio/RicochetPing.wav",
+      "at": 23.9,
+      "gain_db": -11
+    },
+    {
+      "file": "audio/leviathan_of_the_upper_winds_base_loop.wav",
+      "at": 25.8,
+      "start": 4.8,
+      "gain_db": -11,
+      "seconds": 5.3,
+      "fade_in": 0.4,
+      "fade_out": 0.3
+    },
+    {
+      "file": "audio/HullCreak.wav",
+      "at": 28.9,
+      "gain_db": -13
+    },
+    {
+      "file": "audio/leviathan_of_the_upper_winds_base_loop.wav",
+      "at": 30.8,
+      "start": 9.8,
+      "gain_db": -6,
+      "seconds": 3.7,
+      "fade_in": 0.3,
+      "fade_out": 1
+    },
+    {
+      "file": "audio/ThunderDistant.wav",
+      "at": 31.1,
+      "gain_db": -14
+    }
+  ],
+  "captions": [
+    {
+      "start": 4.6,
+      "end": 9.7,
+      "speaker": "Krag",
+      "text": "My winch crew didn't hold you. Good. I'd hate for this to be quick.",
+      "portrait": "Krag"
+    },
+    {
+      "start": 10.6,
+      "end": 15.8,
+      "speaker": "Krag",
+      "text": "Every ship in the Scrap-Winds comes up on my hook. No one has ever climbed up my line.",
+      "portrait": "Krag"
+    },
+    {
+      "start": 16.5,
+      "end": 19.2,
+      "speaker": "Captain",
+      "text": "First time for everything.",
+      "portrait": "Vane"
+    },
+    {
+      "start": 26.5,
+      "end": 30.8,
+      "speaker": "Krag",
+      "text": "Ha! You've got teeth, little bird. Let's see how long you keep them.",
+      "portrait": "Krag"
+    }
+  ],
+  "board_end": {
+    "id": "out",
+    "type": "Fade to black, 0.85 s",
+    "picture": "The two men and the open bay darken together. The boss fight opens in the same place, with the same two men on the same sides.",
+    "sound": "Music and wind fade with the picture. The fight starts the same song.",
+    "watch": ""
+  }
+}

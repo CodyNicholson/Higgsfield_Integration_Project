@@ -1,0 +1,42 @@
+{
+ "hall": {},
+ "hall_low": {},
+ "hall_left": {},
+ "hall_right": {},
+ "emperor": {
+  "Emperor": [
+   389.0,
+   392.4,
+   161.0
+  ]
+ },
+ "ascendant": {
+  "EmperorAscendant": [
+   385.0,
+   159.7,
+   152.6
+  ]
+ },
+ "emperor_low": {
+  "Emperor": [
+   601.9,
+   365.5,
+   199.1
+  ]
+ },
+ "ascendant_low": {
+  "EmperorAscendant": [
+   597.9,
+   117.8,
+   178.2
+  ]
+ },
+ "rachit_back": {
+  "Rachit": [
+   625.5,
+   217.1,
+   357.2
+  ]
+ },
+ "sun_throne": {}
+}

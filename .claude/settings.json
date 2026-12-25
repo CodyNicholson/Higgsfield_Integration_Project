@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "ask": [
+      "Bash(higgsfield generate create:*)",
+      "Bash(higgsfield generate workflow:*)",
+      "Bash(higgs generate create:*)",
+      "Bash(higgs generate workflow:*)",
+      "Bash(hf generate create:*)",
+      "Bash(hf generate workflow:*)"
+    ]
+  }
+}

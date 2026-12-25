@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+.env
+.claude/settings.local.json
+
+# Rebuilt by tools/cutscene.py. Stills, shots and audio stay visible to git: they cost credits and can't be regenerated.
+cutscenes/*/out/
+
+# Rebuilt by tools/storyboard.py
+cutscenes/*/board/*.mp4

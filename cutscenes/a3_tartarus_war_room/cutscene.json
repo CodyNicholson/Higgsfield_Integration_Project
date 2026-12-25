@@ -1,0 +1,1070 @@
+{
+  "id": "a3_tartarus_war_room",
+  "title": "The War Room: Cassian Lives",
+  "mission": "a3_tartarus",
+  "phase": "The War Room",
+  "queue": {
+    "order": 3,
+    "approved": "2026-12-23"
+  },
+  "style": {
+    "still": "Rich inked comic style: dark ink outlines of varying weight, painted shading with soft gradients and fine hatching, detailed worn textures, slightly muted colours, cinematic light, no halftone dots. No text, no borders, no logos.",
+    "motion": "Keep the inked comic look and the dark outlines constant in every frame. One continuous shot. Serious, tense drama. Faces stay restrained: mouths closed, nobody speaks, no grins, no teeth showing."
+  },
+  "batches": [
+    {
+      "name": "Look test",
+      "jobs": [
+        "2 end still",
+        "3 still",
+        "7 still"
+      ],
+      "goal": "Find out whether Cassian the Admiral, the captain facing left, and the chained crew all look right, for the price of three pictures.",
+      "stop": "Show the user all three. Go on only if Cassian matches his portrait with the scar on the correct eye, the captain matches the prologue movie, and the crew are three people who aren't smiling."
+    },
+    {
+      "name": "The other stills",
+      "jobs": [
+        "2 still",
+        "1 still",
+        "11 still",
+        "4 still",
+        "5 still",
+        "6 still",
+        "8 still",
+        "10 still",
+        "9 still",
+        "9 end still"
+      ],
+      "goal": "Finish every first and last frame. Five of these are edits of earlier pictures, so the rooms and faces match: 2 from its last frame, 11 from 1, 10 from 8, and 9's last from its first.",
+      "stop": "Run `python3 tools/cutscene.py build a3_tartarus_war_room --animatic`. Shots 5, 6 and 10 are then finished, because they are free camera moves. Show the user, and settle every join here, where a fix costs 1.5 credits."
+    },
+    {
+      "name": "The two reveals and the break",
+      "jobs": [
+        "2 video",
+        "9 video",
+        "8 video"
+      ],
+      "goal": "The clips that carry the scene: the chair turning, the coat opening, and the captain's face between them.",
+      "stop": "If Cassian's face holds in both reveals, the rest is safe to buy. If the chair or the coat melts, use the free versions named under those shots and don't pay again."
+    },
+    {
+      "name": "The rest",
+      "jobs": [
+        "7 video",
+        "11 video",
+        "4 video",
+        "3 video",
+        "1 video"
+      ],
+      "goal": "In order of need. If credits run out partway, use the free version named under each shot that is left.",
+      "stop": "Build the movie and review it before paying for any retake."
+    }
+  ],
+  "handoff": [
+    "Phase: mission `a3_tartarus`, \"The War Room\". Add `\"movie\": \"a3_tartarus_war_room\"` to it in `campaign_content.json`.",
+    "After a movie the game still plays the phase's in-engine scene and `lines` (`CampaignScreens.ContinueAfterMovie`), so remove `\"cutscene\": \"a3_tartarus_the_war_room\"` and set `\"lines\": []`, or the scene plays twice.",
+    "Move `Resources/Cutscenes/a3_tartarus_the_war_room.json` out of `Resources`, because `CutsceneTests` fail on a scene file no phase plays. Ask the user where to keep it. Don't delete it.",
+    "The movie leaves out three parts of the script's lines, listed in `brief.md`. Nothing later depends on them.",
+    "`script.md` is written from those lines, so they will drop out of it. Ask the user whether `gen_story_docs.py` should learn to print movie lines first.",
+    "The game's name card, \"GRAND ADMIRAL CASSIAN\", isn't in the movie. His name is on the dialogue box from his first line.",
+    "Cassian wears no hat here, as in his portrait. His 3D model wears a navy one. If that jars in the later fights, ask the user which to change.",
+    "The movie shows the captain in his prologue outfit. In Act 3 the game's default is the navy captain's coat, and the player may have picked another style, so the fights around the movie will look different.",
+    "This movie answers \"The Mutiny\", so it lands best if that one is in the game first.",
+    "Run `python3 tools/gen_story_docs.py` in the Unity project, then `unity-clone-test --filter CutsceneTests`."
+  ],
+  "shots": [
+    {
+      "id": 1,
+      "name": "the wrong prison",
+      "duration": 5,
+      "tier": "budget",
+      "refs": [
+        "a3_tartarus_war_room/board/shot_01_start.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the layout, the poses and which side everyone is on. Wide shot of a grand war room aboard an Imperial airship: tall amber glass panes glowing with lamplight along the back wall, dark walnut panels, brass chandelier, gold banner, crimson carpet with gold edging. We see only the back of a tall, broad-shouldered man with natural adult proportions at the right of the picture, from the thighs up. His face is hidden. Never turn him around. He has shaggy brown hair, a red headband tied at the back, a dark navy coat with rolled sleeves, one brown strap across his back, a wide belt with pouches and a coil of rope, and a curved cutlass with a brass hand guard held low in his right hand. He faces the far wall. In the middle of the room stands a long map table. Behind the table, a tall crimson leather chair with a gold top rail is turned AWAY from us, so we see only its plain back. One forearm rests on the arm of that chair: a white sleeve with a blue and gold cuff. Whoever sits there is hidden. An old crimson pirate tricorne with a white plume lies at the left end of the table, and a gold goblet at the right end. Nobody else is in the room.",
+      "motion": "The man at the right takes one slow step into the room and stops, with his back to us the whole time. His sword arm sinks a little. The hand on the chair arm lifts one finger and taps once. The lamplight wavers. Slow push in towards the chair.",
+      "use_audio": false,
+      "check": [
+        "First frame: the captain is seen from behind only, tall, with his cutlass and brass guard",
+        "First frame: the chair is turned away, and only a white and blue sleeve shows. If a face or hair shows, reject it: the next shot is the reveal",
+        "First frame: the crimson tricorne with the white plume is on the table",
+        "First frame: exactly one man standing, no guards",
+        "Clip: he never turns round",
+        "Clip: the chair stays turned away"
+      ],
+      "fallback": "Free: `camera` tier with `\"zoom\": [1, 1.08]`. The stillness suits an empty-looking room.",
+      "board": {
+        "function": "Establish",
+        "size": "Wide, 30mm",
+        "start": "The captain enters at the right, sword drawn. A chair faces away.",
+        "end": "Closer to the chair. He has stopped.",
+        "why": "We walk in with him and see what he sees: comfort, not a cell.",
+        "light": "Amber lamplight from the windows behind. The captain stands in shadow.",
+        "sound": "Engines through the floor, a low slow march.",
+        "emotion": "Unease",
+        "gives": "This is no prison. Someone is sitting there.",
+        "eye": "The captain, then the tricorne, then the hand",
+        "details": [
+          "Old crimson tricorne on the table",
+          "One tapping finger",
+          "Sword arm sinking"
+        ],
+        "join": {
+          "id": "in",
+          "type": "Fade up from black, 0.45 s",
+          "picture": "The cell-block fight has just ended in the dark. This room is warm and quiet.",
+          "sound": "The march rises with the picture.",
+          "watch": "Keep Cassian hidden."
+        },
+        "zoom": [
+          1,
+          1
+        ],
+        "turn": [
+          2.6,
+          1
+        ],
+        "arrows": [
+          [
+            "start",
+            "M905 300 H700",
+            "looks at the chair"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "name": "the chair turns",
+      "duration": 7,
+      "tier": "budget",
+      "refs": [
+        "a3_tartarus_war_room/stills/shot_02_end.png"
+      ],
+      "still": "Edit this image. It is a few seconds earlier: the chair is turned completely away from us, towards the windows, so we see only its tall, plain crimson leather back and gold top rail. The man is hidden behind it. Only one forearm can be seen, at the right edge of the chair: a white sleeve with a blue and gold cuff, his hand resting on the arm of the chair. No face, no hair, no epaulettes. Keep the table, the tricorne, the goblet, the windows, the light and the camera exactly the same.",
+      "end_refs": [
+        "a3_tartarus_war_room/board/shot_02_end.png"
+      ],
+      "end_still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the layout, the poses and which side everyone is on. Medium shot of a man about sixty sitting in a tall crimson leather chair with a gold top rail, behind a map table. He keeps the same face: slicked-back grey hair, short grey goatee, pale blue eyes, and one thin scar running down over the eye on the left of the picture. He wears the same white and blue admiral's coat with a high gold-trimmed blue collar, a polished gold neck plate, thick gold rope epaulettes and medals, and a deep crimson cape behind his shoulders. No hat. His shoulders and coat run naturally down behind the table. He looks to the right, at someone just out of frame, calm and faintly bored, mouth closed. An old crimson pirate tricorne with a white plume lies on the table at the left. A gold goblet stands on the table at the right. Tall amber glass panes glow behind him.",
+      "motion": "The tall chair swivels slowly and smoothly round until the man sitting in it faces us. He comes to rest and looks calmly past us to the right. He does not get up. His mouth stays closed. The table, the hat and the goblet do not move. Camera locked.",
+      "use_audio": false,
+      "check": [
+        "First frame: only the back of the chair and one sleeve. No head above the chair",
+        "First frame: table, hat and windows line up with the last frame. Flick between the two",
+        "Last frame: the face matches the CassianAdmiral portrait, with the scar over the eye on the LEFT of the picture",
+        "Last frame: no hat on his head, and one tricorne on the table",
+        "Last frame: white and blue coat, gold epaulettes, gold neck plate",
+        "Clip: the chair turns like furniture. It does not melt into a man",
+        "Clip: his face holds still once it arrives",
+        "Clip: he has turned round and settled by 2.5 seconds, before his first line"
+      ],
+      "fallback": "Free: `camera` tier with `\"turn\": [1.7, 0.15]`. It cuts from the chair's back to his face on the music sting, like a comic panel.",
+      "board": {
+        "function": "Reveal",
+        "size": "Medium, 45mm",
+        "start": "The back of the chair. A sleeve.",
+        "end": "Cassian, facing us, dressed as an Admiral.",
+        "why": "The camera doesn't help. He chooses when to show himself.",
+        "light": "Amber lamplight from the windows behind. It makes a halo behind him.",
+        "sound": "The chair creaks. A sting. His theme begins.",
+        "emotion": "Shock",
+        "gives": "The man we came to save was never a prisoner.",
+        "eye": "The sleeve, then his eyes, then the uniform",
+        "details": [
+          "Scar we know from the mutiny",
+          "Gold neck plate",
+          "His own old hat, thrown aside"
+        ],
+        "join": {
+          "id": "1>2",
+          "type": "Straight cut",
+          "picture": "The chair is in the middle of both frames.",
+          "sound": "The march carries on across the cut.",
+          "watch": "The sleeve must be the same."
+        },
+        "zoom": [
+          1,
+          1
+        ],
+        "turn": [
+          1.9,
+          0.25
+        ],
+        "arrows": [
+          [
+            "start",
+            "M700 250 C640 160 420 160 330 250",
+            "chair turns"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "name": "they told me",
+      "duration": 4,
+      "tier": "budget",
+      "refs": [
+        "a3_tartarus_war_room/board/shot_03_start.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the layout, the poses and which side everyone is on. Medium close-up of a man of about thirty at the right of the picture, turned to the left. He keeps the same face, stubble, shaggy dark brown hair and red headband knotted behind his head at the right, a dark navy coat with an open collar, a cream shirt and one brown leather strap across his chest. Finish his shoulders and coat so they run naturally out of the bottom of the picture. His eyes are fixed on someone out of frame at the left. His mouth is closed. Behind him, softly out of focus, a dark crimson padded wall and a gold banner. Cool blue light on him, with one edge of warm gold from the left.",
+      "motion": "He stares to the left and does not blink. His brow slowly loosens from anger into disbelief. He swallows once. His mouth stays closed. Very slow push in.",
+      "use_audio": false,
+      "check": [
+        "First frame: the face matches `bible/characters/CaptainHeist.png`",
+        "First frame: he faces LEFT, with the headband knot at the right",
+        "First frame: mouth closed, no teeth",
+        "First frame: his strap runs down from the shoulder at the left. If it swapped sides, he has been mirrored",
+        "Clip: the face doesn't drift",
+        "Clip: his mouth stays closed"
+      ],
+      "fallback": "Free: `camera` tier with `\"zoom\": [1, 1.06]`.",
+      "board": {
+        "function": "Reaction",
+        "size": "Medium close-up, 60mm",
+        "start": "The captain, right, staring left.",
+        "end": "A little closer. The anger has gone out of his face.",
+        "why": "We need his face before we hear another word from Cassian.",
+        "light": "Cool blue on the captain, one edge of gold from the left.",
+        "sound": "The theme holds one low note.",
+        "emotion": "Disbelief",
+        "gives": "He believed the story. He crossed three storm lanes for it.",
+        "eye": "His eyes",
+        "details": [
+          "One swallow",
+          "Brow loosening",
+          "Gold light on one cheek"
+        ],
+        "join": {
+          "id": "2>3",
+          "type": "Straight cut",
+          "picture": "Cassian looks right, the captain looks left. Their eyes meet across the cut.",
+          "sound": "The theme runs on.",
+          "watch": "Eye heights must match."
+        },
+        "zoom": [
+          1,
+          1
+        ],
+        "turn": [
+          2,
+          1
+        ],
+        "arrows": [
+          [
+            "start",
+            "M640 290 H440",
+            "looks left"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "name": "the emperor's table",
+      "duration": 10,
+      "tier": "budget",
+      "refs": [
+        "a3_tartarus_war_room/board/shot_04_start.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the layout, the poses and which side everyone is on. Medium shot from slightly below of a man about sixty standing at the left of the picture, waist up. He keeps the same face: slicked-back grey hair, short grey goatee, pale blue eyes, and one thin scar running down over the eye on the left of the picture. He wears the same white and blue admiral's coat with a high gold-trimmed blue collar, a polished gold neck plate, thick gold rope epaulettes and medals, and a deep crimson cape behind his shoulders. No hat. Finish his coat so it runs naturally out of the bottom of the picture. His arms hang at his sides, out of frame. He looks to the right, at someone just out of frame, mouth closed, chin a little raised. Behind him, tall amber glass panes and, at the right, the empty crimson chair. The old crimson tricorne with a white plume lies on the table at the lower right.",
+      "motion": "He takes one slow step towards us and to the right, and stops. He looks down at the old crimson hat for a moment, then back up to the right. His face does not change. The medals shift as he breathes. His mouth stays closed. Slow push in.",
+      "use_audio": false,
+      "check": [
+        "First frame: same face, scar and uniform as shot 2's last frame",
+        "First frame: his eyes look RIGHT",
+        "First frame: one tricorne, on the table, not on his head",
+        "First frame: both arms attached and no spare hands",
+        "Clip: the scar stays over the same eye",
+        "Clip: medals and epaulettes keep their number",
+        "Clip: his mouth stays closed through all three lines"
+      ],
+      "fallback": "Free: `camera` tier with `\"zoom\": [1, 1.12]`. If credits are short, cut this clip to 5 seconds and hold its last frame with the still.",
+      "board": {
+        "function": "Power",
+        "size": "Medium, low angle, 40mm",
+        "start": "Cassian stands over us at the left.",
+        "end": "A step closer. He has looked at his old hat and felt nothing.",
+        "why": "The low angle gives him the room.",
+        "light": "Amber lamplight from the windows behind.",
+        "sound": "His theme, quiet. A distant roll of thunder under his last line.",
+        "emotion": "Cold",
+        "gives": "He planned the mutiny. Morrow only obeyed.",
+        "eye": "His face, the hat, his face",
+        "details": [
+          "He lets \"was...\" hang for almost a second and a half",
+          "The look at the hat",
+          "Medals shifting",
+          "The empty chair behind him"
+        ],
+        "join": {
+          "id": "3>4",
+          "type": "Straight cut",
+          "picture": "The captain looks left, straight at where Cassian now stands.",
+          "sound": "The theme runs on.",
+          "watch": "He must be on the left."
+        },
+        "zoom": [
+          1,
+          1
+        ],
+        "turn": [
+          4.5,
+          2
+        ],
+        "arrows": [
+          [
+            "start",
+            "M470 380 L560 400",
+            "one step"
+          ],
+          [
+            "start",
+            "M560 300 L820 500",
+            "glances at the hat"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "name": "the others",
+      "duration": 3.5,
+      "tier": "camera",
+      "camera": {
+        "zoom": [
+          1,
+          1.1
+        ]
+      },
+      "refs": [
+        "a3_tartarus_war_room/board/shot_05_start.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the layout, the poses and which side everyone is on. Close-up of a man of about thirty at the right of the picture, turned to the left. He keeps the same face, stubble, shaggy dark brown hair and red headband knotted behind his head at the right, a dark navy coat with an open collar, a cream shirt and one brown leather strap across his chest. His eyes are fixed on someone out of frame at the left. His jaw is tight and his mouth is closed. Behind him, softly out of focus, a dark crimson padded wall. Cool blue light on him, with one edge of warm gold from the left.",
+      "motion": "Slow push in on his eyes.",
+      "use_audio": false,
+      "check": [
+        "First frame: same man, coat and light as shot 3, only closer",
+        "First frame: jaw tight, mouth closed, no teeth",
+        "First frame: he faces LEFT, with the headband knot at the right"
+      ],
+      "fallback": "Already free. If the still fails too, crop shot 3's still to 1.25 times its size.",
+      "board": {
+        "function": "Pressure",
+        "size": "Close-up, 85mm",
+        "start": "The captain, closer than before.",
+        "end": "Closer still.",
+        "why": "Each time we come back to him the camera is nearer. He is running out of room.",
+        "light": "Cool blue on the captain, one edge of gold from the left.",
+        "sound": "The theme thins out.",
+        "emotion": "Fear",
+        "gives": "He is afraid to hear the answer.",
+        "eye": "His eyes",
+        "details": [
+          "Tight jaw",
+          "Three names",
+          "Nothing moves but the camera"
+        ],
+        "join": {
+          "id": "4>5",
+          "type": "Straight cut",
+          "picture": "Same eyelines as before.",
+          "sound": "The theme runs on.",
+          "watch": ""
+        },
+        "zoom": [
+          1,
+          1
+        ],
+        "turn": [
+          1.7,
+          1
+        ],
+        "arrows": []
+      }
+    },
+    {
+      "id": 6,
+      "name": "dragged back up",
+      "duration": 8.5,
+      "tier": "camera",
+      "camera": {
+        "zoom": [
+          1,
+          1.12
+        ]
+      },
+      "refs": [
+        "a3_tartarus_war_room/board/shot_06_start.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the layout, the poses and which side everyone is on. Extreme wide shot at night, high above dark indigo clouds, with one small full moon at the upper left. In the middle hangs a large, badly damaged pirate airship: scorched and torn red and cream striped balloons, broken masts, a burnt dark wooden hull, nose tipped a little down. Above her, at the upper left and the upper right, two smaller Imperial warships, each with two white and navy striped balloons over a blue, white and gold hull. Exactly one taut iron chain runs from each warship down to the damaged ship. They are hauling her up out of the clouds. Exactly three ships. No people.",
+      "motion": "Slow push in on the damaged ship as she hangs in her chains.",
+      "use_audio": false,
+      "transition": {
+        "type": "dissolve",
+        "seconds": 0.5
+      },
+      "check": [
+        "First frame: exactly three ships, one wrecked and two whole",
+        "First frame: red and cream stripes, so players know her as the Gale",
+        "First frame: two chains, both taut, each joined to a ship at both ends",
+        "First frame: night, one moon, no lettering"
+      ],
+      "fallback": "Already free. If the still fails twice, use the panel redrawn from `board/plates/gale.png` with no chains, and let the chain sound tell it.",
+      "board": {
+        "function": "Consequence",
+        "size": "Extreme wide, 35mm",
+        "start": "The burnt Gale hangs in chains between two warships.",
+        "end": "Closer to her.",
+        "why": "The mutiny movie ended with her going down. This answers it.",
+        "light": "Moonlight from the upper left. Embers in the hull.",
+        "sound": "Wind. Chains take the strain. A hull groans.",
+        "emotion": "Dread",
+        "gives": "She didn't sink. They own her now.",
+        "eye": "The striped balloons, then up the chains",
+        "details": [
+          "Taut chains",
+          "Embers still glowing",
+          "The clouds she was falling into"
+        ],
+        "join": {
+          "id": "5>6",
+          "type": "Dissolve, 0.5 s",
+          "picture": "His eyes give way to what he is picturing.",
+          "sound": "Wind rises under the theme.",
+          "watch": "The dissolve says memory."
+        },
+        "zoom": [
+          1,
+          1
+        ],
+        "turn": [
+          4,
+          2
+        ],
+        "arrows": [
+          [
+            "start",
+            "M640 640 V560",
+            "hauled up"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "name": "her hold",
+      "duration": 5,
+      "tier": "budget",
+      "refs": [
+        "a3_tartarus_war_room/board/shot_07_start.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the layout, the poses and which side everyone is on. Inside the dark timber hold of an airship. In the middle a tall glowing cyan crystal stands in a round brass ring, the only light in the room. Exactly three prisoners stand around it, seen from the waist up, each with one iron collar and one chain. At the far left, an old sailor keeps the same face, white moustache, blue brimmed storm hat tied under his chin and cream cable-knit sweater under a navy coat; his mouth is closed. Next to him, nearest the crystal, an older woman keeps the same face, dark skin, grey hair pinned up, brass goggles on her forehead and oil-stained overalls. At the right, a young woman keeps the same face, wild red curls, brass goggles on her forehead, freckles and soot, cream shirt and brown leather vest; her mouth is closed, her chin is up and her eyes are hard. All three look worn out. Finish their bodies so they run naturally out of the bottom of the picture.",
+      "motion": "The cyan light swells and sinks once, like a slow breath. The older woman lifts her eyes to the crystal. The old sailor's head sinks a little. The young woman does not move and keeps staring straight at us. The chains sway slightly. All mouths stay closed. Camera locked.",
+      "use_audio": false,
+      "check": [
+        "First frame: exactly three people, matching the Tobin, Odessa and Mirren portraits",
+        "First frame: nobody smiles and no teeth. Mirren and Tobin both smile in their portraits",
+        "First frame: each has one collar and one chain",
+        "First frame: one crystal in one ring",
+        "Clip: nobody appears or disappears",
+        "Clip: the chains don't melt or change number"
+      ],
+      "fallback": "Free: `camera` tier with `\"zoom\": [1, 1.07]`. The light won't pulse, but the sound does.",
+      "board": {
+        "function": "Heart",
+        "size": "Medium wide, 35mm",
+        "start": "Three friends chained round a glowing core.",
+        "end": "The light swells. Mirren stares at us.",
+        "why": "Players have only heard they were dead. They should see them.",
+        "light": "Cold cyan from the core. Black beyond it.",
+        "sound": "The core's hum breathes. One chain drags.",
+        "emotion": "Grief",
+        "gives": "They are alive, and they are waiting for him.",
+        "eye": "Odessa by the light, then Mirren's stare",
+        "details": [
+          "Iron collars",
+          "Mirren's hard stare",
+          "Light breathing over their faces"
+        ],
+        "join": {
+          "id": "6>7",
+          "type": "Straight cut",
+          "picture": "The Gale from outside, then inside her.",
+          "sound": "Wind stops dead on the cut. The hum takes over.",
+          "watch": "The silence should feel like a door closing."
+        },
+        "zoom": [
+          1,
+          1
+        ],
+        "turn": [
+          2.4,
+          1.4
+        ],
+        "arrows": [
+          [
+            "end",
+            "M640 250 V120",
+            "light swells"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "name": "we were a family",
+      "duration": 6.5,
+      "tier": "budget",
+      "refs": [
+        "a3_tartarus_war_room/board/shot_08_start.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the layout, the poses and which side everyone is on. Tight close-up of a man of about thirty at the right of the picture, turned to the left. He keeps the same face, stubble, shaggy dark brown hair and red headband knotted behind his head at the right, a dark navy coat with an open collar, a cream shirt and one brown leather strap across his chest. At the left edge, very close to us and far out of focus, the back of another man's white coat with a gold rope epaulette. The captain's eyes are fixed on that man's face, out of frame above the epaulette. His eyes are wet, his jaw is clenched and his mouth is closed. Behind him a dark crimson wall, out of focus. Cool blue light, with one edge of warm gold from the left.",
+      "motion": "He holds the stare. The muscle in his jaw tightens. His eyes shine, and he blinks once, slowly. His breath catches and his shoulders rise. His mouth stays closed. The blurred white shoulder at the left stays completely still. Camera locked.",
+      "use_audio": false,
+      "check": [
+        "First frame: same captain as shots 3 and 5",
+        "First frame: the shoulder at the left is blurred, white and gold, with no face",
+        "First frame: mouth closed, no teeth, no tears running",
+        "Clip: his expression stays small. If he sobs or snarls, reject it",
+        "Clip: the shoulder never turns into a second face"
+      ],
+      "fallback": "Free: `camera` tier with `\"zoom\": [1, 1.05]`. Do this one last: it is the clip most worth paying for after Cassian's.",
+      "board": {
+        "function": "Break",
+        "size": "Tight close-up, 85mm",
+        "start": "The captain, over Cassian's shoulder.",
+        "end": "The same, held.",
+        "why": "For the first time both men share a frame. This is the closest they get.",
+        "light": "Cool blue on the captain, one edge of gold from the left.",
+        "sound": "All music stops. Only the engines.",
+        "emotion": "Heartbreak",
+        "gives": "They weren't just a crew to him. They were his family, and Cassian raised him.",
+        "eye": "His eyes",
+        "details": [
+          "One slow blink",
+          "Jaw muscle",
+          "Cassian's shoulder doesn't move"
+        ],
+        "join": {
+          "id": "7>8",
+          "type": "Straight cut",
+          "picture": "Mirren stares at us, then the captain stares at Cassian. Her anger becomes his.",
+          "sound": "The hum and the music end on the cut.",
+          "watch": "No music until Cassian's coat opens."
+        },
+        "zoom": [
+          1,
+          1
+        ],
+        "turn": [
+          3.2,
+          1.2
+        ],
+        "arrows": []
+      }
+    },
+    {
+      "id": 9,
+      "name": "the harness",
+      "duration": 9,
+      "tier": "budget",
+      "refs": [
+        "a3_tartarus_war_room/board/shot_09_start.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the layout, the poses and which side everyone is on. Medium close-up of a man about sixty at the left of the picture. He keeps the same face: slicked-back grey hair, short grey goatee, pale blue eyes, and one thin scar running down over the eye on the left of the picture. He wears the same white and blue admiral's coat with a high gold-trimmed blue collar, a polished gold neck plate, thick gold rope epaulettes and medals, and a deep crimson cape behind his shoulders. No hat. His one visible hand, at the right, holds the front edge of his coat, ready to open it. The coat is still closed. A thin line of cyan light leaks from under it. He looks to the right, at someone just out of frame, mouth closed. Tall amber glass panes behind him.",
+      "end_refs": [
+        "a3_tartarus_war_room/stills/shot_09.png"
+      ],
+      "end_still": "Edit this image. A few seconds later, he has pulled the front of his coat open to the right with that one hand. Underneath, strapped tightly across his chest just below the gold neck plate, is a brass harness with one round, glowing cyan core in the middle, held by dark leather straps. Its cyan light shines up on his chin, collar and eyes. A few thin threads of blue lightning crawl over the coat. The amber windows behind him are dimmer. Keep his face, scar, hair, expression, position and the camera exactly the same.",
+      "motion": "He holds his stare without moving for four seconds. Then he slowly pulls his coat open with the one hand. Cyan light spills out over his chin and collar. The glowing core in the brass harness pulses, and thin threads of blue lightning crawl over his coat. The amber light behind him dims. His eyes stay on the right of the frame and catch the cyan light. His mouth stays closed. Slow push in.",
+      "use_audio": false,
+      "check": [
+        "First frame: same Cassian as shots 2 and 4",
+        "First frame: coat closed, with one hand on it",
+        "Last frame: one round cyan core in one brass frame, strapped to his chest below the gold neck plate and above y = 560",
+        "Last frame: one visible hand with five fingers",
+        "Last frame: the face and scar haven't changed. Flick between the two stills",
+        "Clip: the harness is uncovered, not grown",
+        "Clip: lightning stays thin and off his eyes. He only transforms in Act 4",
+        "Clip: his mouth stays closed"
+      ],
+      "fallback": "Free: `camera` tier with `\"turn\": [5.0, 0.3]`. It cuts from closed to open on the lightning crack.",
+      "board": {
+        "function": "Reveal",
+        "size": "Medium close-up, 60mm",
+        "start": "Coat closed. A line of cyan at the edge.",
+        "end": "Coat open. The core burns in his chest.",
+        "why": "His answer isn't sorry. He shows off a weapon.",
+        "light": "Amber dies back and cyan takes over from below.",
+        "sound": "A hum rises. One crack of lightning.",
+        "emotion": "Awe and disgust",
+        "gives": "This is the Empire's new weapon, and he wears it.",
+        "eye": "The hand, the core, his lit eyes",
+        "details": [
+          "Light climbing his chin",
+          "Threads of lightning",
+          "The same cyan as the Gale's hold"
+        ],
+        "join": {
+          "id": "8>9",
+          "type": "Straight cut",
+          "picture": "The blurred shoulder becomes the man.",
+          "sound": "The hum starts under his first word.",
+          "watch": "The cyan must match shot 7's."
+        },
+        "zoom": [
+          1,
+          1
+        ],
+        "turn": [
+          5.0,
+          0.5
+        ],
+        "arrows": [
+          [
+            "start",
+            "M560 500 L690 480",
+            "opens his coat"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "name": "the offer",
+      "duration": 9,
+      "tier": "camera",
+      "refs": [
+        "a3_tartarus_war_room/stills/shot_08.png"
+      ],
+      "still": "Edit this image. A few seconds later, strong cyan light shines on the captain's face, hair and coat from the left, from something glowing just out of frame. The warm gold edge light is gone and the wall behind him is darker. His brow is low, his jaw is set and his eyes are hard and steady, no longer wet. His mouth is closed. Keep his face, hair, headband, coat, strap, position and the camera exactly the same, and keep the blurred white shoulder with the gold epaulette at the left edge.",
+      "motion": "Slow push in on his eyes.",
+      "use_audio": false,
+      "check": [
+        "First frame: same captain as shot 8, still facing LEFT with the headband knot at the right",
+        "First frame: cyan light comes from the left, the same colour as the harness in shot 9",
+        "First frame: hard eyes, mouth closed, no teeth",
+        "First frame: the shoulder at the left is still blurred, with no face"
+      ],
+      "fallback": "Already free. If the still fails twice, tint shot 8's still cyan from the left with ffmpeg.",
+      "board": {
+        "function": "Choice",
+        "size": "Tight close-up, 85mm",
+        "start": "The captain, lit cyan by the harness.",
+        "end": "Closer. His mind is made up.",
+        "why": "Cassian makes the offer, but we watch the man who has to answer it.",
+        "light": "Cyan from the left, from the harness. No gold left on him.",
+        "sound": "The harness hums under everything. Far thunder. No music.",
+        "emotion": "Temptation, then resolve",
+        "gives": "The Empire will soon be impossible to escape, and he refuses anyway.",
+        "eye": "His eyes",
+        "details": [
+          "Harness light on his face",
+          "He doesn't blink",
+          "\"I'd rather fall\" answers \"climb with me\""
+        ],
+        "join": {
+          "id": "9>10",
+          "type": "Straight cut",
+          "picture": "The harness burns on Cassian's chest, then its light is on the captain's face.",
+          "sound": "The hum carries straight across the cut.",
+          "watch": "The cyan must match."
+        },
+        "zoom": [
+          1,
+          1
+        ],
+        "turn": [
+          7,
+          1
+        ],
+        "arrows": []
+      },
+      "camera": {
+        "zoom": [
+          1,
+          1.14
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "name": "see to it",
+      "duration": 5.5,
+      "tier": "budget",
+      "refs": [
+        "a3_tartarus_war_room/stills/shot_01.png"
+      ],
+      "still": "Edit this image. A few minutes later in the same room, from the same camera. The chair behind the table is now empty and turned to face us. Behind the table, a little left of the chair, a grey-haired man in a white admiral's coat and a long crimson cape stands with his back to us, facing the windows. At the left of the room, two stern Imperial guards stand side by side facing the man at the right: tall navy shakos, navy coats with white cross-belts, white trousers, black boots, each holding one cutlass low. The tricorne lies beside the empty chair. Keep the man at the right exactly as he is, still with his back to us and his face hidden. Keep the room, the light and the camera the same. Exactly four people.",
+      "motion": "The two guards walk forward side by side from the left towards the man at the right and raise their cutlasses. He brings his own cutlass up in front of him and sets his feet, with his back to us the whole time. The man in the crimson cape at the windows never turns round. Camera locked.",
+      "use_audio": false,
+      "check": [
+        "First frame: four people: two guards, Cassian from behind, the captain from behind",
+        "First frame: the room matches shot 1. Flick between the two stills",
+        "First frame: the captain still has his back to us",
+        "Clip: three swords, one each, and none for Cassian",
+        "Clip: nobody is hit. The fight that follows starts with everyone unhurt",
+        "Clip: Cassian never looks round"
+      ],
+      "fallback": "Free: `camera` tier with `\"zoom\": [1, 1.07]`, and let the sword sounds start the fight.",
+      "board": {
+        "function": "Exit",
+        "size": "Wide, 30mm",
+        "start": "The first shot's view again. Now the chair is empty and the guards are here.",
+        "end": "Guards closing in. Blades up. Cassian looks out of the window.",
+        "why": "The same frame as the start, with everything he believed taken out of it.",
+        "light": "Amber lamplight from the windows behind. The captain stands in shadow.",
+        "sound": "Boots. Steel. His theme comes back harder.",
+        "emotion": "Defiance",
+        "gives": "Cassian won't even watch.",
+        "eye": "The guards, then Cassian's back, then the captain's blade",
+        "details": [
+          "Cassian's turned back",
+          "Empty chair",
+          "Blade coming up"
+        ],
+        "join": {
+          "id": "10>11",
+          "type": "Straight cut",
+          "picture": "From his face, lit by the harness, back to the whole room.",
+          "sound": "His theme returns on the cut.",
+          "watch": "Guards stay left. The fight starts that way."
+        },
+        "zoom": [
+          1,
+          1
+        ],
+        "turn": [
+          2.6,
+          0.8
+        ],
+        "arrows": [
+          [
+            "start",
+            "M300 480 L520 500",
+            "guards close in"
+          ],
+          [
+            "end",
+            "M1210 480 L1130 330",
+            "blade up"
+          ]
+        ]
+      }
+    }
+  ],
+  "music": null,
+  "cues": [
+    {
+      "file": "audio/room_tone.wav",
+      "at": 0,
+      "gain_db": -22,
+      "seconds": 29.5,
+      "fade_in": 0.4,
+      "fade_out": 0.6
+    },
+    {
+      "file": "audio/the_sovereign_descends_base_loop.wav",
+      "at": 0,
+      "gain_db": -15,
+      "seconds": 7.0,
+      "fade_in": 0.6,
+      "fade_out": 0.5
+    },
+    {
+      "file": "audio/HullCreak.wav",
+      "at": 5.5,
+      "gain_db": -9
+    },
+    {
+      "file": "audio/DangerSting.wav",
+      "at": 6.75,
+      "gain_db": -11
+    },
+    {
+      "file": "audio/cassians_reckoning_base_loop.wav",
+      "at": 7.0,
+      "gain_db": -13,
+      "seconds": 22.7,
+      "fade_in": 0.3,
+      "fade_out": 1.6
+    },
+    {
+      "file": "audio/ThunderDistant.wav",
+      "at": 23.4,
+      "gain_db": -15
+    },
+    {
+      "file": "audio/wind_long.wav",
+      "at": 29.0,
+      "gain_db": -6,
+      "seconds": 9.0,
+      "fade_in": 0.6,
+      "fade_out": 0.05
+    },
+    {
+      "file": "audio/ChainTaut.wav",
+      "at": 29.9,
+      "gain_db": -10
+    },
+    {
+      "file": "audio/HullCreak.wav",
+      "at": 31.6,
+      "gain_db": -5
+    },
+    {
+      "file": "audio/ChainTaut.wav",
+      "at": 34.2,
+      "gain_db": -11
+    },
+    {
+      "file": "audio/HullCreak.wav",
+      "at": 36.0,
+      "gain_db": -6
+    },
+    {
+      "file": "audio/core_hum.wav",
+      "at": 38.0,
+      "gain_db": -18,
+      "seconds": 5.0,
+      "fade_in": 0.1,
+      "fade_out": 0.05
+    },
+    {
+      "file": "audio/ChainTaut.wav",
+      "at": 39.0,
+      "gain_db": -17
+    },
+    {
+      "file": "audio/ChainTaut.wav",
+      "at": 41.6,
+      "gain_db": -19
+    },
+    {
+      "file": "audio/room_tone.wav",
+      "at": 43.0,
+      "gain_db": -22,
+      "start": 30,
+      "seconds": 30,
+      "fade_in": 0.05,
+      "fade_out": 1
+    },
+    {
+      "file": "audio/core_hum.wav",
+      "at": 49.5,
+      "gain_db": -24,
+      "start": 1,
+      "seconds": 5.3,
+      "fade_in": 1.5,
+      "fade_out": 0.3
+    },
+    {
+      "file": "audio/PlasmaCharge.wav",
+      "at": 53.6,
+      "gain_db": -15
+    },
+    {
+      "file": "audio/LightningCrack.wav",
+      "at": 54.5,
+      "gain_db": -5
+    },
+    {
+      "file": "audio/core_hum.wav",
+      "at": 54.5,
+      "gain_db": -15,
+      "start": 1,
+      "seconds": 12.9,
+      "fade_in": 0.1,
+      "fade_out": 0.4
+    },
+    {
+      "file": "audio/ShockZap.wav",
+      "at": 56.4,
+      "gain_db": -11
+    },
+    {
+      "file": "audio/ThunderDistant.wav",
+      "at": 61.2,
+      "gain_db": -15
+    },
+    {
+      "file": "audio/ShockZap.wav",
+      "at": 63.8,
+      "gain_db": -17
+    },
+    {
+      "file": "audio/cassians_reckoning_base_loop.wav",
+      "at": 67.5,
+      "gain_db": -10,
+      "seconds": 5.5,
+      "fade_in": 0.05,
+      "fade_out": 1
+    },
+    {
+      "file": "audio/GuardUp.wav",
+      "at": 70.0,
+      "gain_db": -6
+    },
+    {
+      "file": "audio/GuardUp.wav",
+      "at": 70.9,
+      "gain_db": -3
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.8,
+      "end": 4.6,
+      "speaker": "Captain",
+      "text": "This is the high-security brig? Maps. Wine. A feather bed.",
+      "portrait": "Vane"
+    },
+    {
+      "start": 7.6,
+      "end": 9.4,
+      "speaker": "Grand Admiral Cassian",
+      "text": "You always did have good timing.",
+      "portrait": "CassianAdmiral"
+    },
+    {
+      "start": 9.4,
+      "end": 11.9,
+      "speaker": "Grand Admiral Cassian",
+      "text": "Sit down. You've come a long way for nothing.",
+      "portrait": "CassianAdmiral"
+    },
+    {
+      "start": 12.6,
+      "end": 15.6,
+      "speaker": "Captain",
+      "text": "They told me the Empire put you in jail.",
+      "portrait": "Vane"
+    },
+    {
+      "start": 16.1,
+      "end": 19.65,
+      "speaker": "Grand Admiral Cassian",
+      "text": "My imprisonment was... greatly exaggerated.",
+      "portrait": "CassianAdmiral",
+      "pause": {
+        "after": "was...",
+        "seconds": 1.4
+      }
+    },
+    {
+      "start": 19.65,
+      "end": 23.55,
+      "speaker": "Grand Admiral Cassian",
+      "text": "I traded the crew and the Gale for a comfortable seat at the Emperor's table.",
+      "portrait": "CassianAdmiral"
+    },
+    {
+      "start": 23.55,
+      "end": 25.95,
+      "speaker": "Grand Admiral Cassian",
+      "text": "Even a mutiny needs a captain. Morrow had his.",
+      "portrait": "CassianAdmiral"
+    },
+    {
+      "start": 26.4,
+      "end": 29.1,
+      "speaker": "Captain",
+      "text": "And the others? Mirren. Odessa. Tobin.",
+      "portrait": "Vane"
+    },
+    {
+      "start": 29.9,
+      "end": 33.1,
+      "speaker": "Grand Admiral Cassian",
+      "text": "Alive. My cutter took them off the Gale before she fell,",
+      "portrait": "CassianAdmiral"
+    },
+    {
+      "start": 33.1,
+      "end": 37.8,
+      "speaker": "Grand Admiral Cassian",
+      "text": "and Armada winch-ships caught her short of the Undertow and dragged her back up.",
+      "portrait": "CassianAdmiral"
+    },
+    {
+      "start": 38.5,
+      "end": 42.4,
+      "speaker": "Grand Admiral Cassian",
+      "text": "They're chained in her hold, keeping her Lift-Core cool.",
+      "portrait": "CassianAdmiral"
+    },
+    {
+      "start": 43.7,
+      "end": 46.2,
+      "speaker": "Captain",
+      "text": "The crew trusted you, Cassian. We were a family.",
+      "portrait": "Vane"
+    },
+    {
+      "start": 46.2,
+      "end": 49.2,
+      "speaker": "Captain",
+      "text": "How could you trade us for gold and a title?",
+      "portrait": "Vane"
+    },
+    {
+      "start": 49.55,
+      "end": 52.8,
+      "text": "That's the cost of climbing. It's not just for gold and a title.",
+      "speaker": "Grand Admiral Cassian",
+      "portrait": "CassianAdmiral"
+    },
+    {
+      "start": 52.8,
+      "end": 54.35,
+      "text": "Hear that hum under my coat?",
+      "speaker": "Grand Admiral Cassian",
+      "portrait": "CassianAdmiral"
+    },
+    {
+      "start": 54.4,
+      "end": 58.3,
+      "text": "A Prime Core harness. The Empire's new weapon: lightning in the blood.",
+      "speaker": "Grand Admiral Cassian",
+      "portrait": "CassianAdmiral"
+    },
+    {
+      "start": 58.55,
+      "end": 62.67,
+      "text": "Soon every admiral will wear one, and there'll be nowhere left for pirates to run.",
+      "speaker": "Grand Admiral Cassian",
+      "portrait": "CassianAdmiral"
+    },
+    {
+      "start": 62.67,
+      "end": 65.65,
+      "text": "So climb with me. Join the Empire while it's still asking.",
+      "speaker": "Grand Admiral Cassian",
+      "portrait": "CassianAdmiral"
+    },
+    {
+      "start": 65.9,
+      "end": 67.4,
+      "text": "I'd rather fall.",
+      "speaker": "Captain",
+      "portrait": "Vane"
+    },
+    {
+      "start": 68.0,
+      "end": 71.4,
+      "speaker": "Grand Admiral Cassian",
+      "text": "Pity you never learned to climb. Warden, see to it.",
+      "portrait": "CassianAdmiral"
+    }
+  ],
+  "board_end": {
+    "id": "out",
+    "type": "Fade to black, 0.85 s",
+    "picture": "The guards and the captain darken with their blades up. The fight opens in the same room.",
+    "sound": "His theme and the engines fade with the picture.",
+    "watch": ""
+  }
+}

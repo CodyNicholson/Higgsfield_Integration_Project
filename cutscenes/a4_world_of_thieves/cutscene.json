@@ -1,0 +1,1156 @@
+{
+  "id": "a4_world_of_thieves",
+  "title": "A World of Thieves",
+  "mission": "a4_final",
+  "phase": "A World of Thieves",
+  "queue": {
+    "order": 7,
+    "approved": "2026-12-25"
+  },
+  "style": {
+    "still": "Rich inked comic style: dark ink outlines of varying weight, painted shading with soft gradients and fine hatching, detailed worn textures, slightly muted colours, cinematic light, no halftone dots. No text, no borders, no logos.",
+    "motion": "Keep the inked comic look and the dark outlines constant in every frame. One continuous shot. Serious, tense drama. Nobody speaks. Mouths stay closed unless this prompt asks for clenched teeth. No grins."
+  },
+  "batches": [
+    {
+      "name": "Look test",
+      "jobs": [
+        "4 still",
+        "1 still",
+        "2 still"
+      ],
+      "goal": "Find out whether the three-layer sky, the room with both men, and Cassian's tired face all look right, for the price of three pictures.",
+      "stop": "Show the user all three. Go on only if the sky reads as three layers, and Cassian matches the transformed Cassian in The Price of Power."
+    },
+    {
+      "name": "The other stills",
+      "jobs": [
+        "3 still",
+        "5 still",
+        "7 still",
+        "8 still",
+        "9 still",
+        "6 still",
+        "10 still",
+        "11 still",
+        "12 still",
+        "13 still"
+      ],
+      "goal": "Finish every first frame. Five are edits of earlier pictures, so faces and rooms match: 6 and 12 from 3, 10 from 8, 11 from 5, and 13 from 1.",
+      "stop": "Run `python3 tools/cutscene.py build a4_world_of_thieves --animatic`. Shots 3, 6 and 8 are then finished, because they're free camera moves. Show the user, and settle every join here, where a fix costs 1.5 credits."
+    },
+    {
+      "name": "The sky, the plea and the answer",
+      "jobs": [
+        "11 video",
+        "4 video",
+        "12 video"
+      ],
+      "goal": "The three clips that carry the scene.",
+      "stop": "If Cassian's face drifts in shot 11 twice, use the free push in. Ask the user before a third take."
+    },
+    {
+      "name": "The rest",
+      "jobs": [
+        "9 video",
+        "13 video",
+        "1 video",
+        "10 video",
+        "7 video",
+        "5 video",
+        "2 video"
+      ],
+      "goal": "In order of need. If credits run out partway, use the free version named under each shot that is left.",
+      "stop": "Build the movie and review it before paying for any retake."
+    }
+  ],
+  "handoff": [
+    "Phase: mission `a4_final`, \"A World of Thieves\". Add `\"movie\": \"a4_world_of_thieves\"` to it in `campaign_content.json`.",
+    "That phase plays only if the player took the enemy ship. Keep its condition as it is.",
+    "After a movie the game still plays the phase's in-engine scene and `lines` (`CampaignScreens.ContinueAfterMovie`), so remove `\"cutscene\": \"a4_final_a_world_of_thieves\"` and set `\"lines\": []`, or the scene plays twice.",
+    "Move `Resources/Cutscenes/a4_final_a_world_of_thieves.json` out of `Resources`, because `CutsceneTests` fail on a scene file no phase plays. Ask the user where to keep it. Don't delete it.",
+    "`script.md` is written from those lines, so they will drop out of it. Ask the user whether `gen_story_docs.py` should learn to print movie lines first.",
+    "The next phase, \"The Valves\", starts with Rook shouting that the ship is dropping, and shows Cassian lying flat. The movie ends with him sitting against the fallen ring, which is close enough.",
+    "The movie says \"End his thievery, Captain.\" where the game says the captain's name.",
+    "It lands best after The Price of Power, which shows the dial being turned, and For the Free Skies, which shows Ria being hit.",
+    "Run `python3 tools/gen_story_docs.py` in the Unity project, then `unity-clone-test --filter CutsceneTests`."
+  ],
+  "shots": [
+    {
+      "id": 1,
+      "name": "beaten",
+      "duration": 5,
+      "tier": "budget",
+      "refs": [
+        "a4_world_of_thieves/board/shot_01_ref.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the layout, the poses and which side everyone is on. Wide shot, tilted a few degrees because the ship is listing. The place is the engine chamber of an airship: a huge faceted cyan crystal column, badly cracked and leaking light, with fine, jagged, natural cracks like broken ice, with dark iron walls and a purple storm sky beyond. On the left, a man about sixty with long, wild grey hair streaked with bright blue, a short grey goatee, tired pale blue eyes, and a raw, dark red burn scar that forks down over the eye on the left of the picture and across that cheek, sits slumped on the deck with his back against a curved, broken piece of a big brass ring that has fallen to the deck, one knee up, beaten. He wears a scorched white admiral's coat with blue lapels, a high blue collar with gold scrollwork, a polished gold neck plate, thick gold rope epaulettes and medals. No cape and no hat. Strapped across his chest just below the neck plate is a scorched brass harness with one round cyan core, cracked and glowing weakly. Two curved silver and gold swords lie on the deck between the two men, out of his reach. He looks to the right at the captain. On the right, close to us, stands the captain, seen only from behind: shaggy brown hair, red headband, dark navy coat with sleeves rolled to the elbow, one brown strap across his back, a wide belt with pouches and rope, brown fingerless gloves, and a cutlass held low in his right hand. We see only his back. Never turn him around. Give both men natural adult proportions, with heads the same size. Thin blue-grey smoke hangs low over the deck.",
+      "motion": "The smoke thins and drifts to the right. The light of the crystal sinks from bright to dim. The slumped man's shoulders drop as he breathes out. The captain slowly lowers his cutlass and doesn't turn round. Very slow push in.",
+      "use_audio": false,
+      "check": [
+        "First frame: Cassian sits on the LEFT, the captain stands on the RIGHT, seen only from behind",
+        "First frame: scar on the LEFT, no hat, no cape",
+        "First frame: exactly two curved swords on the deck, none on his back",
+        "First frame: Cassian's face is above y = 560, clear of the dialogue box",
+        "Clip: the captain never turns round",
+        "Clip: the swords stay where they are"
+      ],
+      "fallback": "Free: `camera` tier with `\"zoom\": [1, 1.08]`.",
+      "board": {
+        "function": "Establish",
+        "size": "Wide, 24mm",
+        "start": "Smoke and a last flash. He is down.",
+        "end": "The smoke clears. It's over.",
+        "why": "The room is the same as in The Price of Power. Only the two men have changed places.",
+        "light": "The crystal, sinking.",
+        "sound": "Swords hit the deck. The last thunder rolls off.",
+        "emotion": "Relief, then quiet",
+        "gives": "The captain has won.",
+        "eye": "Cassian, then the swords",
+        "details": [
+          "Two swords out of reach",
+          "The fallen brass ring",
+          "The captain's blade goes down"
+        ],
+        "join": {
+          "id": "in",
+          "type": "Quick fade in",
+          "picture": "The room is still bright from the last blow.",
+          "sound": "The last thunder of the fight, already sounding.",
+          "watch": "It must feel like the same minute as the fight."
+        },
+        "zoom": [
+          1,
+          1
+        ],
+        "turn": [
+          2,
+          0.6
+        ],
+        "arrows": [
+          [
+            "start",
+            "M1120 380 L1120 470",
+            "lowers his blade"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "name": "it still wasn't enough",
+      "duration": 3,
+      "tier": "budget",
+      "refs": [
+        "a4_world_of_thieves/board/shot_02_ref.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the layout, the poses and which side everyone is on. Medium shot of a man about sixty with long, wild grey hair streaked with bright blue, a short grey goatee, tired pale blue eyes, and a raw, dark red burn scar that forks down over the eye on the left of the picture and across that cheek. He sits at the left of the picture, leaning back against a curved, broken piece of a big brass ring that has fallen to the deck, looking to the right at someone just out of frame. He wears a scorched white admiral's coat with blue lapels, a high blue collar with gold scrollwork, a polished gold neck plate, thick gold rope epaulettes and medals. No cape and no hat. Strapped across his chest just below the neck plate is a scorched brass harness with one round cyan core, cracked and glowing weakly. His head rests back against the brass. He is worn out, and almost amused at himself. Mouth closed. Behind him, out of focus, the cracked cyan crystal with fine, natural cracks like broken ice, and dark iron.",
+      "motion": "He breathes out through his nose. One corner of his closed mouth lifts for a moment, then falls. The glow on his chest flickers. His eyes stay on the right of the frame. Slow push in.",
+      "use_audio": false,
+      "check": [
+        "First frame: matches the CassianUnleashed portrait, but tired and with his mouth CLOSED",
+        "First frame: forked red scar on the LEFT",
+        "First frame: no swords on his back",
+        "Clip: the smile is tiny, mouth closed, and it goes",
+        "Clip: his face stays the same man"
+      ],
+      "fallback": "Free: `camera` tier with `\"zoom\": [1, 1.07]`.",
+      "board": {
+        "function": "Reveal",
+        "size": "Medium, 50mm",
+        "start": "He rests his head on the brass.",
+        "end": "The joke dies on his face.",
+        "why": "We see what the current has left of him.",
+        "light": "Weak cyan from his chest.",
+        "sound": "The hum on his chest stutters.",
+        "emotion": "Pity",
+        "gives": "Power didn't save him.",
+        "eye": "His eyes",
+        "details": [
+          "Hair still streaked blue",
+          "The core flickers",
+          "Burns on his cheek"
+        ],
+        "join": {
+          "id": "1>2",
+          "type": "Straight cut",
+          "picture": "Same man, closer, same side.",
+          "sound": "The room carries on.",
+          "watch": "The brass must be behind him in both."
+        },
+        "zoom": [
+          1,
+          1
+        ],
+        "turn": [
+          2,
+          0.6
+        ],
+        "arrows": []
+      }
+    },
+    {
+      "id": 3,
+      "name": "was it worth it",
+      "duration": 6.2,
+      "tier": "camera",
+      "refs": [
+        "a4_world_of_thieves/board/shot_03_ref.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the layout, the poses and which side everyone is on. Close-up of the captain: a rugged man of about thirty with stubble and shaggy dark brown hair over a red headband knotted at the right of the picture, a dark navy coat with a brown strap across the chest, and a cream shirt. He is at the right of the picture and faces LEFT, looking a little down at someone just out of frame. He has won, but he isn't glad. His brow is low and there is hurt in his eyes. Mouth closed. Dim cyan light from the left falls across his face. Behind him at the left, out of focus, the cracked cyan crystal with fine, natural cracks. Behind him at the right, dark iron and a purple storm sky.",
+      "motion": "Slow push in on his eyes.",
+      "use_audio": false,
+      "check": [
+        "First frame: matches `bible/characters/CaptainHeist.png` and faces LEFT",
+        "First frame: headband knot at the RIGHT",
+        "First frame: mouth closed, no smirk",
+        "First frame: no straight edges left over from the collage in his coat"
+      ],
+      "fallback": "Already free. If The Price of Power shot 3 has been made by then, it can be used as it is.",
+      "board": {
+        "function": "Question",
+        "size": "Close-up, 85mm",
+        "start": "The captain asks.",
+        "end": "Right into his eyes.",
+        "why": "The push ends on his eyes just as Cassian tells him to open them.",
+        "light": "Cyan from the left.",
+        "sound": "Quiet. Cassian's answer starts over his face.",
+        "emotion": "Hurt",
+        "gives": "They built the Gale together.",
+        "eye": "His eyes",
+        "details": [
+          "No triumph",
+          "Storm behind him",
+          "Core light in his eyes"
+        ],
+        "join": {
+          "id": "2>3",
+          "type": "Straight cut",
+          "picture": "Cassian looks right. The captain looks left.",
+          "sound": "The hum drops away.",
+          "watch": "Their eyelines must meet."
+        },
+        "zoom": [
+          1,
+          1
+        ],
+        "turn": [
+          9,
+          1
+        ],
+        "arrows": []
+      },
+      "camera": {
+        "zoom": [
+          1,
+          1.14
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "name": "the whole sky",
+      "duration": 7,
+      "tier": "budget",
+      "refs": [
+        "a4_world_of_thieves/board/shot_04_ref.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the layout, the poses and which side everyone is on. A vast view of a sky in three layers, one above the other, seen from far away. At the bottom, rust-brown smog and murky olive cloud, where patched, rusty scrap airships strip an old wreck. Across the middle, a bright blue river of wind with long white streaks, where slim teal smugglers' airships race along in a line. At the top, a deep blue sky with cream and gold cloud and a low golden sun, where a huge white and gold palace-ship floats between two white and navy warships. All the airships hang below long balloons. The higher the layer, the richer and brighter it is. Soft banks of cloud separate the layers. No people, no flags with writing.",
+      "motion": "The camera rises slowly and steadily from the rusty smog, up past the blue wind, towards the white and gold palace-ship in the sun. The clouds drift. The scrap ships bob, the teal ships slide to the right along the wind, and the palace-ship hangs still. The ships keep their shapes. One smooth move.",
+      "use_audio": false,
+      "check": [
+        "First frame: three layers, rust at the bottom, blue in the middle, gold at the top",
+        "First frame: the palace-ship matches the game's Sun-Throne: white hull, gold spire with a cyan tip",
+        "First frame: no writing on any ship",
+        "Clip: the camera only goes up",
+        "Clip: ships don't melt, merge or multiply"
+      ],
+      "fallback": "Free: `camera` tier with `\"zoom\": [1, 1.4]`. The still already shows every layer.",
+      "board": {
+        "function": "Widen",
+        "size": "Extreme wide",
+        "start": "The bottom of the sky: rust and scrap.",
+        "end": "The top: gold, and the Emperor's palace.",
+        "why": "He makes it bigger than the two of them, so the picture does too. One move joins the scrappers to the Emperor.",
+        "light": "Brown, then blue, then gold.",
+        "sound": "Wind. The theme opens up for the only time.",
+        "emotion": "Awe, then unease",
+        "gives": "The same trade is going on in every layer.",
+        "eye": "Up, to the palace",
+        "details": [
+          "Scrappers strip a wreck",
+          "Smugglers in a line",
+          "The richest thief is at the top"
+        ],
+        "join": {
+          "id": "3>4",
+          "type": "Dissolve, 0.6 s",
+          "picture": "Out of his eyes, into the sky.",
+          "sound": "The theme and the wind rise together.",
+          "watch": "Dissolve only here. It is what Cassian is asking him to picture."
+        },
+        "zoom": [
+          1,
+          1
+        ],
+        "turn": [
+          3.2,
+          2
+        ],
+        "arrows": [
+          [
+            "start",
+            "M640 600 L800 160",
+            "rises"
+          ]
+        ]
+      },
+      "transition": {
+        "type": "dissolve",
+        "seconds": 0.6
+      }
+    },
+    {
+      "id": 5,
+      "name": "we are all thieves",
+      "duration": 3,
+      "tier": "budget",
+      "refs": [
+        "a4_world_of_thieves/board/shot_05_ref.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the layout, the poses and which side everyone is on. Close-up of a man about sixty with long, wild grey hair streaked with bright blue, a short grey goatee, tired pale blue eyes, and a raw, dark red burn scar that forks down over the eye on the left of the picture and across that cheek. He is at the left of the picture, looking to the right at someone just out of frame. He wears a scorched white admiral's coat with blue lapels, a high blue collar with gold scrollwork, a polished gold neck plate, thick gold rope epaulettes and medals. No cape and no hat. His face is still and certain, with no anger left in it. Mouth closed. Weak cyan light on his chin from below. Behind him, out of focus, a curved, broken piece of a big brass ring that has fallen to the deck, and the dim cracked cyan crystal with fine, natural cracks.",
+      "motion": "He looks straight at the captain, just out of frame, and doesn't blink. Then he gives one small, slow nod. His mouth stays closed. Camera locked.",
+      "use_audio": false,
+      "check": [
+        "First frame: the same man as shot 2",
+        "First frame: forked red scar on the LEFT, mouth CLOSED",
+        "Clip: he hardly moves",
+        "Clip: his eyes never leave the right of the frame"
+      ],
+      "fallback": "Free: `camera` tier with `\"zoom\": [1, 1.06]`.",
+      "board": {
+        "function": "The point",
+        "size": "Close-up, 85mm",
+        "start": "Certain. No anger.",
+        "end": "One small nod.",
+        "why": "After the biggest picture in the movie, the smallest move.",
+        "light": "Weak cyan from below.",
+        "sound": "The wind cuts out. Only the hum.",
+        "emotion": "Dread",
+        "gives": "He believes it.",
+        "eye": "His eyes",
+        "details": [
+          "No blink",
+          "One nod",
+          "The room is suddenly small"
+        ],
+        "join": {
+          "id": "4>5",
+          "type": "Straight cut",
+          "picture": "From the gold palace to a man in a gold collar.",
+          "sound": "The wind stops on the cut.",
+          "watch": "The hush must land on the cut."
+        },
+        "zoom": [
+          1,
+          1
+        ],
+        "turn": [
+          2,
+          0.6
+        ],
+        "arrows": []
+      }
+    },
+    {
+      "id": 6,
+      "name": "it lands",
+      "duration": 2.5,
+      "tier": "camera",
+      "refs": [
+        "a4_world_of_thieves/stills/shot_03.png"
+      ],
+      "still": "Edit this image. A moment later, the captain has lowered his eyes. He looks down and to the left, eyelids low, ashamed, because he knows it is true of him too. His brow has softened and his mouth is closed. Move a little closer to his face. Keep his face, headband, coat, strap, the light and which way he faces exactly the same.",
+      "motion": "Very slow push in.",
+      "use_audio": false,
+      "check": [
+        "First frame: the same captain as shot 3, still facing LEFT",
+        "First frame: his eyes look DOWN, but aren't shut",
+        "First frame: ashamed, not angry"
+      ],
+      "fallback": "Already free.",
+      "board": {
+        "function": "Reaction",
+        "size": "Close-up, 100mm",
+        "start": "His eyes have dropped.",
+        "end": "He has no answer.",
+        "why": "He's a pirate. The line is about him, and he knows it.",
+        "light": "Dim cyan from the left.",
+        "sound": "Cassian's voice carries over. A new crack in the crystal.",
+        "emotion": "Shame",
+        "gives": "He is one of the thieves.",
+        "eye": "His lowered eyes",
+        "details": [
+          "Lowered eyes",
+          "No answer",
+          "Core light fades on him"
+        ],
+        "join": {
+          "id": "5>6",
+          "type": "Straight cut",
+          "picture": "Cassian looks at him. He looks away.",
+          "sound": "The line runs on over his picture.",
+          "watch": "He must not look angry."
+        },
+        "zoom": [
+          1,
+          1
+        ],
+        "turn": [
+          9,
+          1
+        ],
+        "arrows": []
+      },
+      "camera": {
+        "zoom": [
+          1,
+          1.06
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "name": "tired of running",
+      "duration": 4,
+      "tier": "budget",
+      "refs": [
+        "a4_world_of_thieves/board/shot_07_ref.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the layout, the poses and which side everyone is on. Shot from low down, over the captain's shoulder. On the left, a man about sixty with long, wild grey hair streaked with bright blue, a short grey goatee, tired pale blue eyes, and a raw, dark red burn scar that forks down over the eye on the left of the picture and across that cheek, sits slumped on the deck with his back against a curved, broken piece of a big brass ring that has fallen to the deck, one knee up and one hand resting on it. He wears a scorched white admiral's coat with blue lapels, a high blue collar with gold scrollwork, a polished gold neck plate, thick gold rope epaulettes and medals. No cape and no hat. Strapped across his chest just below the neck plate is a scorched brass harness with one round cyan core, cracked and glowing weakly. He looks up to the right at the captain. On the right, large and close to us, the captain's head and shoulder, seen only from behind: shaggy brown hair, red headband, dark navy coat, one brown strap across his back. We see only his back. Never turn him around. The captain has gone down on one knee, so their heads are level. Give both men natural adult proportions. Behind them, the dim cracked cyan crystal with fine, natural cracks, and dark iron.",
+      "motion": "The slumped man lets his head rest back against the brass and his eyes drift up, past the captain, remembering. His hand slides off his knee. The captain stays still. Slow push in past the captain's shoulder.",
+      "use_audio": false,
+      "check": [
+        "First frame: Cassian LEFT, the captain RIGHT, seen only from behind",
+        "First frame: no swords, no cape",
+        "First frame: hands have five fingers",
+        "Clip: the captain never turns round",
+        "Clip: Cassian doesn't stand up"
+      ],
+      "fallback": "Free: `camera` tier with `\"zoom\": [1, 1.06]`.",
+      "board": {
+        "function": "Closeness",
+        "size": "Medium over the shoulder, 50mm",
+        "start": "The captain has knelt to hear him.",
+        "end": "Cassian looks past him, back over the years.",
+        "why": "For one shot they are two old shipmates again.",
+        "light": "Dim cyan between them.",
+        "sound": "The theme returns, very low.",
+        "emotion": "Tenderness",
+        "gives": "The captain came down to his level.",
+        "eye": "Cassian's face",
+        "details": [
+          "Heads level",
+          "Hand slides off his knee",
+          "Eyes go far away"
+        ],
+        "join": {
+          "id": "6>7",
+          "type": "Straight cut",
+          "picture": "He looks down, and now he is down there.",
+          "sound": "The theme comes back under the line.",
+          "watch": "Cassian stays left."
+        },
+        "zoom": [
+          1,
+          1
+        ],
+        "turn": [
+          2,
+          0.6
+        ],
+        "arrows": [
+          [
+            "start",
+            "M560 250 L620 160",
+            "looks up"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "name": "the coat",
+      "duration": 3.6,
+      "tier": "camera",
+      "refs": [
+        "a4_world_of_thieves/board/shot_08_ref.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the layout, the poses and which side everyone is on. Medium close-up of a man about sixty with long, wild grey hair streaked with bright blue, a short grey goatee, tired pale blue eyes, and a raw, dark red burn scar that forks down over the eye on the left of the picture and across that cheek. He sits at the left of the picture, leaning back against a curved, broken piece of a big brass ring that has fallen to the deck, looking to the right and a little down. He wears a scorched white admiral's coat with blue lapels, a high blue collar with gold scrollwork, a polished gold neck plate, thick gold rope epaulettes and medals. No cape and no hat. Strapped across his chest just below the neck plate is a scorched brass harness with one round cyan core, cracked and glowing weakly. His bare hand, with thin dark red burns across the back of it, holds the edge of the blue and gold lapel, as if he is feeling the cloth. Mouth closed. He looks at the coat as a bad bargain. Behind him, out of focus, the dim cracked cyan crystal with fine, natural cracks.",
+      "motion": "Slow push in on his hand and the lapel.",
+      "use_audio": false,
+      "check": [
+        "First frame: the same man as shot 2, scar on the LEFT",
+        "First frame: one hand, five fingers, on the lapel",
+        "First frame: burns, no blood",
+        "First frame: one harness, one core"
+      ],
+      "fallback": "Already free. For 4 credits, a `budget` clip could let his fingers close on the cloth.",
+      "board": {
+        "function": "Confession",
+        "size": "Medium close-up, 65mm",
+        "start": "His hand finds the coat.",
+        "end": "Closer on the cloth.",
+        "why": "This is what he sold them all for, and we can see how little it is.",
+        "light": "Weak cyan from the harness.",
+        "sound": "Cloth. The low theme.",
+        "emotion": "Regret",
+        "gives": "The coat was the price.",
+        "eye": "His hand",
+        "details": [
+          "Burnt hand on clean gold",
+          "Soot on the white",
+          "Medals he didn't earn"
+        ],
+        "join": {
+          "id": "7>8",
+          "type": "Straight cut",
+          "picture": "From his whole body to his hand.",
+          "sound": "The theme carries on.",
+          "watch": "Same hand burns as in The Price of Power."
+        },
+        "zoom": [
+          1,
+          1
+        ],
+        "turn": [
+          9,
+          1
+        ],
+        "arrows": []
+      },
+      "camera": {
+        "zoom": [
+          1,
+          1.08
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "name": "it only runs one way",
+      "duration": 5,
+      "tier": "budget",
+      "refs": [
+        "a4_world_of_thieves/board/shot_09_ref.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the layout, the poses and which side everyone is on. Extreme close-up of a scorched brass device strapped across a man's chest with brown leather straps, over a white coat with blue and gold lapels. On its left, one round glass core, cracked, glowing a weak cyan. On its right, a round brass dial with a dark red pointer, turned as far as it goes, and seven small glowing cyan marks around it, with no numbers and no letters. A man's bare hand, with thin dark red burns across the back, reaches in from the lower right, his fingers on the pointer. White sleeve, blue cuff with a gold edge. Soot around the core.",
+      "motion": "The fingers push hard against the pointer, trying to turn it back. The pointer doesn't move at all. The hand trembles, gives up, and slides away out of the bottom right of the frame. The core flickers. Camera locked.",
+      "use_audio": false,
+      "check": [
+        "First frame: matches the harness in The Price of Power shot 5: core LEFT, dial RIGHT",
+        "First frame: no numbers or letters",
+        "First frame: one hand, five fingers",
+        "Clip: the pointer NEVER moves",
+        "Clip: one hand, and it leaves the frame"
+      ],
+      "fallback": "Free: `camera` tier with `\"zoom\": [1, 1.05]`. The line says what the hand can't.",
+      "board": {
+        "function": "Proof",
+        "size": "Insert, 100mm macro",
+        "start": "He tries to turn it back.",
+        "end": "It won't move. The hand gives up.",
+        "why": "In the last movie he turned this dial himself, with one easy move. Now it is a lock.",
+        "light": "Weak cyan from the cracked core.",
+        "sound": "The theme stops. Brass strains. The hum stutters.",
+        "emotion": "Horror",
+        "gives": "He is a prisoner of the thing he took.",
+        "eye": "The pointer",
+        "details": [
+          "Pointer stuck at the top",
+          "Trembling fingers",
+          "Cracked core"
+        ],
+        "join": {
+          "id": "8>9",
+          "type": "Straight cut",
+          "picture": "From his hand on the coat to his hand on the dial.",
+          "sound": "The music stops on the cut.",
+          "watch": "Match The Price of Power's harness exactly."
+        },
+        "zoom": [
+          1,
+          1
+        ],
+        "turn": [
+          3.1,
+          0.5
+        ],
+        "arrows": [
+          [
+            "start",
+            "M900 440 A150 150 0 0 1 760 500",
+            "won't turn"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "name": "he was used",
+      "duration": 4,
+      "tier": "budget",
+      "refs": [
+        "a4_world_of_thieves/stills/shot_08.png"
+      ],
+      "still": "Edit this image. A moment later, his hand has dropped out of the picture. His head is bowed, chin low, and he looks down at the glowing core on his chest. His brow is heavy with bitter understanding. Mouth closed. The light on his chest is weaker. Keep his face, scar, hair, goatee, coat, harness, position and the camera exactly the same.",
+      "motion": "He stares down at the core on his chest as its light flickers. Slowly he understands, and his jaw tightens. At the end he starts to lift his eyes to the right. His mouth stays closed. Camera locked.",
+      "use_audio": false,
+      "check": [
+        "First frame: the same man and place as shot 8",
+        "First frame: he looks DOWN at the harness",
+        "First frame: mouth CLOSED",
+        "Clip: his eyes start to come up only at the end",
+        "Clip: his face doesn't change shape"
+      ],
+      "fallback": "Free: `camera` tier with `\"zoom\": [1.06, 1]`, a slow pull back.",
+      "board": {
+        "function": "Realisation",
+        "size": "Medium close-up, 65mm",
+        "start": "He looks down at the core.",
+        "end": "His eyes start to come up.",
+        "why": "He says out loud what the dial has just shown us.",
+        "light": "The weakest light in the movie.",
+        "sound": "Only the room. No theme.",
+        "emotion": "Bitterness",
+        "gives": "The Emperor used him as a test.",
+        "eye": "His eyes",
+        "details": [
+          "Bowed head",
+          "Flickering light",
+          "Jaw tightens"
+        ],
+        "join": {
+          "id": "9>10",
+          "type": "Straight cut",
+          "picture": "From the core to the man looking at it.",
+          "sound": "The silence holds.",
+          "watch": "The core must look the same size and colour."
+        },
+        "zoom": [
+          1,
+          1
+        ],
+        "turn": [
+          2,
+          0.6
+        ],
+        "arrows": [
+          [
+            "start",
+            "M560 260 L560 420",
+            "looks down"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "name": "finish it",
+      "duration": 6,
+      "tier": "budget",
+      "refs": [
+        "a4_world_of_thieves/stills/shot_05.png"
+      ],
+      "still": "Edit this image. Move closer, so his face fills the left and middle of the picture. He looks up and to the right at someone standing over him, just out of frame. His eyes are wet and wide open, pleading, with all his pride gone. His mouth is closed. Keep his face, scar, hair, goatee, collar, the light and the background exactly the same.",
+      "motion": "He holds the captain's gaze, just out of frame at the right, pleading. For three seconds he hardly moves. Then his strength goes. His eyes fall, his shoulders sink, and he breathes out. His mouth stays closed. Very slow push in.",
+      "use_audio": false,
+      "check": [
+        "First frame: the same man as shot 5, closer",
+        "First frame: forked red scar on the LEFT",
+        "First frame: pleading, not angry, mouth CLOSED",
+        "Clip: he holds the look for about three seconds before his eyes fall",
+        "Clip: his face stays the same man all the way through",
+        "Clip: no tears running, no sobbing"
+      ],
+      "fallback": "Free: `camera` tier with `\"zoom\": [1, 1.12]`. The eyes do the work.",
+      "board": {
+        "function": "Climax",
+        "size": "Extreme close-up, 100mm",
+        "start": "He looks up and asks.",
+        "end": "His eyes fall. He's done.",
+        "why": "The longest look in the movie. A proud man asks for help.",
+        "light": "Cyan, warmer on one side of his face.",
+        "sound": "One low note of the theme.",
+        "emotion": "Grief",
+        "gives": "He hands the captain the job he couldn't do.",
+        "eye": "His eyes",
+        "details": [
+          "Wet eyes",
+          "He uses the captain's title",
+          "Shoulders sink"
+        ],
+        "join": {
+          "id": "10>11",
+          "type": "Straight cut",
+          "picture": "His eyes come up, and we are closer.",
+          "sound": "The theme's low note starts.",
+          "watch": "He must be pleading, not threatening."
+        },
+        "zoom": [
+          1,
+          1
+        ],
+        "turn": [
+          3.4,
+          1.2
+        ],
+        "arrows": []
+      }
+    },
+    {
+      "id": 12,
+      "name": "for Ria",
+      "duration": 6,
+      "tier": "budget",
+      "refs": [
+        "a4_world_of_thieves/stills/shot_03.png"
+      ],
+      "still": "Edit this image. Seen from lower down, looking up at him. The captain now stands tall. His jaw is set, his eyes are hard and clear, and he looks down and to the left at someone below, out of frame. Mouth closed. The cyan light from the left is brighter. Keep his face, headband, coat, strap and which way he faces exactly the same.",
+      "motion": "He rises into the frame until he stands tall. He looks down at the man on the deck, just out of frame at the lower left. For a moment there is grief in his eyes. Then his jaw sets, and at the end he lifts his head and looks away, up and to the left. His mouth stays closed.",
+      "use_audio": false,
+      "check": [
+        "First frame: the same captain as shot 3, facing LEFT",
+        "First frame: we look UP at him",
+        "Clip: he never turns to the right",
+        "Clip: his face stays the same man",
+        "Clip: grief, then resolve. No smirk"
+      ],
+      "fallback": "Free: `camera` tier with `\"zoom\": [1.08, 1]`.",
+      "board": {
+        "function": "Answer",
+        "size": "Low close-up, 50mm",
+        "start": "He stands up.",
+        "end": "Grief turns into resolve.",
+        "why": "He won't forgive him, but he'll go. We look up at him for the first time.",
+        "light": "Brighter cyan as the crystal wakes.",
+        "sound": "The theme starts to climb.",
+        "emotion": "Resolve",
+        "gives": "He goes for Ria, not for Cassian.",
+        "eye": "His eyes",
+        "details": [
+          "He stands",
+          "Ria's name",
+          "He looks to the crystal"
+        ],
+        "join": {
+          "id": "11>12",
+          "type": "Straight cut",
+          "picture": "Cassian's eyes fall. The captain rises.",
+          "sound": "The theme climbs on the cut.",
+          "watch": "Ria was hit in For the Free Skies."
+        },
+        "zoom": [
+          1,
+          1
+        ],
+        "turn": [
+          0.9,
+          0.9
+        ],
+        "arrows": [
+          [
+            "start",
+            "M1080 560 L1080 330",
+            "stands"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "name": "she's dropping",
+      "duration": 4,
+      "tier": "budget",
+      "refs": [
+        "a4_world_of_thieves/stills/shot_01.png"
+      ],
+      "still": "Edit this image. A few minutes later, the smoke has gone and the room is dimmer. The crystal glows weakly. Keep both men, their poses, the two swords on the deck, the fallen brass ring, the room and the camera exactly the same.",
+      "motion": "For one second nothing moves. Then the crystal flares blinding cyan-white, new cracks race across it, and the whole room lurches and tilts to the right. Sparks fall from above. The two swords slide across the deck to the right. The captain staggers one step and looks up at the crystal, still with his back to us. The slumped man doesn't get up. The camera shakes.",
+      "use_audio": false,
+      "check": [
+        "First frame: the same room and men as shot 1",
+        "Clip: the captain never shows us his face",
+        "Clip: the crystal cracks but stays whole",
+        "Clip: Cassian stays down",
+        "Clip: the tilt is to the right"
+      ],
+      "fallback": "Free: `camera` tier with `\"zoom\": [1, 1.16]` and the `drop` sound. A flash at 57.2 covers the missing movement.",
+      "board": {
+        "function": "Turn",
+        "size": "Wide, 24mm",
+        "start": "Quiet. The first shot again.",
+        "end": "The crystal flares and the ship starts to fall.",
+        "why": "The scene ends where it began, and then the floor goes.",
+        "light": "Dim, then blinding.",
+        "sound": "Silence. Then the crystal breaks and the alarm starts.",
+        "emotion": "Alarm",
+        "gives": "The Gale is falling, and there's no more time to talk.",
+        "eye": "The crystal",
+        "details": [
+          "Same frame as shot 1",
+          "Swords slide",
+          "The deck tilts"
+        ],
+        "join": {
+          "id": "12>13",
+          "type": "Straight cut",
+          "picture": "He looks to the crystal. We see it.",
+          "sound": "The theme holds one note.",
+          "watch": "The room must match shot 1."
+        },
+        "zoom": [
+          1,
+          1
+        ],
+        "turn": [
+          1.5,
+          0.3
+        ],
+        "arrows": [
+          [
+            "start",
+            "M700 620 L860 650",
+            "slides"
+          ]
+        ]
+      }
+    }
+  ],
+  "music": null,
+  "cues": [
+    {
+      "file": "audio/chamber.wav",
+      "at": 0,
+      "gain_db": -15,
+      "seconds": 14.6,
+      "fade_in": 0.1,
+      "fade_out": 0.6
+    },
+    {
+      "file": "audio/fades.wav",
+      "at": 0,
+      "gain_db": -9
+    },
+    {
+      "file": "audio/swords.wav",
+      "at": 0.55,
+      "gain_db": -13
+    },
+    {
+      "file": "audio/HullCreak.wav",
+      "at": 3.4,
+      "gain_db": -17
+    },
+    {
+      "file": "audio/harness.wav",
+      "at": 4.6,
+      "gain_db": -22,
+      "seconds": 9.6,
+      "fade_in": 0.6,
+      "fade_out": 0.6
+    },
+    {
+      "file": "audio/ThunderDistant.wav",
+      "at": 7.6,
+      "gain_db": -20
+    },
+    {
+      "file": "audio/chime.wav",
+      "at": 11.3,
+      "gain_db": -24
+    },
+    {
+      "file": "audio/score_base_intro.wav",
+      "at": 8.6,
+      "gain_db": -19,
+      "fade_in": 0.8
+    },
+    {
+      "file": "audio/score_base_loop.wav",
+      "at": 14.2,
+      "gain_db": -9,
+      "seconds": 7.0,
+      "fade_in": 0.5,
+      "fade_out": 0.08
+    },
+    {
+      "file": "audio/wind.wav",
+      "at": 14.0,
+      "gain_db": -15,
+      "seconds": 7.2,
+      "fade_in": 0.7,
+      "fade_out": 0.06
+    },
+    {
+      "file": "audio/chamber.wav",
+      "at": 21.2,
+      "gain_db": -19,
+      "start": 16,
+      "seconds": 36,
+      "fade_in": 0.1,
+      "fade_out": 0.1
+    },
+    {
+      "file": "audio/harness.wav",
+      "at": 21.2,
+      "gain_db": -23,
+      "start": 4,
+      "seconds": 13.1,
+      "fade_in": 0.05,
+      "fade_out": 0.1
+    },
+    {
+      "file": "audio/chime.wav",
+      "at": 24.3,
+      "gain_db": -21
+    },
+    {
+      "file": "audio/score_base_loop.wav",
+      "at": 26.7,
+      "gain_db": -20,
+      "start": 12.5,
+      "seconds": 7.6,
+      "fade_in": 1.2,
+      "fade_out": 0.08
+    },
+    {
+      "file": "audio/ThunderDistant.wav",
+      "at": 29.0,
+      "gain_db": -23
+    },
+    {
+      "file": "audio/harness.wav",
+      "at": 34.3,
+      "gain_db": -22,
+      "start": 17.5,
+      "seconds": 9,
+      "fade_in": 0.05,
+      "fade_out": 0.8
+    },
+    {
+      "file": "audio/LeverClunk.wav",
+      "at": 34.9,
+      "gain_db": -23
+    },
+    {
+      "file": "audio/PlatingCrack.wav",
+      "at": 36.1,
+      "gain_db": -28
+    },
+    {
+      "file": "audio/LeverClunk.wav",
+      "at": 36.6,
+      "gain_db": -25
+    },
+    {
+      "file": "audio/ShockZap.wav",
+      "at": 38.2,
+      "gain_db": -28
+    },
+    {
+      "file": "audio/HullCreak.wav",
+      "at": 41.2,
+      "gain_db": -20
+    },
+    {
+      "file": "audio/score_base_loop.wav",
+      "at": 43.3,
+      "gain_db": -18,
+      "start": 29,
+      "seconds": 6.2,
+      "fade_in": 1.5,
+      "fade_out": 0.3
+    },
+    {
+      "file": "audio/score_base_loop.wav",
+      "at": 49.3,
+      "gain_db": -12,
+      "start": 35,
+      "seconds": 7.8,
+      "fade_in": 0.4,
+      "fade_out": 0.12
+    },
+    {
+      "file": "audio/HullCreak.wav",
+      "at": 51.9,
+      "gain_db": -20
+    },
+    {
+      "file": "audio/chime.wav",
+      "at": 54.6,
+      "gain_db": -20
+    },
+    {
+      "file": "audio/drop.wav",
+      "at": 56.9,
+      "gain_db": -5.5
+    },
+    {
+      "file": "audio/LightningCrack.wav",
+      "at": 57.1,
+      "gain_db": -17
+    },
+    {
+      "file": "audio/chamber.wav",
+      "at": 57.0,
+      "gain_db": -12,
+      "start": 52,
+      "seconds": 2.3,
+      "fade_in": 0.05,
+      "fade_out": 0.6
+    },
+    {
+      "file": "audio/HullAlarm.wav",
+      "at": 57.8,
+      "gain_db": -19,
+      "fade_out": 0.4
+    }
+  ],
+  "captions": [
+    {
+      "start": 1.9,
+      "end": 4.7,
+      "speaker": "Grand Admiral Cassian",
+      "portrait": "CassianUnleashed",
+      "text": "Heh... Twin blades, and all the Armada's gold."
+    },
+    {
+      "start": 5.3,
+      "end": 7.7,
+      "speaker": "Grand Admiral Cassian",
+      "portrait": "CassianUnleashed",
+      "text": "And it still wasn't enough."
+    },
+    {
+      "start": 8.4,
+      "end": 10.6,
+      "speaker": "Captain",
+      "portrait": "Vane",
+      "text": "You built the Gale with us, Cassian."
+    },
+    {
+      "start": 10.8,
+      "end": 12.4,
+      "speaker": "Captain",
+      "portrait": "Vane",
+      "text": "Was it worth it?"
+    },
+    {
+      "start": 12.7,
+      "end": 14.15,
+      "speaker": "Grand Admiral Cassian",
+      "portrait": "CassianUnleashed",
+      "text": "Open your eyes."
+    },
+    {
+      "start": 14.35,
+      "end": 19.0,
+      "speaker": "Grand Admiral Cassian",
+      "portrait": "CassianUnleashed",
+      "text": "From the Scrap-Winds and the Smuggler's Jetstream all the way to the Sovereign Stratum,"
+    },
+    {
+      "start": 19.0,
+      "end": 21.15,
+      "speaker": "Grand Admiral Cassian",
+      "portrait": "CassianUnleashed",
+      "text": "there's only one trade left alive."
+    },
+    {
+      "start": 21.6,
+      "end": 23.9,
+      "speaker": "Grand Admiral Cassian",
+      "portrait": "CassianUnleashed",
+      "text": "We are all thieves."
+    },
+    {
+      "start": 24.35,
+      "end": 26.55,
+      "speaker": "Grand Admiral Cassian",
+      "portrait": "CassianUnleashed",
+      "text": "Every last one of us."
+    },
+    {
+      "start": 26.9,
+      "end": 30.55,
+      "speaker": "Grand Admiral Cassian",
+      "portrait": "CassianUnleashed",
+      "text": "We've spent our whole lives running, and I was tired of running."
+    },
+    {
+      "start": 30.85,
+      "end": 34.1,
+      "speaker": "Grand Admiral Cassian",
+      "portrait": "CassianUnleashed",
+      "text": "So when the Emperor offered me a coat, I took it."
+    },
+    {
+      "start": 34.5,
+      "end": 36.95,
+      "speaker": "Grand Admiral Cassian",
+      "portrait": "CassianUnleashed",
+      "text": "Then he locked this harness round my ribs."
+    },
+    {
+      "start": 37.2,
+      "end": 39.1,
+      "speaker": "Grand Admiral Cassian",
+      "portrait": "CassianUnleashed",
+      "text": "It only runs one way."
+    },
+    {
+      "start": 39.5,
+      "end": 43.15,
+      "speaker": "Grand Admiral Cassian",
+      "portrait": "CassianUnleashed",
+      "text": "Now I know he was just using me to test his new lightning weapon."
+    },
+    {
+      "start": 43.7,
+      "end": 45.9,
+      "speaker": "Grand Admiral Cassian",
+      "portrait": "CassianUnleashed",
+      "text": "End his thievery, Captain.",
+      "new_line": true
+    },
+    {
+      "start": 46.3,
+      "end": 49.1,
+      "speaker": "Grand Admiral Cassian",
+      "portrait": "CassianUnleashed",
+      "text": "I wasn't strong enough to do it myself."
+    },
+    {
+      "start": 49.9,
+      "end": 52.0,
+      "speaker": "Captain",
+      "portrait": "Vane",
+      "text": "I'll go. Not for you, Cassian."
+    },
+    {
+      "start": 52.2,
+      "end": 55.1,
+      "speaker": "Captain",
+      "portrait": "Vane",
+      "text": "For Ria, and for every port you helped him starve."
+    }
+  ],
+  "board_end": {
+    "id": "out",
+    "type": "Cut to black, 0.3 s",
+    "picture": "The flare fills the room. The next scene opens with the ship falling.",
+    "sound": "The alarm carries into it.",
+    "watch": ""
+  }
+}

@@ -1,0 +1,737 @@
+{
+  "id": "p_mutiny_betrayal",
+  "title": "The Mutiny: Betrayal",
+  "mission": "p_mutiny",
+  "phase": "The Mutiny",
+  "queue": {
+    "order": 1,
+    "approved": "2026-12-23"
+  },
+  "style": {
+    "still": "Rich inked comic style: dark ink outlines of varying weight, painted shading with soft gradients and fine hatching, detailed worn textures, slightly muted colours, cinematic light, no halftone dots. No text, no borders, no logos.",
+    "motion": "Keep the inked comic look and the dark outlines constant in every frame. One continuous shot. Serious, tense drama. Faces stay restrained: mouths closed, nobody speaks, no grins, no teeth showing."
+  },
+  "batches": [
+    {
+      "name": "Look test",
+      "jobs": [
+        "3 still",
+        "5 still",
+        "1 still"
+      ],
+      "goal": "Find out whether the sunset look, both men's faces and the four-person deck work, for the price of three pictures.",
+      "stop": "Show the user all three. Go on only if Cassian and Morrow match their portraits and the style matches the heist. If the deck fails twice, fix its panel in `board/draw.py` before paying for a third try."
+    },
+    {
+      "name": "The other stills",
+      "jobs": [
+        "6 still",
+        "4 still",
+        "4 end still",
+        "7 still",
+        "7 end still",
+        "8 still",
+        "8 end still",
+        "2 still"
+      ],
+      "goal": "Finish every first and last frame. Shot 4 is an edit of shot 1's picture, so shot 1 must be approved first.",
+      "stop": "Run `python3 tools/cutscene.py build p_mutiny_betrayal --animatic`. It now cuts the real stills together. Show the user, and settle every join here, where a fix costs 1.5 credits and not 5."
+    },
+    {
+      "name": "The betrayal",
+      "jobs": [
+        "5 video",
+        "6 video",
+        "4 video"
+      ],
+      "goal": "The three clips that carry the scene: the reveal, Cassian's face and the blast.",
+      "stop": "If these hold up, the rest is safe to buy. If faces drift, stop and rethink the model before spending more."
+    },
+    {
+      "name": "The rest",
+      "jobs": [
+        "3 video",
+        "7 video",
+        "1 video",
+        "2 video",
+        "8 video"
+      ],
+      "goal": "In order of need. If credits run out partway, use the free version named under each shot that is left.",
+      "stop": "Build the movie and review it before paying for any retake."
+    }
+  ],
+  "handoff": [
+    "Phase: mission `p_mutiny`, \"The Mutiny\". Add `\"movie\": \"p_mutiny_betrayal\"` to it in `campaign_content.json`.",
+    "Remove the first 8 shots from `Assets/Game/Resources/Cutscenes/p_mutiny_the_mutiny.json`, or the betrayal plays twice. They run from Mirren's \"Two patrols sunk\" to the narrator's \"how they'd found us so fast\". The scene then opens on \"Round them up\". Check the lines, not the count, because that file is still being edited.",
+    "The phase already sets `the_sovereign_descends` as its music, so the in-engine part picks up the same song. Listen for a clumsy restart after the movie's fade.",
+    "Run `python3 tools/gen_story_docs.py` in the Unity project, then `unity-clone-test --filter CutsceneTests`."
+  ],
+  "shots": [
+    {
+      "id": 1,
+      "name": "toast wide",
+      "duration": 4.5,
+      "tier": "budget",
+      "refs": [
+        "p_mutiny_betrayal/board/shot_01_start.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the layout, the poses and which side everyone is on. The deck of a wooden pirate airship at sunset, seen at eye level. Exactly four people, each holding one pewter tankard of ale. Draw their bodies properly, with natural adult proportions, from boots to hat, and keep the outfits shown. At the left, an old sailor keeps the same face, white moustache, blue brimmed storm hat tied under his chin and cream cable-knit sweater, with a knee-length navy greatcoat open over it, grey trousers and dark brown boots. Next to him, a tall, broad-shouldered man. We see only his back: he is turned away from us, towards the captain, and his face is hidden. Never turn him around. From behind we see shaggy dark brown hair, the knot and tails of a red headband, the back of a dark navy coat-shirt with sleeves rolled to the elbow, one brown leather strap running diagonally across his back, a wide brown belt with pouches, metal clips and a coil of rope, brown fingerless gloves, dark trousers and brown knee boots with folded cuffs. In the middle, on the raised deck beside the ship's wheel, the captain keeps the same face, grey hair, full grey beard and scar over one eye, a crimson tricorne with a white plume, and a weathered knee-length crimson coat with gold trim over an open cream shirt, a wide brown belt, black trousers and black boots. At the right, a young woman keeps the same face, wild red curls, brass goggles on her forehead, freckles, cream shirt, brown leather vest, a brown belt with a powder horn, grey trousers and dark buckled boots, and holds her tankard high. They look glad and tired, mouths closed. A closed square wooden hatch lies in the planks at the right. A crimson pennant streams from the rigging. Low peach-gold sunset light from the left, a pink sea of clouds behind.",
+      "motion": "The young woman pushes her tankard higher and ale slops over the rim. The old sailor and the captain raise theirs in answer. The man in the red headband stays with his back to us. The crimson pennant snaps in the wind, then sinks limp in the last second. The hatch at the right stays shut. Slow push in.",
+      "use_audio": false,
+      "check": [
+        "First frame: exactly four people and one tankard each, no doubled hats or arms",
+        "First frame: the First Mate has his back to us and matches the left-hand figure in `bible/characters/CaptainHeist.png`: tall and broad-shouldered, shaggy dark hair, navy coat-shirt, one strap, pouch belt with rope, cuffed boots. The Krag shoot's first try turned him round, so look for this first",
+        "First frame: the closed hatch is clear to see at the right, above y=568 (the dialogue box covers everything below)",
+        "First frame: Cassian's plume, scar and crimson coat match his portrait",
+        "First frame: below the chest, outfits match bible/models/: Tobin's open navy greatcoat, Cassian's knee-length coat and black boots, Mirren's grey trousers and belt",
+        "Clip: the hatch stays shut and nobody turns into someone else",
+        "Clip: tankards stay in the hands that hold them",
+        "Clip: mouths stay closed and no wide grins"
+      ],
+      "fallback": "Free: change `tier` to `camera` with `\"camera\": {\"zoom\": [1, 1.07]}`. The push-in over the still carries the shot, as in the heist's shot 1. If the First Mate faces us: free, put `board/art/HeroBack.png` over him, the way `a1_krag_dead_weight/stills/repair.py` does in `shot_02_back`.",
+      "board": {
+        "function": "Establish",
+        "size": "Wide, eye level, 24mm",
+        "start": "Whole crew on deck. Pennant streaming. Hatch shut at right.",
+        "end": "Slightly closer. Cups up. Pennant starting to sag.",
+        "why": "We drift in because we are being let into the party.",
+        "light": "Sunset from the left. Amber lanterns.",
+        "sound": "Skyward Regatta and wind.",
+        "emotion": "Relief",
+        "gives": "They won, and they like each other.",
+        "eye": "Mirren, right, then up to the pennant",
+        "details": [
+          "Wind in the pennant",
+          "Ale slopping over the rim",
+          "Tankard raised"
+        ],
+        "join": {
+          "id": "in",
+          "type": "Fade up from black, 0.45 s",
+          "picture": "The game has just left \"Aboard the Gale\" on an exterior shot, so a new place is expected.",
+          "sound": "Music and wind rise with the picture.",
+          "watch": ""
+        },
+        "zoom": [
+          1,
+          1.07
+        ],
+        "turn": [
+          3.1,
+          0.8
+        ],
+        "arrows": [
+          [
+            "end",
+            "M640 640 V560",
+            "push in"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "name": "wind dies",
+      "duration": 4.5,
+      "tier": "budget",
+      "refs": [
+        "p_mutiny_betrayal/board/shot_02_start.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the layout, the poses and which side everyone is on. Close-up of an old sailor at the left. He keeps the same face, white moustache, blue brimmed storm hat tied under his chin and cream cable-knit sweater, with a navy greatcoat open over it. His mouth is closed, a trace of a smile left in his eyes. Behind him, softly out of focus, a large cream sail hangs slack in folds and a crimson pennant hangs straight down, dead still. Low peach-gold sunset light from the left, a pink sea of clouds behind.",
+      "motion": "The warmth fades from the old sailor's face. His eyes climb slowly to the slack sail, hold there, then slide to the right of the frame. His head barely moves. The sail and the pennant hang completely still. Camera locked.",
+      "use_audio": false,
+      "check": [
+        "First frame: the pennant hangs straight down",
+        "First frame: he is on the left, with empty space at the right",
+        "First frame: the navy greatcoat is open over the sweater, as in shot 1",
+        "Clip: his eyes end looking RIGHT. If they go left, the cut to Cassian reads backwards: reject it",
+        "Clip: the pennant and the sail never move",
+        "Clip: his mouth stays closed under the moustache"
+      ],
+      "fallback": "Free: `camera` tier with `\"zoom\": [1, 1.04]`. Shift the pupils by hand between two copies of the still and use the second as `end_still`.",
+      "board": {
+        "function": "Pressure",
+        "size": "Close-up, 85mm",
+        "start": "Tobin on the left third, half a smile left. Pennant limp.",
+        "end": "Smile gone. Eyes to the right, at the helm.",
+        "why": "The camera stops dead because the wind has.",
+        "light": "Same sunset. No moving shadows.",
+        "sound": "Music and wind cut out together. One hull creak.",
+        "emotion": "Unease",
+        "gives": "Something is wrong, and only the old hand feels it.",
+        "eye": "His eyes, then the dead pennant",
+        "details": [
+          "Still air",
+          "Smile fading",
+          "Limp pennant"
+        ],
+        "join": {
+          "id": "1>2",
+          "type": "Straight cut",
+          "picture": "Shot 1 ends as the pennant sags. Shot 2 opens with it already limp behind Tobin. He stays on the left.",
+          "sound": "Music and wind stop on the cut.",
+          "watch": "If the pennant is still flying at the end of 1, trim the tail."
+        },
+        "zoom": [
+          1,
+          1
+        ],
+        "turn": [
+          2.4,
+          0.8
+        ],
+        "arrows": [
+          [
+            "end",
+            "M470 210 H640",
+            "looks to helm"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "name": "the toast",
+      "duration": 3.25,
+      "tier": "budget",
+      "refs": [
+        "p_mutiny_betrayal/board/shot_03_start.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the layout, the poses and which side everyone is on. Medium shot of a pirate captain from slightly below, waist up, standing beside his ship's wheel. He keeps the same face, grey hair, full grey beard and scar over one eye, a crimson tricorne with a white plume, and a weathered crimson coat with gold trim over an open cream shirt. He holds one pewter tankard of ale at shoulder height in the hand at the left. His other hand is out of frame. He looks proud, with the faintest smirk, mouth closed, no teeth. A lantern and a rope behind him. Low peach-gold sunset light from the left, a pink sea of clouds behind.",
+      "motion": "The captain raises the tankard in one smooth, slow move until it is high above his hat, and holds it there. Once, his eyes flick to the right of the frame and back. His mouth stays closed. Very slow push in from below.",
+      "use_audio": false,
+      "check": [
+        "First frame: one tankard, one visible hand",
+        "First frame: mouth closed. His portrait shows teeth, so the first try may too",
+        "First frame: the wheel is at the right and he is left of centre",
+        "Clip: the tankard ends at its highest point and stays in frame",
+        "Clip: no second hand appears on the tankard",
+        "Clip: the glance goes right, towards the hatch. It is a clue that he planned this. Keep the take without it if the rest is good"
+      ],
+      "fallback": "Cut the arm and tankard out of the still and raise them by hand, the way `p_heist_intro/shots/shot_07_parts/` moves the musket.",
+      "board": {
+        "function": "Power",
+        "size": "Medium, low angle, 35mm",
+        "start": "Cassian at the wheel, tankard at his shoulder.",
+        "end": "Tankard at its highest. One glance to the right.",
+        "why": "Low and rising with the cup, so the fall is further.",
+        "light": "Sunset on his face. Sky behind.",
+        "sound": "Silence. No music, no wind.",
+        "emotion": "Warmth, slightly too loud",
+        "gives": "He is the man they all trust.",
+        "eye": "The tankard going up",
+        "details": [
+          "Silence around him",
+          "A glance at the hatch",
+          "Tankard at its peak"
+        ],
+        "join": {
+          "id": "2>3",
+          "type": "Straight cut on a look",
+          "picture": "Tobin looks right and up. The next frame is what he sees: Cassian raising the cup.",
+          "sound": "Silence holds across the cut.",
+          "watch": "If Tobin looks left, the cut reads backwards. Reject the take."
+        },
+        "zoom": [
+          1,
+          1.05
+        ],
+        "turn": [
+          0.9,
+          0.5
+        ],
+        "arrows": [
+          [
+            "start",
+            "M170 560 V330",
+            "cup rises"
+          ],
+          [
+            "end",
+            "M690 330 H860",
+            "glance"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "name": "the blast",
+      "duration": 2.5,
+      "transition": {
+        "type": "flash",
+        "seconds": 0.25
+      },
+      "tier": "budget",
+      "refs": [
+        "p_mutiny_betrayal/stills/shot_01.png"
+      ],
+      "still": "Edit this image. It is one moment later: the square hatch at the right has just been blown open from below. A bright orange fireball and broken planks burst up out of it, with black smoke rising above. Orange firelight falls on everyone from the right. The old sailor at the left and the man in the red headband are thrown back a step. The man in the red headband still has his back to us, his face hidden, with one arm up against the blast. The captain at the wheel stands firm and steady, one hand on the wheel. The young woman at the right is hidden behind the fireball. Three pewter tankards hang in mid-air. The crimson pennant hangs limp. Keep the deck, the camera, the faces, the costumes, the sunset sky and the drawing style exactly as they are.",
+      "end_refs": [
+        "p_mutiny_betrayal/stills/shot_04.png"
+      ],
+      "end_still": "Edit this image. A few seconds later, thick black smoke has rolled in from the right and covers almost the whole picture. Only faint shapes of the rail and the mast show at the far left edge. A dim orange glow burns through the smoke just right of the centre. No people can be seen. The picture is very dark. Keep the drawing style exactly as it is.",
+      "motion": "The blast throws planks up and out. The old sailor and the man in the red headband stagger back and the tankards fall. The captain does not flinch and keeps his hand on the wheel. Thick black smoke rolls in from the right to the left until it covers the whole frame. One hard jolt, then the camera is locked.",
+      "use_audio": false,
+      "check": [
+        "First frame: same deck and same framing as shot 1, so the flash hides the join",
+        "First frame: the First Mate still has his back to us, in the same clothes as shot 1",
+        "First frame: Cassian is steady while the others are thrown back",
+        "First frame: Mirren is gone behind the fire, not half melted into it",
+        "Last frame: dark almost to the edges, with the glow right of centre at about x=830, y=400. Pale smoke would show the join",
+        "Clip: smoke travels right to left",
+        "Clip: people are covered by the smoke, not dissolved"
+      ],
+      "fallback": "Free: hold the still with a camera shake and slide hand-made smoke over it, ending on `stills/shot_04_end.png`. At 2.5 seconds behind a white flash, that reads well.",
+      "board": {
+        "function": "Impact",
+        "size": "Wide, 24mm, the same view as shot 1",
+        "start": "Hatch already bursting at right. Cups in the air.",
+        "end": "Black smoke covers the frame. Orange glow right of centre.",
+        "why": "Locked, so only the blast moves the frame.",
+        "light": "White, then orange from the right.",
+        "sound": "Boom 3 frames before the cut, timber breaking, ringing silence.",
+        "emotion": "Shock",
+        "gives": "The party is over.",
+        "eye": "The hatch, right",
+        "details": [
+          "Blast heat and planks",
+          "Crew thrown back, Cassian is not",
+          "Tankards falling"
+        ],
+        "join": {
+          "id": "3>4",
+          "type": "White flash, 0.25 s",
+          "picture": "The cup is at its highest when the flash hits. Shot 4 opens with cups already in the air.",
+          "sound": "The boom lands 3 frames early and cuts off the toast.",
+          "watch": "The flash hides any change in the deck between two clips."
+        },
+        "zoom": [
+          1,
+          1
+        ],
+        "turn": [
+          0.7,
+          1.2
+        ],
+        "arrows": [
+          [
+            "start",
+            "M1130 300 L760 200",
+            "smoke"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "name": "the betrayal",
+      "duration": 6.5,
+      "transition": {
+        "type": "dissolve",
+        "seconds": 0.5
+      },
+      "tier": "budget",
+      "refs": [
+        "p_mutiny_betrayal/board/shot_05_start.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the layout, the poses and which side everyone is on. Medium shot, waist up, of a man standing in thick black smoke at the right. He keeps the same face, black tricorne with gold trim, one pair of dark round goggles over his eyes, brown hair, green coat with gold embroidery and white lace cravat. His face is clear of the smoke, grim, mouth closed. His one visible arm is stretched out towards the left, and his brown-gloved hand, black with gunpowder, holds a small flintlock pistol level, aimed at something out of frame at the left. Smoke hides his elbow and swirls round the pistol. Dark smoke fills the left half and the edges of the picture. Orange firelight from the lower right glints in his goggles and small flames burn behind him. A little peach sunset shows through the gaps.",
+      "motion": "The black smoke rolls away to the left and thins, slowly uncovering the outstretched arm and the pistol, then the deck rail and the sunset behind him. The man holds completely still with the pistol level. He swallows once. The pistol trembles very slightly. Firelight flickers in his goggles. His mouth stays closed. Camera locked.",
+      "use_audio": false,
+      "check": [
+        "First frame: one arm, one hand, one pistol, pointing left. It is a pistol, not a musket",
+        "First frame: goggles over his eyes only, with no second pair on the hat",
+        "First frame: dark overall, with the glow at the right, to match the end of shot 4",
+        "First frame: his face is clear of the smoke, because the video model only knows what it sees here",
+        "Clip: the pistol never points anywhere but left, and never fires",
+        "Clip: no second hand reaches for it",
+        "Clip: by about 2 seconds his face and the pistol are both easy to read"
+      ],
+      "fallback": "For 1.5 credits: make a second still with the smoke gone, then slide hand-cut smoke layers off to the left between the two. He only has to stand still.",
+      "board": {
+        "function": "Reveal, and the peak",
+        "size": "Medium, 50mm",
+        "start": "Morrow in the smoke, his face clear, the pistol half hidden.",
+        "end": "Smoke gone. Pistol level, pointing left.",
+        "why": "No camera move. The smoke does the revealing: first the face, then the gun.",
+        "light": "Fire from the lower right. Sunset on the left rim.",
+        "sound": "Fire. Sting on the reveal. The Sovereign Descends creeps in.",
+        "emotion": "Betrayal",
+        "gives": "It was one of us.",
+        "eye": "Goggles, then the pistol",
+        "details": [
+          "Smoke peeling away",
+          "A swallow, one tremble",
+          "Fire in the goggles"
+        ],
+        "join": {
+          "id": "4>5",
+          "type": "Smoke dissolve, 0.5 s",
+          "picture": "Shot 4 is made to end on a full frame of smoke. Shot 5 begins inside smoke, with the same glow at right.",
+          "sound": "Fire carries straight through.",
+          "watch": "Both frames must be dark. A pale smoke still would make the join visible."
+        },
+        "zoom": [
+          1,
+          1
+        ],
+        "turn": [
+          0.8,
+          0.9
+        ],
+        "arrows": [
+          [
+            "start",
+            "M420 250 H150",
+            "smoke clears"
+          ],
+          [
+            "end",
+            "M330 330 H170",
+            "aims left"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "name": "ten years",
+      "duration": 4,
+      "tier": "budget",
+      "refs": [
+        "p_mutiny_betrayal/board/shot_06_start.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the layout, the poses and which side everyone is on. Close-up of a pirate captain at the left, looking to the right of the frame. He keeps the same face, grey hair, full grey beard and scar over one eye, a crimson tricorne with a white plume, and a weathered crimson coat with gold trim over an open cream shirt. His face is hard and hurt, mouth closed in a tight line, no smile, no teeth. The ship's wheel is softly out of focus at the right, with black smoke drifting across the sky behind it. Low peach-gold sunset light from the left, and orange firelight on his right-hand cheek.",
+      "motion": "The captain stares to the right and does not blink. His jaw sets. Then the ship jolts once, orange firelight flares on his cheek, and his eyes drop to the deck below. His mouth stays closed. Thin smoke drifts to the left behind him. Very slow push in.",
+      "use_audio": false,
+      "check": [
+        "First frame: he looks RIGHT. If not, flip the still before animating. Check that the scar is still over the same eye",
+        "First frame: no smile and no teeth",
+        "First frame: same man as shot 3",
+        "Clip: his eyes drop only near the end, after 3 seconds",
+        "Clip: the scar and the plume hold their shape"
+      ],
+      "fallback": "For 1.5 credits: `camera` tier with `\"zoom\": [1, 1.08]` and `\"turn\": [3.1, 0.3]`, blending to an `end_still` with his eyes lowered.",
+      "board": {
+        "function": "Reaction",
+        "size": "Close-up, 85mm",
+        "start": "Cassian on the left, looking right at Morrow.",
+        "end": "Closer. Eyes down, at the deck.",
+        "why": "We close in as the hurt lands.",
+        "light": "Fire on the right cheek, flaring at the jolt.",
+        "sound": "Low strings and fire. A thud from below.",
+        "emotion": "Hurt",
+        "gives": "What it cost.",
+        "eye": "His eyes, then down",
+        "details": [
+          "Drifting smoke",
+          "Jaw sets, eyes drop",
+          "Fire flare"
+        ],
+        "join": {
+          "id": "5>6",
+          "type": "Straight cut, face to face",
+          "picture": "Morrow is right, looking left. Cassian is left, looking right. They read as staring at each other.",
+          "sound": "Fire and music carry straight through.",
+          "watch": "If either faces the wrong way, flip the still before animating."
+        },
+        "zoom": [
+          1,
+          1.08
+        ],
+        "turn": [
+          3.1,
+          0.3
+        ],
+        "arrows": [
+          [
+            "start",
+            "M720 330 H900",
+            "looks at Morrow"
+          ],
+          [
+            "end",
+            "M560 400 V560",
+            "eyes drop"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "name": "lift-core burning",
+      "duration": 4.5,
+      "tier": "budget",
+      "refs": [
+        "p_mutiny_betrayal/board/shot_07_start.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the layout, the poses and which side everyone is on. The engine room below the deck of a wooden airship: dark teal walls and brass pipes. At the left, an iron door with a steel wrench jammed through its wheel. Left of centre stands an older woman, seen from the waist up. She keeps the same face, dark skin, grey hair pinned up, brass goggles on her forehead, oil-stained work overalls and coiled rope on her shoulder. She holds up one lit lantern. Her face is alarmed, mouth closed. At the right, a giant glowing cyan crystal, taller than she is, stands in a round brass ring, with a few white cracks in it and orange fire licking round its base. Cyan light from the right, orange light from below.",
+      "end_refs": [
+        "p_mutiny_betrayal/stills/shot_07.png"
+      ],
+      "end_still": "Edit this image. The crystal has just exploded. A huge orange and white fireball, centred a little right of the middle, fills almost the whole picture, with small sharp cyan shards flying out at its edges. The woman, the door and the room can no longer be seen. Keep the drawing style exactly as it is.",
+      "motion": "The woman holds the lantern up and turns her face from the crystal up towards the deck above. The room shakes. White cracks race across the glowing crystal. Then it bursts into an orange fireball that swells from the right until it fills the whole frame. Slight handheld shake.",
+      "use_audio": false,
+      "check": [
+        "First frame: the wrench through the door's wheel is easy to see. It is how Morrow jammed the hatch",
+        "First frame: one lantern, one raised arm",
+        "First frame: the crystal is whole and cyan",
+        "Last frame: the fireball's centre is right of the middle, at about x=800, y=380, where shot 8's fireball starts",
+        "Last frame: no person left in it",
+        "Clip: the crystal keeps its shape until it bursts, in the last second",
+        "Clip: the fire covers her. She never burns or melts on screen. Trim the clip if she does"
+      ],
+      "fallback": "Use the good part of the clip up to the first cracks, then cut to the last-frame still with a hand-made flash and shake.",
+      "board": {
+        "function": "Pressure",
+        "size": "Medium wide, 35mm",
+        "start": "Odessa and the jammed door left, crystal right.",
+        "end": "Fireball fills the frame, right of centre.",
+        "why": "Handheld, because the ship itself is shaking.",
+        "light": "Cyan from the right, fire from below.",
+        "sound": "Fire, crystal cracking, then the blast.",
+        "emotion": "Panic",
+        "gives": "The ship is lost.",
+        "eye": "Odessa, then the crystal",
+        "details": [
+          "Fire round the crystal",
+          "The wrench through the door's wheel",
+          "Cracks in cyan glass"
+        ],
+        "join": {
+          "id": "6>7",
+          "type": "Straight cut on a look down",
+          "picture": "A thud, and Cassian's eyes drop to the deck. We cut to what is under it.",
+          "sound": "The thud comes 8 frames before the cut.",
+          "watch": "Same orange flare on both sides of the cut."
+        },
+        "zoom": [
+          1,
+          1.03
+        ],
+        "turn": [
+          3.7,
+          0.5
+        ],
+        "arrows": [
+          [
+            "start",
+            "M1180 420 H1040",
+            "cracks"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "name": "the armada",
+      "duration": 9,
+      "transition": {
+        "type": "dissolve",
+        "seconds": 0.25
+      },
+      "tier": "budget",
+      "refs": [
+        "p_mutiny_betrayal/board/shot_08_start.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the layout, the poses and which side everyone is on. High above a pink sea of clouds at sunset. Right of centre, a large pirate airship: red and white striped balloons over a dark wooden hull with gold bands. Its nose is just starting to dip, and a large orange fireball bursts from its middle. At the upper left, two enemy warships push their noses out of a tall bank of cream clouds. Each has two white and blue balloons side by side over a blue and gold hull. Exactly three ships. Low peach-gold sunset light from the left.",
+      "end_refs": [
+        "p_mutiny_betrayal/board/shot_08_end.png"
+      ],
+      "end_still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the layout, the poses and which side everyone is on. High above a pink sea of clouds at sunset, seen from further back. Right of centre and low, a small pirate airship with red and white striped balloons and a dark wooden hull tips nose-down, burning, with a tall column of black smoke rising straight up from it. At the upper left, two enemy warships hang in front of a tall bank of cream clouds, higher than the pirate ship. Each has two white and blue balloons side by side over a blue and gold hull. Exactly three ships. Low peach-gold sunset light from the left.",
+      "motion": "Slow pull back. The fireball on the striped airship rolls up into a tall column of black smoke, and the airship tips nose-down and sinks slowly. The two blue and white warships glide out of the cloud bank at the upper left, side by side, towards it. The clouds barely move.",
+      "use_audio": false,
+      "check": [
+        "First frame: exactly three ships, and the fireball at about x=800, y=380, where shot 7 ended",
+        "First frame: warships blue and white, pirate ship red and white. No mixed colours",
+        "Last frame: the same three ships and the same sky as the first frame",
+        "Last frame: nothing important in the bottom right corner (Skip button) or below y=568 (dialogue box)",
+        "Clip: no extra ships appear and no balloons split or merge",
+        "Clip: the smoke rises straight up, because the wind has died"
+      ],
+      "fallback": "Free: cut the ships out of the two stills and move them over the sky by hand (scale, sink, drift), with a smoke column on top. This also saves the dearest clip in the movie.",
+      "board": {
+        "function": "Aftermath and exit",
+        "size": "Extreme wide, 35mm",
+        "start": "The same fireball, now on the Gale's hull.",
+        "end": "Gale small and sinking. Two warships above her.",
+        "why": "We back away because there is no helping them.",
+        "light": "Sunset from the left. Her fire is the only warm point.",
+        "sound": "Distant boom, war horn, music swells and fades.",
+        "emotion": "Dread",
+        "gives": "This was planned.",
+        "eye": "Fireball, then upper left",
+        "details": [
+          "Smoke column on still air",
+          "Nose tipping down",
+          "War horn"
+        ],
+        "join": {
+          "id": "7>8",
+          "type": "Fireball dissolve, 0.25 s",
+          "picture": "Shot 7 is made to end on a fireball right of centre. Shot 8 opens with the fireball in the same place on the hull.",
+          "sound": "One blast covers both. The room sound drops to open sky.",
+          "watch": "Place the Gale where the fireball was, or the eye has to jump."
+        },
+        "zoom": [
+          1,
+          1
+        ],
+        "turn": [
+          0.9,
+          1.6
+        ],
+        "arrows": [
+          [
+            "start",
+            "M560 170 H700",
+            "warships emerge"
+          ],
+          [
+            "end",
+            "M980 420 V600",
+            "sinks as we pull back"
+          ]
+        ]
+      }
+    }
+  ],
+  "music": null,
+  "cues": [
+    {
+      "file": "audio/skyward_regatta.wav",
+      "at": 0,
+      "gain_db": -7,
+      "seconds": 4.55,
+      "fade_in": 0.3,
+      "fade_out": 0.1
+    },
+    {
+      "file": "audio/wind.wav",
+      "at": 0,
+      "gain_db": -10,
+      "seconds": 4.55,
+      "fade_in": 0.3,
+      "fade_out": 0.1
+    },
+    {
+      "file": "audio/HullCreak.wav",
+      "at": 4.85,
+      "gain_db": -8
+    },
+    {
+      "file": "audio/blast_deck.wav",
+      "at": 12.125,
+      "gain_db": 0
+    },
+    {
+      "file": "audio/FlameLoop_long.wav",
+      "at": 12.4,
+      "gain_db": -20,
+      "seconds": 17.4,
+      "fade_in": 0.4,
+      "fade_out": 0.3
+    },
+    {
+      "file": "audio/DangerSting.wav",
+      "at": 15.5,
+      "gain_db": -11
+    },
+    {
+      "file": "audio/the_sovereign_descends.wav",
+      "at": 16.4,
+      "gain_db": -7,
+      "seconds": 22.3,
+      "fade_in": 1.5,
+      "fade_out": 2
+    },
+    {
+      "file": "audio/ThunderRumble.wav",
+      "at": 24.9,
+      "gain_db": -8
+    },
+    {
+      "file": "audio/PlatingCrack.wav",
+      "at": 28.3,
+      "gain_db": -8
+    },
+    {
+      "file": "audio/IceShatter.wav",
+      "at": 28.9,
+      "gain_db": -8
+    },
+    {
+      "file": "audio/blast_core.wav",
+      "at": 29.6,
+      "gain_db": 0
+    },
+    {
+      "file": "audio/WarHorn.wav",
+      "at": 33.0,
+      "gain_db": -13
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.5,
+      "end": 4.4,
+      "speaker": "Mirren",
+      "text": "Two patrols sunk and hull full of the Empire's gold! Drinks are on the Empire!",
+      "portrait": "Mirren"
+    },
+    {
+      "start": 5.2,
+      "end": 8.9,
+      "speaker": "Tobin",
+      "text": "Wind's gone. All of it. Just like that.",
+      "portrait": "Tobin"
+    },
+    {
+      "start": 9.7,
+      "end": 12.2,
+      "speaker": "Cassian",
+      "text": "To the Gale, and to never running again—",
+      "portrait": "CassianPirate"
+    },
+    {
+      "start": 16.7,
+      "end": 21.1,
+      "speaker": "Morrow",
+      "text": "You always said one last job, Captain. This one's mine.",
+      "portrait": "Morrow"
+    },
+    {
+      "start": 21.7,
+      "end": 24.6,
+      "speaker": "Cassian",
+      "text": "Ten years you ate at my table, Morrow.",
+      "portrait": "CassianPirate"
+    },
+    {
+      "start": 25.4,
+      "end": 29.3,
+      "speaker": "Odessa",
+      "text": "Lift-Core's burning! Morrow jammed the hatch! We're going down!",
+      "portrait": "Odessa"
+    },
+    {
+      "start": 30.4,
+      "end": 34.7,
+      "speaker": "",
+      "text": "The Armada came out of the cloudbank before the smoke had cleared."
+    },
+    {
+      "start": 34.9,
+      "end": 37.9,
+      "speaker": "",
+      "text": "Now I knew how they'd found us so fast."
+    }
+  ],
+  "board_end": {
+    "id": "out",
+    "type": "Fade to black, 0.85 s",
+    "picture": "The smoke column darkens first. The game adds its own 0.35 s fade, then shows the deck with soldiers aboard.",
+    "sound": "Music fades with the picture.",
+    "watch": ""
+  }
+}

@@ -1,0 +1,965 @@
+{
+  "id": "a4_price_of_power",
+  "title": "The Price of Power",
+  "mission": "a4_final",
+  "phase": "The Price of Power",
+  "queue": {
+    "order": 4,
+    "approved": "2026-12-24"
+  },
+  "style": {
+    "still": "Rich inked comic style: dark ink outlines of varying weight, painted shading with soft gradients and fine hatching, detailed worn textures, slightly muted colours, cinematic light, no halftone dots. No text, no borders, no logos.",
+    "motion": "Keep the inked comic look and the dark outlines constant in every frame. One continuous shot. Serious, tense drama. Nobody speaks. Mouths stay closed unless this prompt asks for clenched teeth. No grins."
+  },
+  "batches": [
+    {
+      "name": "Look test",
+      "jobs": [
+        "6 end still",
+        "1 still",
+        "3 still"
+      ],
+      "goal": "Find out whether the transformed Cassian, the chamber with both men, and the captain facing left all look right, for the price of three pictures.",
+      "stop": "Show the user all three. Go on only if the transformed Cassian matches his portrait with the scar on the correct eye, and the captain matches the prologue movie."
+    },
+    {
+      "name": "The other stills",
+      "jobs": [
+        "6 still",
+        "2 still",
+        "4 still",
+        "5 still",
+        "5 end still",
+        "7 still",
+        "8 still",
+        "9 still",
+        "9 end still",
+        "10 still",
+        "10 end still"
+      ],
+      "goal": "Finish every first and last frame. Four are edits of earlier pictures, so faces and props match: 6 from its last frame, 5's and 9's last from their first, and 7 from 3.",
+      "stop": "Run `python3 tools/cutscene.py build a4_price_of_power --animatic`. Shot 3 is then finished, because it's a free camera move. Show the user, and settle every join here, where a fix costs 1.5 credits."
+    },
+    {
+      "name": "The transformation, the tired moment and the clash",
+      "jobs": [
+        "6 video",
+        "9 video",
+        "10 video"
+      ],
+      "goal": "The three clips that carry the scene.",
+      "stop": "Shot 6 decides everything. If his face holds, go on. If it fails twice, ask the user: use the free flash version, or pay 35 credits for Seedance."
+    },
+    {
+      "name": "The rest",
+      "jobs": [
+        "5 video",
+        "4 video",
+        "7 video",
+        "2 video",
+        "8 video",
+        "1 video"
+      ],
+      "goal": "In order of need. If credits run out partway, use the free version named under each shot that is left.",
+      "stop": "Build the movie and review it before paying for any retake."
+    }
+  ],
+  "handoff": [
+    "Phase: mission `a4_final`, \"The Price of Power\". Add `\"movie\": \"a4_price_of_power\"` to it in `campaign_content.json`.",
+    "That phase plays only if the player took the enemy ship. Keep its condition as it is.",
+    "After a movie the game still plays the phase's in-engine scene and `lines` (`CampaignScreens.ContinueAfterMovie`), so remove `\"cutscene\": \"a4_final_the_price_of_power\"` and set `\"lines\": []`, or the scene plays twice.",
+    "Move `Resources/Cutscenes/a4_final_the_price_of_power.json` out of `Resources`, because `CutsceneTests` fail on a scene file no phase plays. Ask the user where to keep it. Don't delete it.",
+    "`script.md` is written from those lines, so they will drop out of it. Ask the user whether `gen_story_docs.py` should learn to print movie lines first.",
+    "The game's name card, \"CASSIAN, SOVEREIGN WARLORD\", isn't in the movie. If the user wants it, the next fight could show it.",
+    "The captain wears his prologue outfit. In Act 4 the game's default is the Admiral outfit with a plumed hat, so the fights around the movie will look different.",
+    "The game puts the captain on the left in these fights and the movie puts him on the right, as in the War Room movie. Cassian's scar would be on the wrong eye if he were flipped.",
+    "His harness was introduced in the War Room movie, so this one lands best if that is in the game first.",
+    "Run `python3 tools/gen_story_docs.py` in the Unity project, then `unity-clone-test --filter CutsceneTests`."
+  ],
+  "shots": [
+    {
+      "id": 1,
+      "name": "it's over",
+      "duration": 7,
+      "tier": "budget",
+      "refs": [
+        "a4_price_of_power/board/shot_01_ref.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the layout, the poses and which side everyone is on. Wide shot, tilted a few degrees because the ship is listing. The place is the engine chamber of an airship: a huge faceted cyan crystal column, badly cracked and leaking light, with fine, jagged, natural cracks like broken ice, inside a tilted brass ring, with dark iron walls and a purple storm sky beyond. On the left, a man about sixty with slicked-back grey hair, a short grey goatee, pale blue eyes, and one thin scar running down over the eye on the left of the picture has dropped to one knee, beaten and out of breath. He wears a white admiral's coat with blue lapels, a high gold-trimmed blue collar, a polished gold neck plate, thick gold rope epaulettes and medals, and a deep crimson cape. No hat. The gold grips of two curved swords show behind his shoulders, crossed on his back. Strapped across his chest is a brass harness with one round cyan core, glowing weakly. His hand nearest the crystal rests on the hilt of a straight sword standing point-down on the deck, and his other arm hangs at his side. Give him natural adult proportions, the same size of head and body as the captain. He looks up to the right at the captain. On the right, close to us, stands the captain, seen only from behind: shaggy brown hair, red headband, dark navy coat with sleeves rolled to the elbow, one brown strap across his back, a wide belt with pouches and rope, brown fingerless gloves, and a cutlass in his right hand. We see only his back. Never turn him around. He stands tall and looks towards the kneeling man. Cyan light from the crystal edges both men.",
+      "motion": "Slow push in. The cracked crystal pulses unevenly, and small shards drift down from it. Steam leaks across the deck. The kneeling man breathes hard. The captain does not move or turn round. Nobody speaks.",
+      "use_audio": false,
+      "check": [
+        "First frame: Cassian kneels on the LEFT and the captain stands on the RIGHT, seen only from behind",
+        "First frame: scar over the eye on the LEFT of the picture, no hat, crimson cape",
+        "First frame: two sword grips behind Cassian's shoulders. He draws them later",
+        "First frame: the crystal is cracked but whole",
+        "First frame: Cassian's face is above y = 560, clear of the dialogue box",
+        "Clip: the captain never turns round",
+        "Clip: Cassian stays on his knee"
+      ],
+      "fallback": "Free: `camera` tier with `\"zoom\": [1, 1.07]`. The lines carry this shot.",
+      "board": {
+        "function": "Establish",
+        "size": "Wide, 32mm",
+        "start": "Cassian on one knee. The captain stands over him.",
+        "end": "Closer. The core cracks further.",
+        "why": "He has lost, and the camera moves in to hear him say so.",
+        "light": "Cyan from the cracked core, behind both men. Storm purple outside.",
+        "sound": "Engines sag and swell. His theme, low. Ice cracking.",
+        "emotion": "Grim relief",
+        "gives": "The fight is over and the ship is falling.",
+        "eye": "The kneeling man, the captain's back, the cracks",
+        "details": [
+          "Deck tilted",
+          "Two swords still on his back",
+          "One hand on his blade to stay upright"
+        ],
+        "join": {
+          "id": "in",
+          "type": "Fade in",
+          "picture": "From the end of the first fight.",
+          "sound": "The battle theme carries on.",
+          "watch": "The first fight ends in this same room."
+        },
+        "zoom": [
+          1,
+          1
+        ],
+        "turn": [
+          3.4,
+          1.2
+        ],
+        "arrows": []
+      }
+    },
+    {
+      "id": 2,
+      "name": "on one knee",
+      "duration": 5,
+      "tier": "budget",
+      "refs": [
+        "a4_price_of_power/board/shot_02_ref.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the layout, the poses and which side everyone is on. Medium shot of a man about sixty with slicked-back grey hair, a short grey goatee, pale blue eyes, and one thin scar running down over the eye on the left of the picture, down on one knee at the left of the picture. His head is bowed and tilted with pain, but his eyes look up to the right, at someone just out of frame. He wears a white admiral's coat with blue lapels, a high gold-trimmed blue collar, a polished gold neck plate, thick gold rope epaulettes and medals, and a deep crimson cape. No hat. The gold grips of two curved swords show behind his shoulders, crossed on his back. Strapped across his chest is a brass harness with one round cyan core, glowing. One hand presses against his ribs beside the harness. His other hand grips the hilt of a straight sword that stands point-down in front of him at the right. Mouth closed. Behind him, out of focus, the cracked cyan crystal and its brass ring.",
+      "motion": "He breathes hard, winces, then slowly lifts his head and looks up to the right. The core on his chest flickers. His hands stay where they are. His mouth stays closed. Camera locked.",
+      "use_audio": false,
+      "check": [
+        "First frame: matches the CassianAdmiral portrait, with the scar on the LEFT",
+        "First frame: exactly two hands, one on his ribs and one on the sword",
+        "First frame: one round cyan core on his chest",
+        "Clip: he lifts his head once. His face doesn't change shape",
+        "Clip: his mouth stays closed"
+      ],
+      "fallback": "Free: `camera` tier with `\"zoom\": [1, 1.08]`.",
+      "board": {
+        "function": "Reaction",
+        "size": "Medium, 50mm",
+        "start": "Head bowed. One hand on the harness.",
+        "end": "Head up. He isn't finished.",
+        "why": "We hold still, because he can't.",
+        "light": "Cyan from behind and from his own chest.",
+        "sound": "A grunt of steam. The harness hums faintly.",
+        "emotion": "Pity, then unease",
+        "gives": "He was never fighting for the ship.",
+        "eye": "His hand on the harness, then his eyes",
+        "details": [
+          "Hand on the thing that hurts him",
+          "Sword as a crutch",
+          "Grips of the unused swords"
+        ],
+        "join": {
+          "id": "1>2",
+          "type": "Straight cut",
+          "picture": "From his small figure to his face, same side.",
+          "sound": "The theme and engines carry on.",
+          "watch": "The harness glows the same."
+        },
+        "zoom": [
+          1,
+          1
+        ],
+        "turn": [
+          1.7,
+          0.6
+        ],
+        "arrows": [
+          [
+            "start",
+            "M380 170 C420 130 460 130 490 160",
+            "lifts his head"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "name": "the captain listens",
+      "duration": 3,
+      "tier": "camera",
+      "refs": [
+        "a4_price_of_power/board/shot_03_ref.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the layout, the poses and which side everyone is on. Close-up of the captain: a rugged man of about thirty with stubble and shaggy dark brown hair over a red headband knotted at the right of the picture, a dark navy coat with a brown strap across the chest, and a cream shirt. He is at the right of the picture and faces LEFT, towards someone just out of frame. His brow is low, but there is hurt in his eyes. Mouth closed. Cyan light from the left falls across his face. Behind him at the left, out of focus, the cracked cyan crystal. Behind him at the right, dark iron and a purple storm sky.",
+      "motion": "Slow push in on his eyes.",
+      "use_audio": false,
+      "check": [
+        "First frame: matches `bible/characters/CaptainHeist.png` and faces LEFT",
+        "First frame: headband knot at the RIGHT",
+        "First frame: mouth closed, no smirk",
+        "First frame: no straight edges left over from the collage in his coat"
+      ],
+      "fallback": "Already free. If War Room shot 8 has been made by then, an edit of that still in cyan light also works.",
+      "board": {
+        "function": "Reaction",
+        "size": "Close-up, 85mm",
+        "start": "The captain, listening.",
+        "end": "Closer. It hurts to hear.",
+        "why": "We hear the thief's creed on the face of the man Cassian raised to live by it.",
+        "light": "Cyan from the left.",
+        "sound": "Cassian's voice carries over the cut. Far thunder.",
+        "emotion": "Sorrow",
+        "gives": "This is the man who taught him to steal.",
+        "eye": "His eyes",
+        "details": [
+          "Sword arm still",
+          "Core light in his eyes",
+          "Storm behind him"
+        ],
+        "join": {
+          "id": "2>3",
+          "type": "Straight cut",
+          "picture": "Cassian looks right. The captain looks left.",
+          "sound": "The theme carries on.",
+          "watch": "Their eyelines must meet."
+        },
+        "zoom": [
+          1,
+          1
+        ],
+        "turn": [
+          6,
+          1
+        ],
+        "arrows": []
+      },
+      "camera": {
+        "zoom": [
+          1,
+          1.08
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "name": "i thought we could be free",
+      "duration": 4,
+      "tier": "budget",
+      "refs": [
+        "a4_price_of_power/board/shot_04_ref.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the layout, the poses and which side everyone is on. Close-up of a man about sixty with slicked-back grey hair, a short grey goatee, pale blue eyes, and one thin scar running down over the eye on the left of the picture, at the left of the picture, looking to the right at someone just out of frame. He wears a white admiral's coat with blue lapels, a high gold-trimmed blue collar, a polished gold neck plate, thick gold rope epaulettes and medals, and a deep crimson cape. No hat. The gold grips of two curved swords show behind his shoulders, crossed on his back. He looks bitter, like a man admitting he was wrong: brow heavy, jaw tight, mouth closed. Weak cyan light rises onto his chin from below. Behind him, out of focus, the cracked cyan crystal and dark iron.",
+      "motion": "For a moment he is bitter and still. Then he rises slowly to his feet, so his face lifts a little in the frame, and the regret in his eyes hardens into anger. His eyes never leave the right of the frame. Thin threads of blue lightning begin to crawl over his collar. His mouth stays closed. Slow push in.",
+      "use_audio": false,
+      "check": [
+        "First frame: same Cassian as shot 2",
+        "First frame: the scar is on the LEFT",
+        "Clip: he rises only a little. He doesn't leave the frame",
+        "Clip: lightning stays on the coat, off his eyes",
+        "Clip: his mouth stays closed"
+      ],
+      "fallback": "Free: `camera` tier with `\"zoom\": [1, 1.1]`.",
+      "board": {
+        "function": "Escalation",
+        "size": "Close-up, 70mm",
+        "start": "Bitter. He believed in the Empire.",
+        "end": "Anger. He is getting up.",
+        "why": "He rises into the shot and takes it over.",
+        "light": "Cyan climbs from below as his anger does.",
+        "sound": "The first small zap. The theme swells.",
+        "emotion": "Dread",
+        "gives": "He joined the Empire because he thought it would set them all free. He was wrong, and he knows it.",
+        "eye": "His eyes",
+        "details": [
+          "Jaw sets",
+          "First threads of lightning",
+          "Light on his chin"
+        ],
+        "join": {
+          "id": "3>4",
+          "type": "Straight cut",
+          "picture": "The captain's eyes, then Cassian's.",
+          "sound": "The theme carries on.",
+          "watch": "Cassian stays left."
+        },
+        "zoom": [
+          1,
+          1
+        ],
+        "turn": [
+          1.5,
+          0.8
+        ],
+        "arrows": [
+          [
+            "start",
+            "M900 520 L900 300",
+            "rises"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "name": "the dial",
+      "duration": 4,
+      "tier": "budget",
+      "refs": [
+        "a4_price_of_power/board/shot_05_ref.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the layout, the poses and which side everyone is on. Extreme close-up insert of a man's chest. Across the frame is a heavy brass harness, bolted and scratched, held by dark leather straps over a dark waistcoat, with a white coat and blue gold-edged lapels open at both sides and the lower edge of a gold neck plate at the top. On the left of the harness is one round cyan core, glowing weakly. On the right of it is a round brass dial with one dark red pointer and a ring of small notches. The pointer points left, at a low setting. One hand reaches in from the lower right, in a white sleeve with a blue and gold cuff, its fingers on the dial. No face. No numbers, letters or writing anywhere.",
+      "end_refs": [
+        "a4_price_of_power/stills/shot_05.png"
+      ],
+      "end_still": "Edit this image. A few seconds later, the brass dial has been turned all the way round, so its dark red pointer now points to the lower right. The round core is blinding white in the middle with a cyan glow, and natural, branching blue-white lightning, thin and jagged like a real storm, bursts out of it across the whole picture. Cyan light floods the brass, the coat and the hand. Keep the harness, straps, coat, hand and camera exactly the same. No numbers, letters or writing.",
+      "motion": "The hand turns the brass dial slowly clockwise, all the way round, then lets go. As it turns, the cyan core flares from dim to blinding white, and lightning jumps out of it across the whole frame. Camera locked.",
+      "use_audio": false,
+      "check": [
+        "First frame: one hand with five fingers, one dial, one core",
+        "First frame: no letters or numbers on the dial",
+        "Last frame: same harness, same camera, pointer now at the lower right. Flick between the two",
+        "Last frame: the core is almost white",
+        "Clip: the dial turns like a machine part and doesn't melt",
+        "Clip: the dial is at full and the core is white by 4 seconds. The flash into shot 6 starts there"
+      ],
+      "fallback": "Free: `camera` tier with `\"turn\": [2.5, 0.2]`. It jumps from low to full on the charge sound.",
+      "board": {
+        "function": "Decision",
+        "size": "Insert, 100mm",
+        "start": "The dial at its lowest.",
+        "end": "The dial at full. White light.",
+        "why": "No face, only the choice. His hand does it, nobody else's.",
+        "light": "The core goes from dim to blinding.",
+        "sound": "His theme stops. A rising charge. Then nothing.",
+        "emotion": "Dread",
+        "gives": "He does this to himself.",
+        "eye": "The pointer, the hand, the core",
+        "details": [
+          "Scratched brass: it has been used before",
+          "Notches lighting one by one",
+          "Lightning breaking out"
+        ],
+        "join": {
+          "id": "4>5",
+          "type": "Straight cut",
+          "picture": "From the light on his chin to where it comes from.",
+          "sound": "The music stops dead on the cut.",
+          "watch": "The harness must match shot 2's."
+        },
+        "zoom": [
+          1,
+          1
+        ],
+        "turn": [
+          2.4,
+          0.7
+        ],
+        "arrows": [
+          [
+            "start",
+            "M690 230 C760 180 850 190 900 250",
+            "turns it to full"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "name": "the price",
+      "duration": 5,
+      "tier": "budget",
+      "refs": [
+        "a4_price_of_power/stills/shot_06_end.png"
+      ],
+      "still": "Edit this image. It is a few seconds earlier, before the lightning changed him. His hair is short, neat and slicked straight back, plain grey with no blue in it. The scar over his eye is one thin, old, faded line, and his cheek is unburnt. His mouth is closed and his face is braced against pain. A deep crimson cape hangs behind his shoulders. The crystal behind him is dimmer, there are no embers, and only a few threads of lightning crawl over his coat. The core on his chest is bright white. Keep his face, age, goatee, coat, neck plate, epaulettes, harness, the sword grips, his position and the camera exactly the same.",
+      "end_refs": [
+        "a4_price_of_power/board/shot_06_end_ref.png"
+      ],
+      "end_still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the layout, the poses and which side everyone is on. Medium close-up of a man about sixty whose long, wild grey hair, streaked with bright blue, blows loose around his face. He has a short grey goatee, pale blue eyes, and a raw, dark red burn scar that forks down over the eye on the left of the picture and across that cheek. He is a little left of the middle of the picture. His teeth are clenched in fury and pain, and he glares to the right at someone just out of frame. He wears a white admiral's coat with blue lapels, a high blue collar with gold scrollwork, a polished gold neck plate, thick gold rope epaulettes and medals. No cape and no hat. The gold grips of two curved swords show behind his shoulders. Strapped across his chest just below the neck plate is a brass harness with one round, blinding cyan core. Natural, branching blue-white lightning, thin and jagged like a real storm, fills the air behind him but never crosses his face. Torn, curling scraps of burning crimson cloth and tiny glowing orange sparks blow past to the right, in different sizes, some blurred by speed. Behind him the huge faceted cyan crystal blazes, badly cracked, with fine, jagged, natural cracks like broken ice, in a dark iron engine chamber.",
+      "motion": "Lightning erupts from the core on his chest and races up his neck. He throws his shoulders back and clenches his teeth. His neat grey hair bursts loose and grows wild, and bright blue streaks run through it. The scar over his eye splits and burns dark red. The crimson cape behind him burns away into glowing embers that blow past us to the right. He ends still, breathing hard, glaring to the right. The camera shakes slightly, then settles.",
+      "use_audio": false,
+      "check": [
+        "Last frame: matches the CassianUnleashed portrait: wild grey hair with blue streaks, forked red scar on the LEFT, clenched teeth",
+        "Last frame: no cape. One harness, one core",
+        "Last frame: he is at the left of the middle, eyes about y = 250",
+        "Last frame: lightning branches like a real storm, with no straight zigzag lines. Embers are sparks and torn cloth, not flat triangles",
+        "First frame: the same man in the same place. Flick between the two: only hair, scar, mouth, cape and lightning change",
+        "First frame: matches the CassianAdmiral portrait",
+        "Clip: his face stays the same man all the way through",
+        "Clip: the hair grows out of his own hair. He isn't swapped for someone else",
+        "Clip: his eyes stay visible through the lightning"
+      ],
+      "fallback": "Free: `camera` tier with `\"turn\": [1.0, 0.12]`, a white flash between his two faces. Dearer: `hero` tier (Seedance) at 7 credits a second, 35 for this shot. Ask the user first.",
+      "board": {
+        "function": "Climax",
+        "size": "Medium close-up, 60mm",
+        "start": "The Admiral, core at full.",
+        "end": "The Warlord. His cape is gone.",
+        "why": "The camera stays put. The change has to happen to his face, with nowhere to hide.",
+        "light": "White, then cyan, then ember red.",
+        "sound": "A beat of silence, then thunder, a roar, and his new theme.",
+        "emotion": "Awe and horror",
+        "gives": "The Empire's power burns away what was left of the pirate.",
+        "eye": "His eyes, his hair, the burning cape",
+        "details": [
+          "Crimson, his old pirate colour, burns off",
+          "The old scar reopens",
+          "Hair goes wild"
+        ],
+        "join": {
+          "id": "5>6",
+          "type": "Cyan-white flash, 0.25 s",
+          "picture": "White core to white core.",
+          "sound": "The charge cuts out. Half a second of nothing.",
+          "watch": "The core sits in a different place, so the flash must cover the join."
+        },
+        "zoom": [
+          1,
+          1
+        ],
+        "turn": [
+          1.0,
+          0.6
+        ],
+        "arrows": [
+          [
+            "start",
+            "M500 640 L500 420",
+            "current climbs"
+          ],
+          [
+            "start",
+            "M820 470 C900 420 980 380 1060 300",
+            "cape burns away"
+          ]
+        ]
+      },
+      "transition": {
+        "type": "flash",
+        "seconds": 0.25
+      }
+    },
+    {
+      "id": 7,
+      "name": "the blast reaches him",
+      "duration": 3,
+      "tier": "budget",
+      "refs": [
+        "a4_price_of_power/stills/shot_03.png"
+      ],
+      "still": "Edit this image. A moment later, a blinding cyan-white glare hits the captain from the left. His hair and the loose ends of his headband blow back to the right. His eyes are narrowed against the light and his jaw is clenched, mouth closed. The background at the left is almost white. Keep his face, headband, coat, strap, position and the camera exactly the same.",
+      "motion": "A blast of wind and cyan light hits him from the left. He leans into it and raises one bare forearm, in a brown fingerless glove, across the front of his chin to shield himself. His hair and headband whip back to the right. His eyes stay open over his arm. His mouth stays closed. The camera shakes slightly.",
+      "use_audio": false,
+      "check": [
+        "First frame: same captain as shot 3, still facing LEFT",
+        "First frame: the light comes from the left",
+        "Clip: one arm comes up, with one hand and five fingers",
+        "Clip: his eyes stay visible above his arm",
+        "Clip: he never turns away"
+      ],
+      "fallback": "Free: `camera` tier with `\"zoom\": [1.1, 1]`, a short pull back, as if he is pushed.",
+      "board": {
+        "function": "Consequence",
+        "size": "Close-up, 85mm",
+        "start": "The glare hits him.",
+        "end": "His arm is up. He holds his ground.",
+        "why": "We feel how strong it is on someone we care about.",
+        "light": "Cyan-white from the left, almost too bright.",
+        "sound": "Thunder rolls away. The new theme starts to drive.",
+        "emotion": "Fear, then nerve",
+        "gives": "Cassian isn't talking to an equal any more.",
+        "eye": "His eyes over his arm",
+        "details": [
+          "Headband whips back",
+          "Bare forearm",
+          "He doesn't step back"
+        ],
+        "join": {
+          "id": "6>7",
+          "type": "Straight cut",
+          "picture": "Embers blow right, into his face.",
+          "sound": "Cassian's line starts over his picture.",
+          "watch": "The light must come from the left."
+        },
+        "zoom": [
+          1,
+          1.02
+        ],
+        "turn": [
+          0.8,
+          0.35
+        ],
+        "arrows": [
+          [
+            "start",
+            "M1000 640 L640 440",
+            "shields his face"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "name": "to the bone",
+      "duration": 3,
+      "tier": "budget",
+      "refs": [
+        "a4_price_of_power/board/shot_08_ref.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the layout, the poses and which side everyone is on. Close-up of one hand gripping the gold and black handle of a large curved silver sword, raised in front of us at the right of the middle, blade pointing up. The sleeve is white with a blue and gold cuff. Glowing cracks, dark red at the edges and white inside, run from the wrist over the back of the hand to the knuckles, like burns lit from within. Blue lightning crawls up the blade. Behind the hand at the left, far out of focus, a man about sixty whose long, wild grey hair, streaked with bright blue, blows loose around his face. He has a short grey goatee, pale blue eyes, and a raw, dark red burn scar that forks down over the eye on the left of the picture and across that cheek. Behind him, the glow of a huge cyan crystal.",
+      "motion": "The hand tightens on the sword and trembles. The glowing burns creep from the wrist up to the knuckles. Lightning runs up the blade. The blurred man behind does not move. Camera locked.",
+      "use_audio": false,
+      "check": [
+        "First frame: one hand with four fingers and a thumb around one handle",
+        "First frame: the burns look like light under the skin. No blood",
+        "First frame: the man behind is blurred, with blue-streaked hair",
+        "Clip: the fingers don't merge with the handle",
+        "Clip: the burns spread slowly towards the knuckles"
+      ],
+      "fallback": "Free: `camera` tier with `\"zoom\": [1, 1.06]`.",
+      "board": {
+        "function": "Evidence",
+        "size": "Insert, 100mm",
+        "start": "A burning hand on a drawn sword.",
+        "end": "The burns have reached his knuckles.",
+        "why": "Nobody mentions it, so the picture has to show the cost.",
+        "light": "Light from inside the hand.",
+        "sound": "A close, dry crackle. The theme pulls back.",
+        "emotion": "Horror",
+        "gives": "The power is eating him.",
+        "eye": "The burns, then the blurred face",
+        "details": [
+          "The hand shakes",
+          "Burns creeping",
+          "One of the two swords is out"
+        ],
+        "join": {
+          "id": "7>8",
+          "type": "Straight cut",
+          "picture": "From the captain's arm to Cassian's.",
+          "sound": "The theme drops to a lower level.",
+          "watch": "He is still Cassian behind the hand."
+        },
+        "zoom": [
+          1,
+          1
+        ],
+        "turn": [
+          1.2,
+          0.8
+        ],
+        "arrows": [
+          [
+            "start",
+            "M610 540 L700 330",
+            "burns creep up"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "name": "the tired moment",
+      "duration": 4,
+      "tier": "budget",
+      "refs": [
+        "a4_price_of_power/board/shot_09_ref.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the layout, the poses and which side everyone is on. Close-up of a man about sixty whose long, wild grey hair, streaked with bright blue, blows loose around his face. He has a short grey goatee, pale blue eyes, and a raw, dark red burn scar that forks down over the eye on the left of the picture and across that cheek. He is at the left of the picture, looking to the right at someone just out of frame. For one moment the anger has gone. His brow is smooth, his eyes are tired, old and a little frightened, and his mouth is closed. He wears a white admiral's coat with blue lapels, a high blue collar with gold scrollwork, a polished gold neck plate, thick gold rope epaulettes and medals. No cape and no hat. Cyan light glows on his chin from below. No lightning near his face. Behind him, out of focus and dim, the cracked cyan crystal.",
+      "end_refs": [
+        "a4_price_of_power/stills/shot_09.png"
+      ],
+      "end_still": "Edit this image. A moment later, his fury has come back. His brow is low, his eyes blaze, and his teeth are clenched. Bright cyan light floods up from below, and natural, branching blue-white lightning, thin and jagged like a real storm, spreads behind him but never crosses his face. His hair lifts. The crystal behind him blazes. Keep his face, scar, hair colour, goatee, coat, position and the camera exactly the same.",
+      "motion": "He holds still for two seconds, tired and sad. Then his eyes narrow, his brow drops, and he clenches his teeth in fury. The cyan light flares, lightning spreads behind him, and his hair lifts. His eyes never leave the right of the frame. Camera locked.",
+      "use_audio": false,
+      "check": [
+        "First frame: the same man as shot 6's last frame, but tired, with his mouth CLOSED",
+        "First frame: forked red scar on the LEFT",
+        "Last frame: the same face and place, now furious, teeth clenched. Flick between the two",
+        "Clip: the sadness lasts at least two seconds",
+        "Clip: only his expression changes. His face doesn't change shape",
+        "Clip: he doesn't speak"
+      ],
+      "fallback": "Free: `camera` tier with `\"turn\": [2.7, 0.25]`. The fury arrives on the thunder.",
+      "board": {
+        "function": "Turn",
+        "size": "Close-up, 75mm",
+        "start": "The anger drops. An old, tired man.",
+        "end": "The fury comes back over it.",
+        "why": "The camera doesn't flinch, so we catch him lying.",
+        "light": "Dim. Then the core flares.",
+        "sound": "The theme almost gone. Only the hum. Then thunder.",
+        "emotion": "Pity, then alarm",
+        "gives": "He is old, hurt and afraid of it.",
+        "eye": "His eyes",
+        "details": [
+          "Tired eyes in a warlord's face",
+          "One slow breath",
+          "The mask comes back"
+        ],
+        "join": {
+          "id": "8>9",
+          "type": "Straight cut",
+          "picture": "From the blurred face to the sharp one.",
+          "sound": "The theme stays low.",
+          "watch": "It must be the same man as shot 6."
+        },
+        "zoom": [
+          1,
+          1
+        ],
+        "turn": [
+          2.6,
+          0.4
+        ],
+        "arrows": []
+      }
+    },
+    {
+      "id": 10,
+      "name": "guard up",
+      "duration": 4,
+      "tier": "budget",
+      "refs": [
+        "a4_price_of_power/board/shot_10_ref.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the layout, the poses and which side everyone is on. Wide shot, tilted a few degrees because the ship is listing. The place is the engine chamber of an airship: a huge faceted cyan crystal column, badly cracked and leaking light, with fine, jagged, natural cracks like broken ice, inside a tilted brass ring, with dark iron walls and a purple storm sky beyond. On the left stands a man about sixty whose long, wild grey hair, streaked with bright blue, blows loose around his face. He has a short grey goatee, pale blue eyes, and a raw, dark red burn scar that forks down over the eye on the left of the picture and across that cheek, at his full height, teeth clenched, with a large curved silver and gold sword raised in each hand. He wears a white admiral's coat with blue lapels, a high blue collar with gold scrollwork, a polished gold neck plate, thick gold rope epaulettes and medals. No cape and no hat, with white trousers and tall black boots. A brass harness with one blazing cyan core is strapped across his chest. Lightning spreads from him across the deck. On the right, close to us, stands the captain, seen only from behind: shaggy brown hair, red headband, dark navy coat with sleeves rolled to the elbow, one brown strap across his back, a wide belt with pouches and rope, brown fingerless gloves, and a cutlass in his right hand. We see only his back. Never turn him around.",
+      "end_refs": [
+        "a4_price_of_power/board/shot_10_end_ref.png"
+      ],
+      "end_still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the layout, the poses and which side everyone is on. Low, dramatic medium-wide shot at the instant three blades meet. The place is the engine chamber of an airship: a huge faceted cyan crystal column, badly cracked and leaking light, with fine, jagged, natural cracks like broken ice, inside a tilted brass ring, with dark iron walls and a purple storm sky beyond. On the left, towering, a man about sixty whose long, wild grey hair, streaked with bright blue, blows loose around his face. He has a short grey goatee, pale blue eyes, and a raw, dark red burn scar that forks down over the eye on the left of the picture and across that cheek, teeth clenched, swinging two large curved silver and gold swords down together, one in each hand. He wears a white admiral's coat with blue lapels, a high blue collar with gold scrollwork, a polished gold neck plate, thick gold rope epaulettes and medals. No cape and no hat. A brass harness with one blazing cyan core is strapped across his chest. On the right and much lower, the captain is seen only from behind: shaggy brown hair, red headband, dark navy coat with rolled sleeves, a brown strap across his back. He is crouched low and blocks with one raised cutlass in a brown fingerless glove. We see only his back. Never turn him around. The blades cross in the middle in a burst of white and cyan light. Lightning spreads from the crossing.",
+      "motion": "The man on the left charges straight at the captain and swings both curved swords down together. The captain drops low and throws his cutlass up to block. The three blades crash together between them in a burst of white and cyan light that fills the frame. The captain is never turned to face us. Fast, heavy, one clear impact at the end.",
+      "use_audio": false,
+      "check": [
+        "First frame: the same room and camera as shot 1. Cassian left, the captain right, from behind",
+        "First frame: exactly two curved swords, one in each hand",
+        "Last frame: Cassian is higher than the captain. It's shot 1 the other way round",
+        "Last frame: three blades meet in the flare",
+        "Clip: no extra swords or arms",
+        "Clip: the hit lands at about 3 seconds. Move the clash sound if it doesn't",
+        "Clip: nobody is cut"
+      ],
+      "fallback": "Free: `camera` tier with `\"turn\": [2.7, 0.15]`. The clash and the flare hide the jump.",
+      "board": {
+        "function": "Release",
+        "size": "Wide to medium, 32mm",
+        "start": "Both blades up. The captain stands his ground.",
+        "end": "Blades locked. Now the captain is the one below.",
+        "why": "The first shot again, the other way round.",
+        "light": "White and cyan, from the blades.",
+        "sound": "One breath of silence, then the clash.",
+        "emotion": "Adrenaline",
+        "gives": "The real fight starts now.",
+        "eye": "The two blades, the block, the flare",
+        "details": [
+          "Same frame as shot 1, reversed",
+          "Three blades meet",
+          "Light swallows the frame"
+        ],
+        "join": {
+          "id": "9>10",
+          "type": "Straight cut",
+          "picture": "From his glare to the whole of him.",
+          "sound": "The theme returns at full strength on the cut.",
+          "watch": "It must match shot 1's room."
+        },
+        "zoom": [
+          1,
+          1
+        ],
+        "turn": [
+          2.7,
+          0.25
+        ],
+        "arrows": [
+          [
+            "start",
+            "M420 330 C560 230 680 240 800 330",
+            "charges"
+          ]
+        ]
+      }
+    }
+  ],
+  "music": null,
+  "cues": [
+    {
+      "file": "audio/chamber.wav",
+      "at": 0,
+      "gain_db": -15,
+      "seconds": 23,
+      "fade_in": 0.5,
+      "fade_out": 0.05
+    },
+    {
+      "file": "audio/cassians_reckoning_base_loop.wav",
+      "at": 0,
+      "gain_db": -18.5,
+      "seconds": 19.05,
+      "fade_in": 0.6,
+      "fade_out": 0.12
+    },
+    {
+      "file": "audio/chime.wav",
+      "at": 2.2,
+      "gain_db": -20
+    },
+    {
+      "file": "audio/HullCreak.wav",
+      "at": 3.7,
+      "gain_db": -14
+    },
+    {
+      "file": "audio/ThunderDistant.wav",
+      "at": 6.3,
+      "gain_db": -19
+    },
+    {
+      "file": "audio/harness.wav",
+      "at": 7,
+      "gain_db": -29,
+      "seconds": 12,
+      "fade_in": 0.6,
+      "fade_out": 0.3
+    },
+    {
+      "file": "audio/chime.wav",
+      "at": 10.6,
+      "gain_db": -23
+    },
+    {
+      "file": "audio/ThunderDistant.wav",
+      "at": 13.0,
+      "gain_db": -21
+    },
+    {
+      "file": "audio/HullCreak.wav",
+      "at": 15.0,
+      "gain_db": -17
+    },
+    {
+      "file": "audio/ShockZap.wav",
+      "at": 17.2,
+      "gain_db": -20
+    },
+    {
+      "file": "audio/harness.wav",
+      "at": 19.0,
+      "gain_db": -18,
+      "start": 2,
+      "seconds": 4,
+      "fade_in": 0.1,
+      "fade_out": 0.05
+    },
+    {
+      "file": "audio/PlasmaCharge.wav",
+      "at": 21.4,
+      "gain_db": -19
+    },
+    {
+      "file": "audio/PlasmaCharge.wav",
+      "at": 22.05,
+      "gain_db": -18
+    },
+    {
+      "file": "audio/harness.wav",
+      "at": 22.95,
+      "gain_db": -34,
+      "start": 8,
+      "seconds": 0.8,
+      "fade_in": 0.05,
+      "fade_out": 0.2
+    },
+    {
+      "file": "audio/surge.wav",
+      "at": 23.45,
+      "gain_db": -6.0
+    },
+    {
+      "file": "audio/chamber.wav",
+      "at": 23.5,
+      "gain_db": -21,
+      "start": 23,
+      "seconds": 18.5,
+      "fade_in": 0.1,
+      "fade_out": 0.8
+    },
+    {
+      "file": "audio/score_base_intro.wav",
+      "at": 23.6,
+      "gain_db": -7
+    },
+    {
+      "file": "audio/chime.wav",
+      "at": 24.6,
+      "gain_db": -20
+    },
+    {
+      "file": "audio/Burn.wav",
+      "at": 25.0,
+      "gain_db": -18
+    },
+    {
+      "file": "audio/PlatingCrack.wav",
+      "at": 25.2,
+      "gain_db": -21
+    },
+    {
+      "file": "audio/Burn.wav",
+      "at": 25.7,
+      "gain_db": -20
+    },
+    {
+      "file": "audio/LightningCrack.wav",
+      "at": 26.2,
+      "gain_db": -20
+    },
+    {
+      "file": "audio/score_base_loop.wav",
+      "at": 26.6,
+      "gain_db": -4,
+      "seconds": 4.6,
+      "fade_out": 0.4
+    },
+    {
+      "file": "audio/ThunderRumble.wav",
+      "at": 27.9,
+      "gain_db": -20
+    },
+    {
+      "file": "audio/score_base_loop.wav",
+      "at": 31.0,
+      "gain_db": -13.5,
+      "start": 4.4,
+      "seconds": 6.6,
+      "fade_in": 0.2,
+      "fade_out": 0.3
+    },
+    {
+      "file": "audio/harness.wav",
+      "at": 31,
+      "gain_db": -17,
+      "start": 6,
+      "seconds": 7,
+      "fade_in": 0.1,
+      "fade_out": 0.3
+    },
+    {
+      "file": "audio/ShockZap.wav",
+      "at": 31.1,
+      "gain_db": -16
+    },
+    {
+      "file": "audio/ShockZap.wav",
+      "at": 32.6,
+      "gain_db": -18
+    },
+    {
+      "file": "audio/fury.wav",
+      "at": 36.75,
+      "gain_db": -7.5
+    },
+    {
+      "file": "audio/score_base_loop.wav",
+      "at": 37.6,
+      "gain_db": -7,
+      "start": 11.0,
+      "seconds": 4.4,
+      "fade_in": 0.3,
+      "fade_out": 0.9
+    },
+    {
+      "file": "audio/score_danger_loop.wav",
+      "at": 37.6,
+      "gain_db": -13,
+      "start": 11.0,
+      "seconds": 4.4,
+      "fade_in": 0.3,
+      "fade_out": 0.9
+    },
+    {
+      "file": "audio/GuardUp.wav",
+      "at": 39.6,
+      "gain_db": -22
+    },
+    {
+      "file": "audio/clash.wav",
+      "at": 40.9,
+      "gain_db": -5.0
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.9,
+      "end": 3.0,
+      "speaker": "Captain",
+      "portrait": "Vane",
+      "text": "It's over, Cassian."
+    },
+    {
+      "start": 3.5,
+      "end": 5.8,
+      "speaker": "Captain",
+      "portrait": "Vane",
+      "text": "Lay down your blade."
+    },
+    {
+      "start": 7.7,
+      "end": 10.0,
+      "speaker": "Grand Admiral Cassian",
+      "portrait": "CassianAdmiral",
+      "text": "Ngh... You still think this is about a ship."
+    },
+    {
+      "start": 10.0,
+      "end": 11.7,
+      "speaker": "Grand Admiral Cassian",
+      "portrait": "CassianAdmiral",
+      "text": "It never was."
+    },
+    {
+      "start": 12.1,
+      "end": 15.15,
+      "speaker": "Grand Admiral Cassian",
+      "portrait": "CassianAdmiral",
+      "text": "A pirate goes on stealing until he's locked in Tartarus."
+    },
+    {
+      "start": 15.4,
+      "end": 18.3,
+      "speaker": "Grand Admiral Cassian",
+      "portrait": "CassianAdmiral",
+      "text": "In the Empire, I thought we could all finally be free."
+    },
+    {
+      "start": 28.2,
+      "end": 30.85,
+      "speaker": "Grand Admiral Cassian",
+      "portrait": "CassianUnleashed",
+      "text": "Let's see what the Emperor's lightning is good for!"
+    },
+    {
+      "start": 38.2,
+      "end": 39.7,
+      "speaker": "Grand Admiral Cassian",
+      "portrait": "CassianUnleashed",
+      "text": "Now, guard up!"
+    }
+  ],
+  "board_end": {
+    "id": "out",
+    "type": "Fade to black, 0.85 s",
+    "picture": "The flare fades. The second fight opens in the same room.",
+    "sound": "The theme fades with it. The fight starts the same theme again.",
+    "watch": ""
+  }
+}

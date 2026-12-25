@@ -1,0 +1,1007 @@
+{
+  "id": "p_heist_intro",
+  "title": "The Cloud-Break Heist",
+  "music": null,
+  "shots": [
+    {
+      "id": 1,
+      "name": "the prize",
+      "duration": 5,
+      "tier": "camera",
+      "refs": [
+        "p_heist_intro/board/shot_01_start.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the layout. A colossal white marble fortress-bank on a floating rock island, chained down, fills the right two thirds, with glowing cyan crystal veins in the rock beneath it, a full moon and a real sea of moonlit clouds. Replace the flat blue area at the left with natural night sky and clouds. Two soft amber searchlight beams sweep out from the walls. The tiny pirate airship at the left, with red and white striped balloons and its lamps out, stays small and rises out of a cloud bank. Only clouds fill the bottom quarter.",
+      "motion": "Slow push in toward the island. The tiny airship glides up out of the clouds into the island's shadow. The searchlight beams sweep slowly from left to right. Clouds drift.",
+      "use_audio": false,
+      "board": {
+        "function": "Establish",
+        "size": "Extreme wide, 24mm",
+        "start": "The island huge, the Gale a speck below it.",
+        "end": "Closer. The Gale has slipped into the island's shadow.",
+        "why": "A slow push over one painted still. We drift in with the thieves.",
+        "light": "Moonlight, amber searchlights, cyan crystal under the rock.",
+        "sound": "Wind, a hull creak, quiet music.",
+        "emotion": "Awe",
+        "gives": "How big the target is and how small they are.",
+        "eye": "The dome, then the tiny ship",
+        "details": [
+          "Cloud sea sliding past",
+          "The Gale's lamps are out",
+          "Searchlight beam"
+        ],
+        "join": {
+          "type": "Fade up from black, 0.45 s",
+          "picture": "This opens the campaign, so it starts from nothing.",
+          "sound": "Wind first, then music.",
+          "watch": ""
+        },
+        "zoom": [
+          1,
+          1.05
+        ],
+        "turn": [
+          2.0,
+          2.4
+        ],
+        "arrows": [
+          [
+            "start",
+            "M210 470 L340 400",
+            "the Gale rises"
+          ]
+        ]
+      },
+      "camera": {
+        "zoom": [
+          1,
+          1.07
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "name": "down the lines",
+      "duration": 4,
+      "tier": "budget",
+      "refs": [
+        "FrameRopes"
+      ],
+      "still": "Edit this image. Redraw it in a hand-drawn inked comic style, keeping the composition, the airship hull above, the two ropes and the night sky. There are exactly two men, each hanging on his own rope and gripping it with both hands. The man on the left has brown hair, a red headband, light stubble, a short dark navy jacket that ends at the belt with rolled-up sleeves, brown fingerless gloves and a brown bandolier, and no hat. The man on the right wears a black tricorne hat with gold trim, dark round goggles over his eyes, a green coat with gold embroidery and a white lace cravat. Lower their arms a little so both faces are clearly visible. Remove the ground, rocks and hooks: below them there are only moonlit clouds. Add a soft amber searchlight beam crossing the air at the lower left.",
+      "motion": "Both men slide a short way down their ropes together, gripping with both gloved hands, then clamp tight and stop. They hang still and hold their breath, bodies swaying slightly. The amber searchlight beam sweeps slowly from left to right through the clouds below their boots and moves on. Each man keeps both hands on his own rope the whole time. Clouds drift. The camera sinks gently with them and settles.",
+      "use_audio": false,
+      "board": {
+        "function": "Pressure",
+        "size": "Medium wide, 35mm",
+        "start": "Sliding fast. The beam is coming from the left.",
+        "end": "Frozen on the ropes. The beam passes under their boots.",
+        "why": "The camera stops when they do.",
+        "light": "Moon behind them, amber beam from below left.",
+        "sound": "Two rope zips, a hard stop, then only wind.",
+        "emotion": "Nerve",
+        "gives": "There is a pattern, and Morrow knows it.",
+        "eye": "Morrow, then the beam",
+        "details": [
+          "Beam lighting the mist",
+          "Gloves clamping the rope",
+          "Searchlight beam"
+        ],
+        "join": {
+          "type": "Straight cut",
+          "picture": "The beam keeps moving left to right across the cut.",
+          "sound": "Wind runs under both. The rope zip starts just before the cut.",
+          "watch": "Beam direction must match shot 1."
+        },
+        "zoom": [
+          1,
+          1.04
+        ],
+        "turn": [
+          1.3,
+          0.4
+        ],
+        "arrows": [
+          [
+            "start",
+            "M640 150 V330",
+            "slide"
+          ],
+          [
+            "end",
+            "M330 600 H860",
+            "beam passes"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "name": "touchdown",
+      "duration": 5,
+      "tier": "budget",
+      "refs": [
+        "FrameLanding"
+      ],
+      "still": "Edit this image. Redraw it in a hand-drawn inked comic style, keeping the composition, both men's faces, crouching poses and costumes, the ropes, the mossy stones, the floating rocks and the dark blue moonlit night exactly as they are.",
+      "motion": "The two men have just landed and stay crouched. Dust and jacket hems settle. The man in the tricorne hat slowly turns his head toward the man with the red headband, stern. The man with the red headband turns his eyes to him and gives one small, steady nod, jaw set. Mouths stay closed. Hands stay where they are. The ropes sway a little. Very slow push in.",
+      "use_audio": false,
+      "board": {
+        "function": "Relationship",
+        "size": "Medium two-shot, 40mm",
+        "start": "Both land in a crouch.",
+        "end": "Closer. Morrow looks at the First Mate, who gives one steady nod.",
+        "why": "We lean in to hear the plan.",
+        "light": "Hard moon from the right, cold blue fill.",
+        "sound": "Boots on stone, cloth, wind.",
+        "emotion": "Trust, then nerve",
+        "gives": "Morrow doesn't want anyone hurt.",
+        "eye": "Morrow's face",
+        "details": [
+          "Mist over the parapet edge",
+          "One steady nod",
+          "Ropes hanging behind them"
+        ],
+        "join": {
+          "type": "Cut on the landing",
+          "picture": "Shot 2 ends on boots in the air. Shot 3 starts with boots on stone.",
+          "sound": "The landing thud sits on the cut.",
+          "watch": "Same order: First Mate left, Morrow right."
+        },
+        "zoom": [
+          1,
+          1.09
+        ],
+        "turn": [
+          1.5,
+          1.2
+        ],
+        "arrows": [
+          [
+            "end",
+            "M640 600 V520",
+            "push in"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "name": "the patrol",
+      "duration": 6,
+      "tier": "budget",
+      "refs": [
+        "FramePatrol"
+      ],
+      "still": "Edit this image. Keep the two men at the wall, their faces, poses and costumes, the wall and the column exactly as they are, with empty hands. Changes: the goggles come off the man's hat and are worn over his eyes, one pair only. The guards and the street lamp at the right are gone, leaving a dark empty colonnade. The whole scene is dark blue shadow. In the near left foreground, cropped by the left edge, one large Imperial guard in a tall shako hat is a black silhouette in profile, facing right and walking right, holding a glowing amber lantern out in front of him in his own hand.",
+      "motion": "One paid clip with a hand-built opening, and the owner's demo guards behind it. The First Mate leads and creeps to the edge of the column, about to look out. Two guards with a lantern are walking down the street behind it, towards them. Morrow, right behind him, clamps a hand on his shoulder, twists and throws his weight back. The First Mate is yanked off balance, arms flying, and lands against Morrow behind the column. The hand never leaves his shoulder. Both freeze while the guards go by.",
+      "use_audio": false,
+      "board": {
+        "function": "Danger",
+        "size": "Medium, 50mm, the column between the men and the street",
+        "start": "Two guards come down the street. The First Mate creeps towards the column's edge.",
+        "end": "Back behind the column, Morrow's hand still on his shoulder. The guards pass and leave on the right.",
+        "why": "Locked off with a slow creep. We see both sides of the column; neither side sees the other.",
+        "light": "Blue shadow on the men. A street lamp and the guards' lantern beyond the column.",
+        "sound": "Soft steps and distant boots, a hand on cloth, a hard snatch of cloth as he is pulled, a thud as he stops, then the boots come closer and pass.",
+        "emotion": "Alarm, then held breath",
+        "gives": "Morrow saves the First Mate. That's one.",
+        "eye": "The First Mate's face nearing the column's edge, then Morrow's hand on his shoulder",
+        "details": [
+          "Lantern light on wet cobbles",
+          "Morrow's gloved hand gripping a shoulder",
+          "The column's edge between them and the guards"
+        ],
+        "join": {
+          "type": "Straight cut",
+          "picture": "Both are dark blue frames. The First Mate now leads, as he does in shot 5.",
+          "sound": "The patrol's boots start half a second before the cut.",
+          "watch": "Morrow stays behind him on the left the whole time. The First Mate's face must never pass the column's edge."
+        },
+        "zoom": [
+          1,
+          1
+        ],
+        "turn": [
+          2.3,
+          0.9
+        ],
+        "arrows": [
+          [
+            "start",
+            "M250 420 H620",
+            "creeps to the edge"
+          ],
+          [
+            "start",
+            "M1000 300 L960 560",
+            "guards approach"
+          ],
+          [
+            "end",
+            "M620 330 H450",
+            "pulls the First Mate back"
+          ]
+        ]
+      },
+      "end_still": "The man in the tricorne hat has hauled the man in the red headband back behind the column by his shoulder."
+    },
+    {
+      "id": 5,
+      "name": "the keys",
+      "duration": 4,
+      "tier": "budget",
+      "refs": [
+        "Vane",
+        "Morrow",
+        "HeistPair",
+        "VaultAlcove"
+      ],
+      "still": "Reference images: the first is the First Mate's face, the second is Morrow's face, the third shows both men's full costumes. The First Mate has swept brown hair, a red headband, stubble, a dark navy coat and a brown bandolier. Morrow has a black tricorne with gold trim, round brass goggles worn over his eyes, a green coat with gold embroidery and a white lace cravat. The fourth shows the room, use its layout. Night, cobalt and indigo shadows. Wide shot of a vaulted stone guard room. On the left, a moustached Imperial guard sleeps in a leather armchair in a pool of amber lantern light, a brass key ring on his belt. A musket leans on the desk to the right of him. On the right, in blue shadow, the First Mate peers round a pillar with Morrow behind him, further right.",
+      "motion": "No generation needed. Mirrored from the owner's demo, with a slow push toward the guard.",
+      "use_audio": false,
+      "board": {
+        "function": "Plan",
+        "size": "Wide, 28mm, pushing in",
+        "start": "Guard asleep at left, both men at right.",
+        "end": "Closer on the guard, the keys and the leaning musket.",
+        "why": "The push picks out the keys, then the musket.",
+        "light": "Amber lantern pool on the left, blue shadow on the right.",
+        "sound": "A snore, a soft step.",
+        "emotion": "Mischief",
+        "gives": "What they need, and what could go wrong.",
+        "eye": "The guard's belt",
+        "details": [
+          "Lantern flicker",
+          "A sleeping chest",
+          "Musket leaning on the desk"
+        ],
+        "join": {
+          "type": "Straight cut",
+          "picture": "The patrol left to the right, so the men go left. Here they come in from the right.",
+          "sound": "The snore starts under the end of shot 4.",
+          "watch": "The musket must be easy to see."
+        },
+        "zoom": [
+          1,
+          1
+        ],
+        "turn": [
+          1.4,
+          1.8
+        ],
+        "arrows": []
+      }
+    },
+    {
+      "id": 6,
+      "name": "the lift",
+      "duration": 4,
+      "tier": "budget",
+      "refs": [
+        "LiftFrame"
+      ],
+      "still": "Edit the reference image and keep the two men, the chair, the keys, the lantern, the framing and the drawing style identical. Add one thing: a long wooden musket with a steel barrel, leaning upright against the desk at the right edge of the frame, beside the younger man's elbow.",
+      "motion": "The man with the red headband very slowly lifts the ring of keys up and clear of the belt, holding his breath, eyes on the guard. Near the end his elbow brushes the long musket at the right edge, and the musket begins to tip slowly away to the right. His eyes widen, mouth closed. The moustached guard stays fast asleep, eyes closed, chest rising and falling. The lantern flame flickers. Camera almost still.",
+      "use_audio": false,
+      "board": {
+        "function": "Turn",
+        "size": "Tight medium, 65mm",
+        "start": "Fingers close on the ring.",
+        "end": "Keys free. The musket starts to fall.",
+        "why": "Close enough to count the keys.",
+        "light": "One lantern on the right. Hard amber edge.",
+        "sound": "Snore, a tiny clink, wood scraping.",
+        "emotion": "Triumph, then dread",
+        "gives": "They have the keys, and a new problem.",
+        "eye": "The keys, then the musket",
+        "details": [
+          "Lantern glow",
+          "A breath held in",
+          "Falling musket"
+        ],
+        "join": {
+          "type": "Cut in, same angle",
+          "picture": "The push from shot 5 carries straight into the close-up.",
+          "sound": "The snore runs across.",
+          "watch": "One key ring, small enough for a belt."
+        },
+        "zoom": [
+          1,
+          1.03
+        ],
+        "turn": [
+          2.3,
+          0.5
+        ],
+        "arrows": [
+          [
+            "start",
+            "M880 470 V400",
+            "lifts"
+          ],
+          [
+            "end",
+            "M1130 150 L1215 200",
+            "tips"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "name": "the catch",
+      "duration": 5,
+      "tier": "budget",
+      "refs": [
+        "p_heist_intro/stills/shot_07_end.png"
+      ],
+      "still": "Edit this image. This is half a second earlier. Remove the arm and hand completely. The musket is falling and nobody touches it: it is tilted steeply in mid-air, the wooden stock resting on the floor at the left beside the chair leg and the steel barrel pointing up to the right, still high above the stone. Keep the chair, stone floor, light, colours and drawing style exactly as they are.",
+      "end_still": "Edit this image. Remove the open hand at the right edge. The musket has been caught just before hitting the floor: it now lies almost level, its whole length only a finger's width above the flagstones, in the lower middle of the frame, with a thin shadow under it. The single gloved hand in the green sleeve reaches down from the right and grips it firmly around the middle of the barrel, not by the stock or trigger. Only one hand. Keep the drawing style, chair, stone floor, light and colours exactly as they are. No text.",
+      "motion": "The guard's musket tips over slowly, gathers speed, then almost stops just above the stone. The gloved hand snaps in from the upper right and catches the barrel. Everything freezes. A little dust drifts. Slow push in.",
+      "use_audio": false,
+      "board": {
+        "function": "Peak",
+        "size": "Extreme close-up, 85mm, on the floor",
+        "start": "The musket starts to tip, very slowly.",
+        "end": "Caught, an inch above the stone.",
+        "why": "Creeping closer, so there is nothing to look at but the gap.",
+        "light": "Amber from the left, blue behind.",
+        "sound": "The music stops. A heartbeat and a rising drone, then a slap of leather and silence.",
+        "emotion": "Dread, then shock",
+        "gives": "Morrow saves the First Mate again. That's two.",
+        "eye": "The gap under the barrel",
+        "details": [
+          "Dust in lamplight",
+          "A hand that doesn't shake",
+          "Falling musket"
+        ],
+        "join": {
+          "type": "Cut on the fall",
+          "picture": "The musket tips in shot 6 and drops into this frame.",
+          "sound": "Music stops on the cut.",
+          "watch": "Built for free from the two stills in shots/shot_07_parts. No paid clip needed."
+        },
+        "zoom": [
+          1,
+          1.02
+        ],
+        "turn": [
+          0.45,
+          0.25
+        ],
+        "arrows": [
+          [
+            "start",
+            "M560 150 L520 330",
+            "falls"
+          ],
+          [
+            "end",
+            "M1180 300 H1010",
+            "catch"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "name": "held breath",
+      "duration": 4.6,
+      "tier": "budget",
+      "refs": [
+        "FrameLiftMusket"
+      ],
+      "still": "Edit this image. Keep the sleeping moustached guard, his chair, the lantern, the framing and the drawing style exactly as they are. Keep the man in the red headband, same face, but now he holds the ring of keys up in his closed fist, eyes wide, frozen, looking to the right. Keep the musket leaning against the desk. At the right edge, beside the desk, add one more man crouching low: black tricorne hat with gold trim, dark round goggles over his eyes, brown hair, green coat with gold embroidery, white lace cravat, brown gloves. With one hand he gently steadies the leaning musket against the desk so it cannot fall. He carries no weapon.",
+      "motion": "All three hold completely still. The sleeping guard snorts, shifts slightly and settles, eyes always closed. The man in green keeps his gloved hand still on the musket and his face stern. The man in the red headband breathes out, shoulders dropping, with the faintest smirk at one corner of his closed mouth. He keeps hold of the keys. Nobody speaks. Very slow push in.",
+      "use_audio": false,
+      "board": {
+        "function": "Release",
+        "size": "Medium three-shot, 40mm",
+        "start": "Nobody moves. Morrow has leaned the guard's musket back against the desk.",
+        "end": "The guard settles. Morrow stays stern. The First Mate allows a faint smirk.",
+        "why": "We stay still with them, then relax.",
+        "light": "Lantern on the right, warm.",
+        "sound": "Silence, one snort, a chair creak, then a breath.",
+        "emotion": "Tension, barely easing",
+        "gives": "Why these two trust each other.",
+        "eye": "The guard, then the look between the two men",
+        "details": [
+          "Lantern light on three faces",
+          "A breath let out",
+          "Musket back where it was"
+        ],
+        "join": {
+          "type": "Cut up to the faces",
+          "picture": "Morrow's hand came in from the right. His face is on the right.",
+          "sound": "Silence carries straight across.",
+          "watch": "It is the guard's musket. Morrow puts it back and never carries it."
+        },
+        "zoom": [
+          1,
+          1.08
+        ],
+        "turn": [
+          2.0,
+          0.6
+        ],
+        "arrows": [
+          [
+            "end",
+            "M640 610 V530",
+            "push in"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 9,
+      "name": "the lock",
+      "duration": 5,
+      "tier": "budget",
+      "refs": [
+        "LockFrame"
+      ],
+      "still": "Edit the reference image and keep both men, the vault door, the cyan runes, the framing and the drawing style identical. Change one thing: the oversized key becomes a small ordinary brass key, the size of a finger, held in the left man's gloved fingers and pushed into the central keyhole.",
+      "motion": "The man with the red headband turns the small key in the keyhole with his gloved hand. The brass gears behind the lock begin to roll. The cyan runes around the ring flare brighter, one after another. The kneeling man in green watches the gears, holding his tools still. Both faces stay tense, mouths closed. Slow push in toward the lock.",
+      "transition": {
+        "type": "dissolve",
+        "seconds": 0.4
+      },
+      "use_audio": false,
+      "board": {
+        "function": "Wonder",
+        "size": "Medium wide, 28mm, low",
+        "start": "Two men, one very large door.",
+        "end": "Closer. The key turns and the runes light up.",
+        "why": "Low, so the door towers over them.",
+        "light": "Cold marble blue, cyan runes, brass glints.",
+        "sound": "Key in, a deep click, gears. Music returns.",
+        "emotion": "Focus",
+        "gives": "The stolen key works.",
+        "eye": "The key",
+        "details": [
+          "Cold light on marble",
+          "A wrist turning",
+          "The keys"
+        ],
+        "join": {
+          "type": "Dissolve, 0.4 s",
+          "picture": "A few minutes pass. The warm lamplight melts into the round brass door.",
+          "sound": "Music comes back in under it.",
+          "watch": "Hold the last frame of 8 still."
+        },
+        "zoom": [
+          1,
+          1
+        ],
+        "turn": [
+          2.7,
+          1.0
+        ],
+        "arrows": [
+          [
+            "start",
+            "M690 210 H760",
+            "key in"
+          ],
+          [
+            "end",
+            "M560 610 V530",
+            "push in"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "name": "it opens",
+      "duration": 3.5,
+      "tier": "budget",
+      "refs": [
+        "VaultDoor"
+      ],
+      "still": "The reference is the exact door design, but every rune glows cyan. The colossal round brass vault door stands just ajar in a white marble wall, hinged on the left, steam jetting from its bolts, a thin blade of golden light escaping at its right edge.",
+      "motion": "No generation needed. From the owner's demo, with green runes recoloured cyan and a fade into gold light.",
+      "use_audio": false,
+      "board": {
+        "function": "Payoff",
+        "size": "Wide, 24mm, low",
+        "start": "Bolts fire. A blade of gold light.",
+        "end": "Gold light fills the frame.",
+        "why": "We are pulled in.",
+        "light": "Cyan and steel swallowed by gold.",
+        "sound": "Bolts, steam, a heavy swing. Music swells.",
+        "emotion": "Awe",
+        "gives": "It worked.",
+        "eye": "The gap",
+        "details": [
+          "Steam",
+          "The door's slow weight",
+          "Light"
+        ],
+        "join": {
+          "type": "Cut on the click",
+          "picture": "The key turns, and the bolts answer.",
+          "sound": "The lock's last clunk leads into the first bolt.",
+          "watch": "Runes stay cyan, hinges stay left."
+        },
+        "zoom": [
+          1,
+          1.05
+        ],
+        "turn": [
+          1.4,
+          1.2
+        ],
+        "arrows": [
+          [
+            "start",
+            "M800 610 H560",
+            "swings open"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "name": "the gold",
+      "duration": 5,
+      "tier": "budget",
+      "refs": [
+        "p_heist_intro/board/shot_11_end.png"
+      ],
+      "still": "This image is a rough drawing that shows the layout. Redraw it as one finished, seamless picture, keeping the layout. The camera is inside a treasure vault, looking at two men who step in through a huge round brass doorway, with a dark blue marble hall behind them. Draw their bodies properly, from the knees up, walking toward the camera, empty-handed. The man on the left keeps the same face, swept brown hair and red headband, and wears a dark navy coat over a white shirt with a brown leather bandolier. The man on the right keeps the same face, black tricorne with gold trim and round goggles over his eyes, and wears a green coat with gold embroidery, a white lace cravat and brown gloves. Both faces are lit warm gold and amazed. Stacked gold bars, coins and open chests fill the foreground at left and right. No weapons.",
+      "motion": "No generation needed. From the owner's demo, slowed to 5 seconds. The two men walk through the round doorway into the gold, seen from behind. It starts close on them and eases back as the room opens up. The First Mate reaches out towards a stack of gold bars.",
+      "transition": {
+        "type": "dissolve",
+        "seconds": 0.5
+      },
+      "use_audio": false,
+      "board": {
+        "function": "Reward",
+        "size": "Medium wide from behind, easing back",
+        "start": "They walk through the round doorway, into the light.",
+        "end": "The whole vault. The First Mate has reached for the gold. Morrow turns his head.",
+        "why": "We follow them in and see the gold when they do. It also sets up the last shot, which sees them from behind in the same room.",
+        "light": "Warm gold ahead of them, dark stone behind.",
+        "sound": "Footsteps, a soft shimmer.",
+        "emotion": "Awe and anger",
+        "gives": "Whose money this really is.",
+        "eye": "The two men, then the gold around them",
+        "details": [
+          "Coins on the floor",
+          "The First Mate's hand going out to the gold",
+          "Dust in the light"
+        ],
+        "join": {
+          "type": "Dissolve through light, 0.5 s",
+          "picture": "Shot 10 ends full of gold light. The men walk into it.",
+          "sound": "The door's echo rings across.",
+          "watch": "The demo's open door is on the right and ours is on the left, so it is kept out of frame."
+        },
+        "zoom": [
+          1.12,
+          1
+        ],
+        "turn": [
+          1.8,
+          1.4
+        ],
+        "arrows": [
+          [
+            "start",
+            "M640 640 V540",
+            "walk in"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "name": "the lift-cores",
+      "duration": 5,
+      "tier": "budget",
+      "refs": [
+        "p_heist_intro/board/shot_12_start.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the layout. Medium close-up. The man at the right keeps the same face, black tricorne with gold trim, round goggles over his eyes, green coat with gold embroidery and white lace cravat. He leans toward the three glowing devices at the left. Each is a cyan crystal caged in brass between two dark iron caps, standing in a round brass cradle on a dark wooden shelf. Their cyan light falls on his face and shines in his goggles. Stacks of gold glow softly out of focus behind him. He is alone.",
+      "motion": "The man in the tricorne hat slowly raises his two brown-gloved hands from below, takes hold of the nearest glowing device, the one closest to him, by its dark iron caps and carefully lifts it straight up out of its brass cradle, leaving that cradle empty. The other two devices stay still. The cyan light grows stronger on his face and in his goggles. His face stays still and intent, mouth closed. Very slow push in.",
+      "use_audio": false,
+      "board": {
+        "function": "Second prize",
+        "size": "Medium close-up, 65mm",
+        "start": "Three Lift-Cores glow. Morrow leans in.",
+        "end": "He lifts one out. Cyan fills his goggles.",
+        "why": "In close, because he forgets everything else.",
+        "light": "Cyan from the left against gold behind.",
+        "sound": "A low crystal hum under the music.",
+        "emotion": "Wonder",
+        "gives": "What a Lift-Core is and why it matters.",
+        "eye": "The core, then his goggles",
+        "details": [
+          "Crystal glow breathing",
+          "Hands lifting with care",
+          "Cyan light"
+        ],
+        "join": {
+          "type": "Cut on the look",
+          "picture": "Morrow looks past the gold in shot 11. This is what he sees.",
+          "sound": "The hum starts before the cut.",
+          "watch": "The core must match the game's model."
+        },
+        "zoom": [
+          1,
+          1.05
+        ],
+        "turn": [
+          2.4,
+          0.7
+        ],
+        "arrows": [
+          [
+            "end",
+            "M560 560 V440",
+            "lifts"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "name": "the plate",
+      "duration": 4,
+      "tier": "camera",
+      "refs": [
+        "p_heist_intro/board/shot_13_start.png"
+      ],
+      "still": "This image is a rough drawing that shows the layout. Redraw it as one finished, seamless picture, keeping the layout. Extreme close-up of an empty round brass cradle on a dark wooden shelf, with a flat round brass pressure plate in its centre. To its right, a small dome lamp on a brass base glows amber. Far behind, out of focus and seen from behind, two men stand in a warm golden treasure room.",
+      "motion": "The brass plate rises a finger's width with a click. The small lamp flicks from amber to red. Red light spreads over the shelf. The blurred men behind notice nothing. Camera locked.",
+      "use_audio": false,
+      "board": {
+        "function": "Hook",
+        "size": "Extreme close-up, 100mm",
+        "start": "Empty cradle. Amber lamp.",
+        "end": "The plate has risen. The lamp is red.",
+        "why": "Locked. We know something they don't.",
+        "light": "Amber, then red.",
+        "sound": "Music cuts on the click. A low sting.",
+        "emotion": "Oh no",
+        "gives": "They set off the alarm.",
+        "eye": "The plate, then the lamp",
+        "details": [
+          "Dust ring where the core stood",
+          "The plate rising",
+          "Red light"
+        ],
+        "join": {
+          "type": "Cut on the lift",
+          "picture": "The core leaves its cradle. We stay with the empty cradle, in the same part of the frame.",
+          "sound": "The music plays on, then stops at the click.",
+          "watch": "Same shelf, same cradle."
+        },
+        "zoom": [
+          1,
+          1.03
+        ],
+        "turn": [
+          1.4,
+          0.12
+        ],
+        "arrows": [
+          [
+            "end",
+            "M560 640 V570",
+            "click"
+          ]
+        ]
+      },
+      "camera": {
+        "zoom": [
+          1,
+          1.03
+        ],
+        "turn": [
+          1.4,
+          0.12
+        ]
+      },
+      "end_still": "Edit this image. Two changes only: the round brass plate in the centre of the cradle has popped straight up by a finger's width, showing its brass side, and the small dome lamp at the right now glows bright red instead of amber, spilling red light over the shelf and the cradle. Keep everything else exactly as it is, including the framing and the two men behind. No text."
+    }
+  ],
+  "captions": [
+    {
+      "start": 1.2,
+      "end": 4.8,
+      "text": "Midnight. The Empire's Sky Vault, high above Cloud-Break."
+    },
+    {
+      "start": 5.5,
+      "end": 8.8,
+      "speaker": "Morrow",
+      "portrait": "Morrow",
+      "text": "Thirty seconds between searchlights."
+    },
+    {
+      "start": 9.5,
+      "end": 12.0,
+      "speaker": "Morrow",
+      "portrait": "Morrow",
+      "text": "In and out. Nobody gets hurt."
+    },
+    {
+      "start": 20.8,
+      "end": 23.4,
+      "speaker": "First Mate",
+      "portrait": "Vane",
+      "text": "There. On his belt."
+    },
+    {
+      "start": 34.0,
+      "end": 36.25,
+      "speaker": "Morrow",
+      "portrait": "Morrow",
+      "text": "That's twice I've saved you tonight."
+    },
+    {
+      "start": 47.1,
+      "end": 50.9,
+      "speaker": "First Mate",
+      "portrait": "Vane",
+      "text": "Every coin they squeezed out of the lower jetstreams."
+    },
+    {
+      "start": 51.7,
+      "end": 55.4,
+      "speaker": "Morrow",
+      "portrait": "Morrow",
+      "text": "Lift-Cores. One of these can hold up an island."
+    }
+  ],
+  "cues": [
+    {
+      "file": "audio/music_score.wav",
+      "at": 0,
+      "gain_db": -6,
+      "seconds": 28.02,
+      "fade_in": 1.0,
+      "fade_out": 0.06
+    },
+    {
+      "file": "audio/music_score.wav",
+      "at": 37.3,
+      "gain_db": -5,
+      "start": 33.8,
+      "seconds": 20.2,
+      "fade_in": 1.2,
+      "fade_out": 0.03
+    },
+    {
+      "file": "audio/night_wind.wav",
+      "at": 0,
+      "gain_db": -8,
+      "seconds": 13.9,
+      "fade_in": 0.4,
+      "fade_out": 0.8
+    },
+    {
+      "file": "audio/ship_creak.wav",
+      "at": 1.2,
+      "gain_db": -9
+    },
+    {
+      "file": "audio/grapple_zip.wav",
+      "at": 4.9,
+      "gain_db": -6
+    },
+    {
+      "file": "audio/grapple_zip.wav",
+      "at": 5.25,
+      "gain_db": -8
+    },
+    {
+      "file": "audio/RopeSnap.wav",
+      "at": 6.35,
+      "gain_db": -14,
+      "seconds": 0.4,
+      "fade_out": 0.2
+    },
+    {
+      "file": "audio/soft_land.wav",
+      "at": 8.96,
+      "gain_db": -2
+    },
+    {
+      "file": "audio/soft_land.wav",
+      "at": 9.18,
+      "gain_db": -4
+    },
+    {
+      "file": "audio/cloth_rustle.wav",
+      "at": 9.3,
+      "gain_db": -10
+    },
+    {
+      "file": "audio/patrol_boots.wav",
+      "at": 13.5,
+      "gain_db": -13,
+      "seconds": 2.7,
+      "fade_out": 0.4,
+      "fade_in": 0.4
+    },
+    {
+      "file": "audio/soft_step_pair.wav",
+      "at": 14.15,
+      "gain_db": -13
+    },
+    {
+      "file": "audio/patrol_boots.wav",
+      "at": 15.8,
+      "gain_db": -6,
+      "seconds": 4.0,
+      "fade_in": 0.3,
+      "fade_out": 1.2
+    },
+    {
+      "file": "audio/soft_land.wav",
+      "at": 16.44,
+      "gain_db": -7
+    },
+    {
+      "file": "audio/lantern_rattle.wav",
+      "at": 16.7,
+      "gain_db": -13
+    },
+    {
+      "file": "audio/cloth_rustle.wav",
+      "at": 15.02,
+      "gain_db": -12
+    },
+    {
+      "file": "audio/cloth_rustle.wav",
+      "at": 15.66,
+      "gain_db": -3
+    },
+    {
+      "file": "audio/interior_hum.wav",
+      "at": 14,
+      "gain_db": -16,
+      "seconds": 12.5,
+      "fade_in": 0.5,
+      "fade_out": 0.6
+    },
+    {
+      "file": "audio/guard_snore.wav",
+      "at": 19.65,
+      "gain_db": -5
+    },
+    {
+      "file": "audio/soft_step_pair.wav",
+      "at": 22.0,
+      "gain_db": -12
+    },
+    {
+      "file": "audio/guard_snore.wav",
+      "at": 24.3,
+      "gain_db": -5
+    },
+    {
+      "file": "audio/key_clink_soft.wav",
+      "at": 25.5,
+      "gain_db": -6
+    },
+    {
+      "file": "audio/chair_creak.wav",
+      "at": 27.33,
+      "gain_db": -8
+    },
+    {
+      "file": "audio/chair_creak.wav",
+      "at": 27.95,
+      "gain_db": -9
+    },
+    {
+      "file": "audio/musket_tension.wav",
+      "at": 28.0,
+      "gain_db": -5
+    },
+    {
+      "file": "audio/GuardUp.wav",
+      "at": 31.67,
+      "gain_db": -9,
+      "seconds": 0.5,
+      "fade_out": 0.2
+    },
+    {
+      "file": "audio/soft_land.wav",
+      "at": 31.7,
+      "gain_db": -12
+    },
+    {
+      "file": "audio/guard_snore.wav",
+      "at": 33.9,
+      "gain_db": -4
+    },
+    {
+      "file": "audio/chair_creak.wav",
+      "at": 34.2,
+      "gain_db": -9
+    },
+    {
+      "file": "audio/key_jingle.wav",
+      "at": 36.6,
+      "gain_db": -12
+    },
+    {
+      "file": "audio/key_insert.wav",
+      "at": 38.1,
+      "gain_db": -4
+    },
+    {
+      "file": "audio/lock_turn.wav",
+      "at": 40.4,
+      "gain_db": -3
+    },
+    {
+      "file": "audio/vault_bolts.wav",
+      "at": 42.52,
+      "gain_db": -1
+    },
+    {
+      "file": "audio/vault_door_open.wav",
+      "at": 43.3,
+      "gain_db": -2
+    },
+    {
+      "file": "audio/soft_step_pair.wav",
+      "at": 46.7,
+      "gain_db": -9
+    },
+    {
+      "file": "audio/soft_step_pair.wav",
+      "at": 48.0,
+      "gain_db": -12
+    },
+    {
+      "file": "audio/soft_step_pair.wav",
+      "at": 49.3,
+      "gain_db": -14
+    },
+    {
+      "file": "audio/gold_shimmer.wav",
+      "at": 46.5,
+      "gain_db": -8
+    },
+    {
+      "file": "audio/MagicCast.wav",
+      "at": 50.85,
+      "gain_db": -17
+    },
+    {
+      "file": "audio/key_clink_soft.wav",
+      "at": 56.0,
+      "gain_db": -10
+    },
+    {
+      "file": "audio/lock_turn.wav",
+      "at": 57.45,
+      "gain_db": -2,
+      "seconds": 0.25,
+      "fade_out": 0.1
+    },
+    {
+      "file": "audio/DangerSting.wav",
+      "at": 57.62,
+      "gain_db": -7
+    }
+  ],
+  "board_end": {
+    "type": "Fade to black, 0.85 s",
+    "picture": "The red lamp is the last thing we see. The game then cuts to the two men at the vault door, and Morrow says the alarm has tripped one line later.",
+    "sound": "The sting rings out. The game starts its own music.",
+    "watch": "Nothing in the movie should show guards arriving. The game does that."
+  },
+  "style": {
+    "motion": "Keep the bold-ink cel-shaded comic look and dark outlines constant in every frame. One continuous shot. Tense, serious heist drama. Faces stay restrained and focused: no grins, no wide smiles, no teeth showing.",
+    "still": "Rich inked comic style: dark ink outlines of varying weight, painted shading with soft gradients and fine hatching, detailed worn textures, muted colours, low-key cinematic light, no halftone dots. No text, no borders, no logos."
+  }
+}

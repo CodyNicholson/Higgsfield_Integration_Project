@@ -1,0 +1,48 @@
+{
+  "game": {
+    "unity_project": "../Ransom_Skies_Unity_Project",
+    "movies_dir": "Assets/StreamingAssets/Movies",
+    "campaign_content": "Assets/Game/Resources/campaign_content.json",
+    "portraits": "../Blender_Assets_Project/assets/textures/production/T_Portrait_{name}_HQ.png",
+    "renameable_names": ["Vane"]
+  },
+  "delivery": {
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "crf": 21,
+    "maxrate_kbps": 2500,
+    "audio_kbps": 160,
+    "lufs": -14.0,
+    "true_peak_db": -1.5,
+    "fade_in": 0.45,
+    "fade_out": 0.85,
+    "max_mb_per_minute": 20
+  },
+  "dialogue": {
+    "font": "Arial",
+    "name_size": 25,
+    "text_size": 34,
+    "left": 24,
+    "bottom": 18,
+    "width": 1096,
+    "height": 134,
+    "panel": "1F2E57",
+    "gold": "F2B134",
+    "text": "F8EFD9",
+    "letters_per_second": 50,
+    "max_letters_per_second": 20
+  },
+  "models": {
+    "still": {"model": "nano_banana_flash", "args": {"aspect_ratio": "16:9", "resolution": "1k"}},
+    "camera": {"model": "free camera move over the still", "end_image": true},
+    "budget": {"model": "kling_o3_flf", "seconds": [3, 15], "end_image": true, "args": {"aspect_ratio": "16:9", "mode": "std", "sound": "off"}},
+    "standard": {"model": "kling_4_0_flash", "seconds": [3, 20], "args": {"aspect_ratio": "16:9", "resolution": "720p", "mode": "image-to-video"}},
+    "landing": {"model": "kling3_0", "seconds": [3, 15], "end_image": true, "args": {"aspect_ratio": "16:9", "mode": "std", "sound": "off"}},
+    "hero": {"model": "seedance_2_5", "seconds": [4, 30], "end_image": true, "args": {"aspect_ratio": "16:9", "resolution": "720p", "mode": "omni_reference"}}
+  },
+  "style": {
+    "still": "Bold-ink comic illustration, crisp cel shading with three flat tone bands, dark navy ink outlines, subtle halftone dots in the shadows, steampunk sky-pirate world, cinematic 16:9 frame, clean image free of text, borders and logos.",
+    "motion": "Keep the bold-ink cel-shaded comic look and dark outlines constant in every frame. One continuous shot."
+  }
+}

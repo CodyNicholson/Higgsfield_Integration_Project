@@ -1,0 +1,844 @@
+{
+  "id": "lyra2_three_times",
+  "title": "Three Times",
+  "mission": "l2_reckoning",
+  "phase": "Three Times",
+  "queue": {
+    "order": 8,
+    "approved": "2026-12-25"
+  },
+  "style": {
+    "still": "Rich inked comic style: dark ink outlines of varying weight, painted shading with soft gradients and fine hatching, detailed worn textures, slightly muted colours, dramatic storm light, no halftone dots. No text, no borders, no logos.",
+    "motion": "Keep the inked comic look and dark outlines constant in every frame. One continuous shot. Serious, tense drama. Nobody speaks. Mouths stay closed. No grins."
+  },
+  "batches": [
+    {
+      "name": "Look test",
+      "jobs": [
+        "1 still",
+        "2 still",
+        "7 still"
+      ],
+      "goal": "Confirm the two wrecked ships in the cyclone, Lyra Tempest at the rail with the grappling hook, and Juno Tack pinned under the fallen mast all match our style and character designs before spending more.",
+      "stop": "Show the user all three pictures. Continue only if Lyra matches her Tempest portrait, Juno matches her harness/bandana model sheet, and the fallen mast clearly pins Juno's right forearm."
+    },
+    {
+      "name": "Remaining stills",
+      "jobs": [
+        "3 still",
+        "4 still",
+        "5 still",
+        "6 still",
+        "8 still",
+        "9 still",
+        "10 still",
+        "11 still",
+        "12 still",
+        "13 still"
+      ],
+      "goal": "Finish every first frame. Three are edits of earlier stills so faces and ships stay locked: 5 from 2, 8 from 6, and 12 from 1.",
+      "stop": "Run `python3 tools/cutscene.py build lyra2_three_times --animatic`. Shots 3, 7, and 8 are then complete as free camera pushes. Review every frame and join before paying for clips."
+    },
+    {
+      "name": "Core hero beats",
+      "jobs": [
+        "6 video",
+        "10 video",
+        "11 video"
+      ],
+      "goal": "Animate the three shots that carry the emotional turn: the head-snap on Juno's plea, heaving the mast off Juno's arm, and the Weather Eye vanishing up into the dark.",
+      "stop": "Review start, middle, and end frames of each clip. Ask before paying for a third take on any shot."
+    },
+    {
+      "name": "Remaining clips",
+      "jobs": [
+        "1 video",
+        "2 video",
+        "4 video",
+        "5 video",
+        "9 video",
+        "12 video",
+        "13 video"
+      ],
+      "goal": "Complete the rest of the sequence in order of dramatic impact. Use the listed free fallbacks if credits run short.",
+      "stop": "Build the final movie, inspect sheet.png and joins.png, and ask the user to watch and listen before exporting."
+    }
+  ],
+  "handoff": [
+    "Phase: Lyra's campaign (`Assets/Game/Resources/Campaigns/lyra.json`), mission `l2_reckoning`, phase 4 (`Three Times`).",
+    "Add `\"movie\": \"lyra2_three_times\"` to phase 4. Check `CampaignScreens.ContinueAfterMovie` before clearing `lines` so the three lines don't play twice.",
+    "Check total size of `Assets/StreamingAssets/Movies/` (Google Play APK budget) before running `export lyra2_three_times --write`.",
+    "Run `unity-clone-test --filter CutsceneTests` after landing."
+  ],
+  "shots": [
+    {
+      "id": 1,
+      "name": "two_wrecks",
+      "duration": 3,
+      "tier": "budget",
+      "refs": [
+        "lyra2_three_times/board/shot_01_ref.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the exact composition and which ship is on each side. Wide exterior shot in a roaring purple-indigo cyclone sky filled with swirling storm clouds. On the left, the battered wooden smuggler airship Freedom Runner lists gently under its single cream cigar balloon with an orange stripe; its tall mast is snapped off short, rigging dangling, one warm amber stern lantern glowing against the murk. On the right across a narrow gap of churning storm wind, the ruined survey ship Weather Eye drifts close: a broken-backed pale wood hull, a buckled skeletal balloon cage stripped to ragged blue and canvas ribbons streaming in the gale, and a huge brass-ringed glass eye glowing faintly cyan at the bow. Natural worn wood, frayed canvas, rain streaks cutting diagonally. Clean image, no text.",
+      "motion": "Both broken airships drift slowly closer side by side inside the churning purple cyclone clouds. Loose canvas ribbons and parted ropes whip rightward in the gale, and the warm amber stern lantern swings gently. Slow deliberate push in on the narrow gap between the two wrecks.",
+      "use_audio": false,
+      "check": [
+        "First frame: Freedom Runner on the LEFT, Weather Eye on the RIGHT, clear narrow gap between them",
+        "First frame: Freedom Runner mast is snapped short; Weather Eye balloon is a torn ribbed cage",
+        "Clip: ships keep their shapes and drift slowly closer without merging"
+      ],
+      "fallback": "Free: `camera` tier with `\"zoom\": [1, 1.09]`.",
+      "board": {
+        "function": "Establish",
+        "size": "Wide, 24mm",
+        "start": "Two broken ships close in the dark gale.",
+        "end": "The gap between them shrinks.",
+        "why": "Puts both stakes in one frame: Juno's ship on the left, Mistral's wreck on the right.",
+        "light": "Purple-indigo storm with one amber lantern.",
+        "sound": "Fight music cuts dead into roaring cyclone wind, timber crack, and distant horn note.",
+        "emotion": "Dread and longing",
+        "gives": "The wreck she chased for ten years is right there.",
+        "eye": "The narrow gap between the two hulls",
+        "details": [
+          "Amber stern lantern swinging",
+          "Tattered blue ribbons whipping in the gale",
+          "Distant low horn note cutting through the wind"
+        ],
+        "join": {
+          "id": "in",
+          "type": "Fade in",
+          "picture": "Straight out of Phase 3's storm wall.",
+          "sound": "Cyclone wind hits immediately; distant horn enters.",
+          "watch": "Keep Runner LEFT, Weather Eye RIGHT."
+        },
+        "zoom": [1, 1],
+        "turn": [1.5, 0.5],
+        "arrows": [
+          ["start", "M420 340 L520 350", "drifts close"]
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "name": "on_the_rail",
+      "duration": 3,
+      "tier": "budget",
+      "refs": [
+        "lyra2_three_times/board/shot_02_ref.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the layout and pose while replacing the inset portrait with the character standing on the wooden rail. Medium shot from behind and slightly left on the intact starboard rail of the broken wooden airship in a dark purple-indigo cyclone. On the left-center, Lyra in her Tempest Aviator outfit stands braced on the red-painted wooden rail facing right toward the drifting wreck: mid-twenties, warm tan skin, thick wavy dark brown hair in a high ponytail streaming in the wind, brown leather aviator cap with brass goggles pushed up on her forehead, pale sky-blue scarf whipping back over her left shoulder, cropped navy-blue flight jacket, dark trousers, tall brown sky-boots. In her right hand she holds a four-pronged iron grappling hook. Coiled rope lies on the deck near her boots. Huge on the right across a narrow two-metre gap looms the wrecked Weather Eye's aft deck, its wooden wheel, massive brass storm-horn, and streaming blue tattered balloon ribbons. No text, no borders.",
+      "motion": "Lyra braces her boots on the rail and shifts her weight slightly forward, knuckles tightening on the iron grappling hook. Her ponytail and sky-blue scarf whip violently backward in the gale. Huge tattered ribbons drift past on the right. Slow slight push in past her shoulder toward the wreck.",
+      "use_audio": false,
+      "check": [
+        "First frame: Lyra faces RIGHT on the rail, grappling hook clearly visible in her right hand",
+        "First frame: matches Tempest Aviator outfit (leather cap, goggles on forehead, blue scarf, navy jacket, ponytail)",
+        "Clip: grappling hook stays solid with four iron prongs; scarf and ponytail blow naturally"
+      ],
+      "fallback": "Free: `camera` tier with `\"zoom\": [1, 1.07]`.",
+      "board": {
+        "function": "Pressure",
+        "size": "Medium, 35mm",
+        "start": "Lyra stands braced on the rail, hook in hand.",
+        "end": "She leans slightly toward the wreck.",
+        "why": "Shows how close the Weather Eye really is—barely two metres from her boots.",
+        "light": "Dim purple rim light along her scarf and the brass horn.",
+        "sound": "Storm wind surges; the Weather Eye's horn sounds close and heavy.",
+        "emotion": "Obsession",
+        "gives": "She is one jump away from her mother's ship.",
+        "eye": "Lyra's grappling hook, then the brass horn",
+        "details": [
+          "Scarf and ponytail whipping hard backward",
+          "Knuckles tightening on the iron grappling hook",
+          "Close heavy brass horn note across the gap"
+        ],
+        "join": {
+          "id": "1>2",
+          "type": "Straight cut",
+          "picture": "From wide exterior down onto her rail.",
+          "sound": "Horn gets noticeably louder and closer.",
+          "watch": "Wreck stays on the RIGHT."
+        },
+        "zoom": [1, 1],
+        "turn": [1.5, 0.5],
+        "arrows": [
+          ["start", "M540 370 L660 350", "leans toward wreck"]
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "name": "wheel_and_teacup",
+      "duration": 3,
+      "tier": "camera",
+      "camera": {
+        "zoom": [1, 1.12]
+      },
+      "refs": [
+        "lyra2_three_times/board/shot_03_ref.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the exact composition. Intimate close shot across the open aft deck of the wrecked Weather Eye inside a purple-indigo cyclone. Center-left sits an empty weathered red-painted wooden ship's wheel with brass hub, lashed idle. Hanging cleanly by its ear handle from a curved brass J-hook on a small pale-wood cleat just above the wheel rim is a small white-and-cream enamel teacup with a thin dark blue band and gold rim—miraculously still hanging intact on its hook, tilted naturally against the wind. Large in the right foreground looms the weathered bell of the brass storm-horn. On the left sweeps a tattered dark blue sail ribbon. Fine rain, worn wet wood grain, subtle cyan-violet storm light catching the porcelain cup and brass hook. No people, no text.",
+      "motion": "Slow deliberate push in toward the hanging teacup beside the empty wheel.",
+      "use_audio": false,
+      "check": [
+        "First frame: empty ship wheel clearly readable, teacup hanging by its handle from a brass hook (not floating)",
+        "First frame: brass storm-horn bell visible on the right; no people, no text"
+      ],
+      "fallback": "Already free.",
+      "board": {
+        "function": "Detail",
+        "size": "Close-up insert, 50mm",
+        "start": "Empty wheel, huge horn, tiny teacup hanging on its hook.",
+        "end": "Closer on the porcelain cup untouched by the storm.",
+        "why": "The single human anchor: it looks as if Mistral just stepped away for a second.",
+        "light": "Cool moonlight catching the white enamel rim.",
+        "sound": "First horn note rings out and decays over creaking timber.",
+        "emotion": "Ache",
+        "gives": "Why Lyra can't let go.",
+        "eye": "The hanging white teacup",
+        "details": [
+          "Wet red wheel rim lashed empty",
+          "White enamel teacup still swinging slightly on its brass hook",
+          "Horn resonance dying into wood creaks"
+        ],
+        "join": {
+          "id": "2>3",
+          "type": "Straight cut",
+          "picture": "Her gaze leads straight across to the wheel.",
+          "sound": "Horn note from Shot 2 decays cleanly.",
+          "watch": "Teacup handle must visibly hook onto the brass J-hook."
+        },
+        "zoom": [1, 1.12],
+        "turn": [2, 0.5],
+        "arrows": []
+      }
+    },
+    {
+      "id": 4,
+      "name": "first_call_and_reach",
+      "duration": 4,
+      "tier": "budget",
+      "refs": [
+        "lyra2_three_times/board/shot_04_ref.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the exact composition and replacing the inset portrait with the character's face and outfit. Low three-quarter shot on the starboard rail of the battered wooden airship inside the dark purple cyclone. On the left, Lyra in her Tempest Aviator outfit leans dangerously far out over the red wooden rail toward the right: warm tan skin, focused brown eyes locked rightward, mouth closed, brown leather aviator cap with brass goggles pushed up on her forehead, wavy dark brown ponytail and pale sky-blue scarf streaming violently backward, cropped navy-blue flight jacket over white shirt. Her arm stretches full length rightward across the empty storm gap, gloved fingers millimetres from brushing a streaming tattered dark-blue sail ribbon hanging off the bare skeletal wooden cage of the wrecked Weather Eye on the right. Rain streaks across the wind. Keep Lyra's face above the bottom 160 px dialogue area. No text.",
+      "motion": "Lyra stretches her arm out further over the rail while wind tears at her scarf and ponytail. Her fingertips lightly brush the whipping tattered blue ribbon of the wreck. Her gaze never turns back to the left; her jaw stays set and mouth closed. Very slow push in along her outstretched arm.",
+      "use_audio": false,
+      "check": [
+        "First frame: Lyra LEFT reaching RIGHT toward the wreck's tattered sail ribbon",
+        "First frame: face clear above bottom 155 px dialogue box; mouth closed",
+        "Clip: hand has five natural fingers; she never looks back left"
+      ],
+      "fallback": "Free: `camera` tier with `\"zoom\": [1, 1.07]`.",
+      "board": {
+        "function": "Pressure",
+        "size": "Medium close-up, 35mm",
+        "start": "Juno calls her name once. Lyra stretches out over the rail.",
+        "end": "Her fingers brush the tattered blue sail ribbon.",
+        "why": "Shows she is physically touching her mother's ship—and ignoring Juno's first call.",
+        "light": "Dark violet sky backlighting the gap between fingers and ribbon.",
+        "sound": "Timber creaks under strain; Juno's first call appears; horn swells loud.",
+        "emotion": "Tunnel vision",
+        "gives": "She doesn't even flinch at Juno's first call.",
+        "eye": "The fingertips nearly touching the ribbon",
+        "details": [
+          "Torn blue sail ribbon whipping past her knuckles",
+          "Fingers spreading out across the storm gap",
+          "Loud horn note drowning out the creaking deck"
+        ],
+        "join": {
+          "id": "3>4",
+          "type": "Straight cut",
+          "picture": "From the untouched teacup to Lyra's hand almost reaching it.",
+          "sound": "HullCreak under caption; close HornNote swells in.",
+          "watch": "Keep Lyra's face above y = 560 for the caption box."
+        },
+        "zoom": [1, 1],
+        "turn": [2, 0.5],
+        "arrows": [
+          ["start", "M500 350 L760 330", "stretches out"]
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "name": "second_call_one_throw",
+      "duration": 3,
+      "tier": "budget",
+      "refs": [
+        "lyra2_three_times/stills/shot_02.png"
+      ],
+      "still": "Edit this image. Keep the exact same ship deck, the wrecked Weather Eye on the right, the storm sky, and Lyra in the exact same Tempest Aviator outfit on the left rail. Now shift slightly tighter over her left shoulder as she draws her right arm high and back, cocking the four-pronged iron grappling hook above her shoulder ready to throw rightward across the narrow gap onto the Weather Eye's rail. Her chin is slightly lifted, jaw clenched, eyes locked straight ahead on the wreck. Mouth closed. Keep her face and raised hand clear above the bottom 160 px dialogue area. No text.",
+      "motion": "Lyra pulls her elbow back an inch further, winding up for the throw while wind lashes her ponytail and scarf. Her forearm trembles with tension. The grappling hook catches a faint silver rim of storm light, poised over the gap. Slight handheld breathing.",
+      "use_audio": false,
+      "check": [
+        "First frame: same Lyra and Weather Eye as shot 2; grappling hook cocked clearly high above her shoulder",
+        "First frame: clear of bottom dialogue box; mouth closed",
+        "Clip: hook stays rigid and never melts or duplicates; she holds back before throwing"
+      ],
+      "fallback": "Free: `camera` tier with `\"zoom\": [1, 1.08]`.",
+      "board": {
+        "function": "Escalation",
+        "size": "Over the shoulder, 50mm",
+        "start": "Juno shouts her name a second time.",
+        "end": "Hook poised at maximum tension—one throw away.",
+        "why": "Makes the stakes unmistakable: she is literally one flick of the wrist from catching the wreck.",
+        "light": "Cold storm rim light glinting on the iron hook prongs.",
+        "sound": "Horn hits peak volume (-3 dB) right across the gap.",
+        "emotion": "Knife-edge tension",
+        "gives": "One throw and she wins everything she wanted.",
+        "eye": "The raised iron grappling hook",
+        "details": [
+          "Taut forearm drawing the iron hook back",
+          "Torn wooden rail of the Weather Eye just across the gap",
+          "Peak-volume horn note vibrating right next to her"
+        ],
+        "join": {
+          "id": "4>5",
+          "type": "Straight cut",
+          "picture": "From brushing the sail to cocking the hook.",
+          "sound": "Second caption ('Lyra!') hits with peak HornNote.",
+          "watch": "Keep runner rail LEFT, Weather Eye RIGHT."
+        },
+        "zoom": [1, 1],
+        "turn": [1.5, 0.5],
+        "arrows": [
+          ["start", "M590 250 L490 220", "cocks back"]
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "name": "lyra_please",
+      "duration": 4,
+      "tier": "budget",
+      "refs": [
+        "lyra2_three_times/board/shot_06_ref.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the composition and replacing the inset portrait with the character's exact face and outfit. Tight close-up of Lyra Tempest facing rightward toward the wrecked ship just off-frame right, dark purple-indigo storm clouds swirling out of focus behind her. Warm tan skin, wide focused dark-brown eyes, dark arched brows, wind-blown strands of wavy dark brown hair framing her cheeks, brown leather aviator cap with brass goggles pushed up on her forehead, pale sky-blue scarf tucked at her neck, collar of cropped navy flight jacket. Her face is caught in intense stubborn resolve, mouth closed. Leave clear space under her chin above the bottom 160 px dialogue area. No text, no borders.",
+      "motion": "For the first two seconds Lyra stares rigidly to the right, blinking once, jaw tight, mouth closed. Then something breaks in her eyes: her brows lift slightly, her breath catches, and in the last second she whips her head sharply around to the left toward the deck behind her, ponytail flying after her. Camera locked.",
+      "use_audio": false,
+      "check": [
+        "First frame: matches T_Portrait_LyraTempest_HQ.png closely, facing RIGHT, mouth closed",
+        "First frame: eyes and chin clearly above bottom 155 px dialogue box",
+        "Clip: holds forward gaze for ~2 s, then snaps head sharply LEFT only near the end",
+        "Clip: face never drifts or opens mouth to speak"
+      ],
+      "fallback": "Free: `camera` tier with `\"zoom\": [1, 1.09]`.",
+      "board": {
+        "function": "Crack",
+        "size": "Tight close-up, 85mm",
+        "start": "Juno pleads quietly: 'Lyra. Please.'",
+        "end": "Her composure cracks; she whips her head back toward the deck.",
+        "why": "The exact instant the third call finally breaks through ten years of obsession.",
+        "light": "Cool purple-blue key on her eyes, darker shadow behind.",
+        "sound": "Storm wind dips slightly so the quiet plea lands with weight.",
+        "emotion": "Shock",
+        "gives": "She finally hears Juno.",
+        "eye": "Her eyes widening, then snapping left",
+        "details": [
+          "Stray dark hairs whipping across her cheek",
+          "One slow blink before the jaw loosens and head snaps left",
+          "Sudden hollow dip in storm roar under 'Please.'"
+        ],
+        "join": {
+          "id": "5>6",
+          "type": "Straight cut",
+          "picture": "From the raised hook straight into her eyes.",
+          "sound": "Quiet third caption lands over thinned wind.",
+          "watch": "Head MUST stay facing right until ~2.5 s, then snap left."
+        },
+        "zoom": [1, 1],
+        "turn": [2.8, 0.4],
+        "arrows": [
+          ["end", "M680 300 L420 300", "whips head left"]
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "name": "under_the_mast",
+      "duration": 3,
+      "tier": "camera",
+      "camera": {
+        "zoom": [1, 1.16]
+      },
+      "refs": [
+        "lyra2_three_times/board/shot_07_ref.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the exact composition and replacing the inset character reference with the pinned woman's face and outfit. Low, intimate deck-level shot on the wet wooden planks of the damaged airship inside a dark purple cyclone. Juno Tack lies pinned flat on her back across the open planks: sturdy woman in her thirties, dark brown skin, grimacing eyes looking upward toward the left-offscreen rail, mouth clenched closed, cropped tightly curled black hair behind a thin rolled teal-slate bandana, small brass earrings, sleeveless tan-ochre rigger's vest, teal-slate climbing harness with heavy iron carabiner ring at her sternum, thick coiled cream rope slung across her chest, pale cloth forearm wraps. A massive splintered wooden mast wrapped in iron bands and bunched torn ochre sail cloth lies diagonally across the deck, crushing down squarely across her outstretched right forearm and pinning her arm to the planks. Coiled rope and storm debris lie near her boots. Keep her head, face, and chest clear of the mast. No blood, no text.",
+      "motion": "Slow, breathless push in from Juno's pinned right forearm up toward her strained face.",
+      "use_audio": false,
+      "check": [
+        "First frame: matches JunoTack design (dark skin, cropped curls, teal bandana, harness, cream rope sling, forearm wraps)",
+        "First frame: fallen mast lies clearly across her RIGHT forearm, NOT her head or chest",
+        "First frame: no blood, mouth clenched closed"
+      ],
+      "fallback": "Already free.",
+      "board": {
+        "function": "Reveal",
+        "size": "Low close-up, 40mm",
+        "start": "The fallen mast pinning Juno across the waist deck.",
+        "end": "Tighter on her trapped right forearm and eyes.",
+        "why": "What Lyra sees the moment she turns around—the real cost of refusing to turn back.",
+        "light": "Cold overcast storm light on pale forearm wraps and splintered oak.",
+        "sound": "Heavy grinding HullCreak as the fallen mast presses down.",
+        "emotion": "Horror and guilt",
+        "gives": "Juno's right arm is pinned under the mast.",
+        "eye": "The mast crushing her right forearm, then her eyes",
+        "details": [
+          "Splintered wooden mast weighted with iron bands and ochre sail",
+          "White forearm wraps compressed flat under the timber",
+          "Slow grinding wood creak as the ship rolls"
+        ],
+        "join": {
+          "id": "6>7",
+          "type": "Straight cut",
+          "picture": "Her eyeline whip straight into Juno pinned on the planks.",
+          "sound": "HullCreak hits on the cut.",
+          "watch": "Mast must stay clear of Juno's head and chest."
+        },
+        "zoom": [1, 1.16],
+        "turn": [1.5, 0.5],
+        "arrows": []
+      }
+    },
+    {
+      "id": 8,
+      "name": "one_second_too_long",
+      "duration": 2,
+      "tier": "camera",
+      "camera": {
+        "zoom": [1, 1.07]
+      },
+      "refs": [
+        "lyra2_three_times/stills/shot_06.png"
+      ],
+      "still": "Edit this image. Keep the exact same close-up framing, dark cyclone sky, lighting, and Lyra Tempest's exact face, aviator cap, brass goggles, scarf, and navy jacket. Turn her eyes and head back rightward once more, agonizingly torn, staring one last second toward the wrecked ship off-frame right. Her jaw is tight, brows drawn painfully together, mouth closed. No text.",
+      "motion": "Slow, suffocating push in on her torn eyes.",
+      "use_audio": false,
+      "check": [
+        "First frame: exact same Lyra as shot 6, looking RIGHT again with torn hesitation",
+        "First frame: mouth closed, brow tense, no tears streaming"
+      ],
+      "fallback": "Already free.",
+      "board": {
+        "function": "Pause",
+        "size": "Tight close-up, 85mm",
+        "start": "She looks back at her mother's ship.",
+        "end": "One second too long.",
+        "why": "The script's core beat: she hesitated. This single beat is why Juno leaves in The Pier.",
+        "light": "Slightly darker purple shadow creeping across her cheek.",
+        "sound": "One tempting horn note rings loud (-5 dB) right behind her ear.",
+        "emotion": "Devastation",
+        "gives": "She almost chose the wreck over Juno.",
+        "eye": "Her conflicted eyes",
+        "details": [
+          "Same tight frame as Shot 6, darker shadow",
+          "Brow knitted tightly, lips pressed flat",
+          "Close horn note pulling her back toward the wreck"
+        ],
+        "join": {
+          "id": "7>8",
+          "type": "Straight cut",
+          "picture": "Reverse back to Lyra's face staring toward the wreck one last time.",
+          "sound": "HornNote tempts her one last time.",
+          "watch": "Must feel like one unbearable beat, not a long drag."
+        },
+        "zoom": [1, 1.07],
+        "turn": [1, 0.4],
+        "arrows": []
+      }
+    },
+    {
+      "id": 9,
+      "name": "drops_and_runs",
+      "duration": 3,
+      "tier": "budget",
+      "refs": [
+        "lyra2_three_times/board/shot_09_ref.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the exact composition. Wide deck-level action shot looking forward along the open wet wooden planks of the battered airship inside a dark purple cyclone. On the right, Lyra in her Tempest Aviator outfit drops off the rail in mid-sprint rushing forward toward the fallen mast, hair and pale sky-blue scarf streaming hard behind her; near the lower right edge by a thick coil of rope, a dropped four-pronged iron grappling hook lies discarded on the planks. Ahead on the left lies Juno Tack pinned underneath the diagonally fallen wooden mast with bunched ochre sail cloth. Beyond the intact starboard rail on the right, the ruined Weather Eye begins rising away into the storm clouds. Motion-charged, rain blowing diagonally. No text.",
+      "motion": "Lyra sprints urgently across the wet deck planks toward Juno without looking back at the rising wreck, dropping fast to reach the fallen mast. Her scarf whips straight behind her. Beyond the rail, the ruined Weather Eye drifts higher into the dark clouds. Urgent slight tracking forward.",
+      "use_audio": false,
+      "check": [
+        "First frame: discarded grappling hook on deck near rope coil, Lyra sprinting urgently toward Juno pinned ahead",
+        "Clip: unbroken fast run with zero standing around; Weather Eye drifts higher beyond the rail"
+      ],
+      "fallback": "Free: `camera` tier with `\"zoom\": [1, 1.1]`.",
+      "board": {
+        "function": "Decision",
+        "size": "Wide action, 28mm",
+        "start": "The iron hook hits the planks.",
+        "end": "Lyra sprints straight to Juno as the wreck rises away.",
+        "why": "The moment she breaks her own rule and chooses the living person over the ghost.",
+        "light": "Purple storm glow rising behind the open bow.",
+        "sound": "Sharp metallic HookLand clatter right at the cut, then frantic deck creaks.",
+        "emotion": "Urgency",
+        "gives": "She finally drops the hook and runs.",
+        "eye": "Lyra charging from rail to mast",
+        "details": [
+          "Iron grappling hook clattering onto wet deck beside coiled rope",
+          "Lyra leaning hard into a full sprint, scarf horizontal",
+          "Weather Eye starting to lift out of reach beyond the rail"
+        ],
+        "join": {
+          "id": "8>9",
+          "type": "Cut on sound",
+          "picture": "Breaks the stillness with violent forward motion.",
+          "sound": "HookLand hits immediately at 25.05 s.",
+          "watch": "Must feel immediate and frantic—zero pause."
+        },
+        "zoom": [1, 1],
+        "turn": [1.5, 0.5],
+        "arrows": [
+          ["start", "M840 420 L540 470", "sprints to Juno"]
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "name": "the_heave",
+      "duration": 3,
+      "tier": "budget",
+      "refs": [
+        "lyra2_three_times/board/shot_10_ref.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the exact composition and replacing both inset references with the two women. Low two-shot from slightly behind Lyra on the open wet waist deck inside the roaring cyclone. Center-foreground, Lyra in her Tempest Aviator outfit braces her boots wide on the planks, bending low with her shoulder and both hands wedged under the massive splintered wooden mast draped in bunched ochre sail cloth and iron bands. Behind the timber, Juno Tack (dark skin, cropped curls, teal bandana, tan vest, teal harness, cream rope sling, pale forearm wraps) lies trying to pull her pinned right forearm free. Dark purple storm clouds churn overhead. No blood, mouths closed, no text.",
+      "motion": "Lyra drives up through her legs with a violent heave, lifting the heavy wooden mast off the deck planks by a foot and tilting it upward toward the right. Timber splinters tremble and dust shakes loose. Juno immediately scrambles backward, pulling her bruised right arm clear from beneath the rising spar. Subtle impact shake on the heave.",
+      "use_audio": false,
+      "check": [
+        "First frame: Lyra bracing solidly under the fallen mast, Juno behind it matching her model sheet",
+        "Clip: mast physically lifts cleanly upward while Juno pulls her right arm clear; no melted hands"
+      ],
+      "fallback": "Free: `camera` tier with `\"zoom\": [1, 1.09]`.",
+      "board": {
+        "function": "Impact",
+        "size": "Low two-shot, 35mm",
+        "start": "Lyra wedges her shoulder under the mast.",
+        "end": "The mast rises; Juno drags her right arm clear.",
+        "why": "The physical payoff of choosing Juno.",
+        "light": "Hard storm backlight outlining both straining figures.",
+        "sound": "Sharp TimberBreak crack and deep straining HullCreak.",
+        "emotion": "Fierce effort",
+        "gives": "Juno is free.",
+        "eye": "The mast lifting off Juno's arm",
+        "details": [
+          "Boots braced hard against wet sliding planks",
+          "Ochre sail cloth shifting as the heavy spar angles up",
+          "TimberBreak crack synced to the initial heave"
+        ],
+        "join": {
+          "id": "9>10",
+          "type": "Cut on action",
+          "picture": "Sprint flows straight into bracing and heaving.",
+          "sound": "TimberBreak hits at 28.15 s, HullCreak at 28.9 s.",
+          "watch": "Both women keep their distinct outfits."
+        },
+        "zoom": [1, 1],
+        "turn": [1.5, 0.5],
+        "arrows": [
+          ["start", "M640 420 L640 240", "heaves mast up"]
+        ]
+      }
+    },
+    {
+      "id": 11,
+      "name": "into_the_dark",
+      "duration": 5,
+      "tier": "budget",
+      "refs": [
+        "lyra2_three_times/board/shot_11_ref.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the exact composition. Low dramatic upward angle across the wet bow deck of the battered airship, looking high into a towering dark purple-indigo cyclone vortex. In the lower-left foreground stand Lyra (Tempest Aviator outfit, bracing the lifted mast) and Juno (kneeling beside her clutching her hurt right forearm close to her chest), both small against the enormous storm. Above and to the right, climbing high into the black spiraling eye wall, drifts the ruined Weather Eye: broken-backed pale wood hull, skeletal balloon cage, ragged blue canvas streaming down, glowing cyan glass eye looking dimly back down. Rain whips upward in the updraft. No text.",
+      "motion": "The ruined Weather Eye rises steadily higher and shrinks into the dark spiraling purple storm clouds overhead until it is nearly swallowed by the murk. Lyra and Juno remain crouched low in the foreground, watching it go as wind and rain spiral upward around them. Slow slight tilt upward following the disappearing wreck.",
+      "use_audio": false,
+      "check": [
+        "First frame: Lyra and Juno small in lower foreground, huge Weather Eye climbing high above them into dark vortex",
+        "Clip: Weather Eye smoothly ascends and recedes into the storm without morphing"
+      ],
+      "fallback": "Free: `camera` tier with `\"zoom\": [1.08, 1]` pulling slowly away.",
+      "board": {
+        "function": "Loss",
+        "size": "Extreme low wide, 24mm",
+        "start": "Juno is free; the Weather Eye hovers high above.",
+        "end": "The wreck disappears up into the dark vortex.",
+        "why": "The cost made visible: saving Juno means watching her mother's ship vanish forever.",
+        "light": "Bright purple eye-wall halo swallowing the shrinking dark silhouette.",
+        "sound": "Three horn calls drop logarithmically (-11 dB -> -21 dB -> -31 dB) until lost in the wind.",
+        "emotion": "Grief and surrender",
+        "gives": "The Weather Eye is gone for good.",
+        "eye": "The shrinking hull climbing into the dark clouds",
+        "details": [
+          "Juno cradling her bruised right arm beside Lyra",
+          "Updraft pulling loose ribbons straight skyward",
+          "Horn note fading to a ghost whisper beneath the gale"
+        ],
+        "join": {
+          "id": "10>11",
+          "type": "Straight cut",
+          "picture": "As soon as Juno pulls free, tilt up to what it cost.",
+          "sound": "First fading HornNote enters right on the cut.",
+          "watch": "Must feel vast and final."
+        },
+        "zoom": [1, 1],
+        "turn": [2.5, 0.8],
+        "arrows": [
+          ["start", "M720 260 L820 110", "rises into dark"]
+        ]
+      }
+    },
+    {
+      "id": 12,
+      "name": "thrown_out",
+      "duration": 3,
+      "tier": "budget",
+      "refs": [
+        "lyra2_three_times/stills/shot_01.png"
+      ],
+      "still": "Edit this image. Keep only the battered Freedom Runner on the left side—remove the Weather Eye completely. Rotate the camera wider and pull back slightly in the roaring dark purple-indigo cyclone cloud wall. The broken smuggler ship rolls hard sideways, listing steeply, its snapped mast stub glowing with faint wind-static, loose ropes whipping wildly as a massive fork of white lightning builds in the black cloud directly above its bow. No text.",
+      "motion": "A blinding white bolt of lightning crashes down right across the storm wall behind the ship. Sparks burst briefly near the scorched balloon. The gale slams the battered Freedom Runner sideways and throws it violently toward the right in a steep rolling spin, rushing straight toward a blinding burst of white light that fills the frame at the end. Urgent handheld shake.",
+      "use_audio": false,
+      "check": [
+        "First frame: ONLY the broken Freedom Runner, Weather Eye completely gone",
+        "Clip: lightning strikes cleanly and the ship tumbles sideways into bright white light"
+      ],
+      "fallback": "Free: `camera` tier with `\"zoom\": [1, 1.18]` over Shot 12's still; Shot 13's white flash sells the cut.",
+      "board": {
+        "function": "Expulsion",
+        "size": "Wide exterior, 24mm",
+        "start": "The cyclone slams the broken ship sideways.",
+        "end": "Lightning bursts into a blinding white flash.",
+        "why": "The storm spits them out like something it doesn't want.",
+        "light": "Dark violet exploding into stark white flash.",
+        "sound": "ThunderRumble builds into sharp LightningCrack and violent ShipFlyby whoosh.",
+        "emotion": "Chaos",
+        "gives": "They barely survive the ejection.",
+        "eye": "The tumbling ship caught in the white bolt",
+        "details": [
+          "Weather Eye completely gone from the sky",
+          "Lightning bolt cracking down across the bow",
+          "Thunder and flyby peaking straight into white flash"
+        ],
+        "join": {
+          "id": "11>12",
+          "type": "Straight cut",
+          "picture": "From quiet loss on deck to brutal storm exterior.",
+          "sound": "ThunderRumble swells immediately, LightningCrack peaks at 37.35 s.",
+          "watch": "Only the Freedom Runner appears here."
+        },
+        "zoom": [1, 1],
+        "turn": [1.5, 0.5],
+        "arrows": [
+          ["start", "M540 340 L760 410", "flung sideways"]
+        ]
+      }
+    },
+    {
+      "id": 13,
+      "name": "clear_air",
+      "duration": 4,
+      "tier": "budget",
+      "transition": {
+        "type": "flash",
+        "seconds": 0.5
+      },
+      "refs": [
+        "lyra2_three_times/board/shot_13_ref.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the exact composition. Wide serene daylight exterior shot high above a gleaming sea of white cumulus clouds beneath a crisp bright blue sky. Floating alone center-frame is the battered wooden Freedom Runner: snapped mast stump, dangling ropes, scorched nose on its cream-and-orange cigar balloon, one tiny warm lantern hanging dark in daylight. Distant sunlit floating green sky-islands drift peacefully along the horizon. Bright clean golden-white sun from above, sharp dark ink outlines. No storm clouds, no text.",
+      "motion": "Slowly and heavily, the battered Freedom Runner rolls back from a steep tilt toward almost level, drifting quietly forward through the calm sunlit cloud sea. Loose ropes sway gently down to rest. Distant clouds barely move. Very slow, peaceful pull back.",
+      "use_audio": false,
+      "check": [
+        "First frame: bright clear blue sky and white clouds, battered Freedom Runner alone and damaged",
+        "Clip: ship settles smoothly toward level with calm, spent stillness"
+      ],
+      "fallback": "Free: `camera` tier with `\"zoom\": [1.08, 1]`.",
+      "board": {
+        "function": "Aftermath",
+        "size": "Wide exterior, 28mm",
+        "start": "Cut straight out of white flash into startling bright daylight.",
+        "end": "The broken ship rolls level and drifts quiet and spent.",
+        "why": "Emotional whiplash: after all that noise and dark, silence—and they're alive, but everything is broken.",
+        "light": "Bright calm noon sunlight on pale cloud banks.",
+        "sound": "Storm gale vanishes into soft clear breeze and one faint HullCreak.",
+        "emotion": "Hollow quiet",
+        "gives": "They made it out—with nothing left.",
+        "eye": "The small damaged ship settling level in huge blue air",
+        "details": [
+          "Scorched balloon nose harsh in crisp sunlight",
+          "Ship slowly easing back toward level keel",
+          "Total drop from roaring storm to thin quiet breeze"
+        ],
+        "join": {
+          "id": "12>13",
+          "type": "Flash, 0.5 s",
+          "picture": "Lightning white bursts straight into bright blue daylight.",
+          "sound": "Cyclone wind cuts off cleanly on the flash; soft clear air takes over.",
+          "watch": "Must feel breathtakingly calm and spent."
+        },
+        "zoom": [1, 1],
+        "turn": [2.2, 0.6],
+        "arrows": [
+          ["start", "M640 360 L640 340", "rolls level"]
+        ]
+      }
+    }
+  ],
+  "music": null,
+  "cues": [
+    {
+      "file": "audio/cyclone_wind.wav",
+      "at": 0.0,
+      "gain_db": -11,
+      "seconds": 39.2,
+      "fade_in": 0.2,
+      "fade_out": 0.25
+    },
+    {
+      "file": "audio/TimberBreak.wav",
+      "at": 0.25,
+      "gain_db": -7
+    },
+    {
+      "file": "audio/HullCreak.wav",
+      "at": 0.9,
+      "gain_db": -10
+    },
+    {
+      "file": "audio/HornNote.wav",
+      "at": 1.1,
+      "gain_db": -12
+    },
+    {
+      "file": "audio/HornNote.wav",
+      "at": 3.5,
+      "gain_db": -6
+    },
+    {
+      "file": "audio/HullCreak.wav",
+      "at": 9.3,
+      "gain_db": -14
+    },
+    {
+      "file": "audio/HornNote.wav",
+      "at": 10.6,
+      "gain_db": -4
+    },
+    {
+      "file": "audio/HornNote.wav",
+      "at": 13.6,
+      "gain_db": -3
+    },
+    {
+      "file": "audio/HullCreak.wav",
+      "at": 20.1,
+      "gain_db": -9
+    },
+    {
+      "file": "audio/HullCreak.wav",
+      "at": 21.8,
+      "gain_db": -11
+    },
+    {
+      "file": "audio/HornNote.wav",
+      "at": 23.15,
+      "gain_db": -5
+    },
+    {
+      "file": "audio/HookLand.wav",
+      "at": 25.05,
+      "gain_db": -5
+    },
+    {
+      "file": "audio/HullCreak.wav",
+      "at": 26.2,
+      "gain_db": -11
+    },
+    {
+      "file": "audio/TimberBreak.wav",
+      "at": 28.15,
+      "gain_db": -6
+    },
+    {
+      "file": "audio/HullCreak.wav",
+      "at": 28.9,
+      "gain_db": -8
+    },
+    {
+      "file": "audio/HornNote.wav",
+      "at": 31.2,
+      "gain_db": -11
+    },
+    {
+      "file": "audio/HornNote.wav",
+      "at": 32.7,
+      "gain_db": -21
+    },
+    {
+      "file": "audio/HornNote.wav",
+      "at": 34.2,
+      "gain_db": -31
+    },
+    {
+      "file": "audio/ThunderRumble.wav",
+      "at": 36.1,
+      "gain_db": -9
+    },
+    {
+      "file": "audio/LightningCrack.wav",
+      "at": 37.35,
+      "gain_db": -7
+    },
+    {
+      "file": "audio/ShipFlyby.wav",
+      "at": 37.65,
+      "gain_db": -8
+    },
+    {
+      "file": "audio/clear_air.wav",
+      "at": 39.0,
+      "gain_db": -9,
+      "seconds": 4.0,
+      "fade_in": 0.4,
+      "fade_out": 0.8
+    },
+    {
+      "file": "audio/HullCreak.wav",
+      "at": 40.3,
+      "gain_db": -16
+    }
+  ],
+  "captions": [
+    {
+      "start": 9.4,
+      "end": 11.4,
+      "speaker": "Juno Tack",
+      "portrait": "lyra2_three_times/board/art/JunoBox.png",
+      "text": "Lyra.",
+      "new_line": true
+    },
+    {
+      "start": 13.4,
+      "end": 15.4,
+      "speaker": "Juno Tack",
+      "portrait": "lyra2_three_times/board/art/JunoBox.png",
+      "text": "Lyra!",
+      "new_line": true
+    },
+    {
+      "start": 16.4,
+      "end": 18.9,
+      "speaker": "Juno Tack",
+      "portrait": "lyra2_three_times/board/art/JunoBox.png",
+      "text": "Lyra. Please.",
+      "new_line": true
+    }
+  ],
+  "board_end": {
+    "id": "out",
+    "type": "Fade to black, 0.85 s",
+    "picture": "The battered Runner drifts gently level in clear blue sky.",
+    "sound": "Thin high-altitude breeze fades into Phase 5 (The Pier).",
+    "watch": ""
+  }
+}

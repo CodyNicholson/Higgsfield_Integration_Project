@@ -1,0 +1,841 @@
+{
+  "id": "a4_for_the_free_skies",
+  "title": "For the Free Skies",
+  "mission": "a4_final",
+  "phase": "For the Free Skies",
+  "queue": {
+    "order": 5,
+    "approved": "2026-12-24"
+  },
+  "style": {
+    "still": "Rich inked comic style: dark ink outlines of varying weight, painted shading with soft gradients and fine hatching, detailed worn textures, slightly muted colours, cinematic light, no halftone dots. No text, no borders, no logos.",
+    "motion": "Keep the inked comic look and the dark outlines constant in every frame. One continuous shot. Serious, tense drama. Nobody speaks. Mouths stay closed unless this prompt asks for clenched teeth. No grins."
+  },
+  "batches": [
+    {
+      "name": "Look test",
+      "jobs": [
+        "4 still",
+        "1 still",
+        "8 still"
+      ],
+      "goal": "Two new faces and both ships, for the price of three pictures. Shot 4 matters most, because shots 4 and 6 are both made from it.",
+      "stop": "Show the user all three. Go on only if Ria and Lyra match their portraits and the Gale is crimson, black and gold."
+    },
+    {
+      "name": "The other stills",
+      "jobs": [
+        "4 end still",
+        "6 still",
+        "5 still",
+        "5 end still",
+        "7 still",
+        "3 still",
+        "2 still",
+        "9 still",
+        "10 still"
+      ],
+      "goal": "Finish every frame. Ria's three pictures and the two of her ship being hit are edits, so they match.",
+      "stop": "Run `python3 tools/cutscene.py build a4_for_the_free_skies --animatic`. Shots 2, 9 and 10 are then finished, because they're free camera moves. Show the user, and settle every join here, where a fix costs 1.5 credits."
+    },
+    {
+      "name": "Ria",
+      "jobs": [
+        "6 video",
+        "5 video",
+        "4 video"
+      ],
+      "goal": "The three clips that carry the scene.",
+      "stop": "If her face drifts in shot 6 twice, ask the user before a third take."
+    },
+    {
+      "name": "The rest",
+      "jobs": [
+        "7 video",
+        "3 video",
+        "8 video",
+        "1 video"
+      ],
+      "goal": "In order of need. If credits run out partway, use the free version named under each shot that is left.",
+      "stop": "Build the movie and review it before paying for any retake."
+    }
+  ],
+  "handoff": [
+    "Phase: mission `a4_final`, \"For the Free Skies\". Add `\"movie\": \"a4_for_the_free_skies\"` to it in `campaign_content.json`.",
+    "After a movie the game still plays the phase's in-engine shots and `lines` (`CampaignScreens.ContinueAfterMovie`), so remove its `shots` and set `\"lines\": []`, or the scene plays twice. Keep a copy of the shots outside `Resources` first.",
+    "`script.md` is written from those lines, so they will drop out of it. Ask the user whether `gen_story_docs.py` should learn to print movie lines first.",
+    "The captain wears his prologue outfit and his ship is never shown, because players choose both in the game.",
+    "The next phase is the sky battle with the Gale, with its own song. The movie's theme fades out just before it.",
+    "Run `python3 tools/gen_story_docs.py` in the Unity project, then `unity-clone-test --filter CutsceneTests`."
+  ],
+  "shots": [
+    {
+      "id": 1,
+      "name": "she leads them in",
+      "duration": 4,
+      "tier": "budget",
+      "refs": [
+        "a4_for_the_free_skies/board/shot_01_start.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the layout, the poses, the ship designs and which side everything is on. Very wide shot. On the left, filling half the picture, looms a huge warship with a hull striped in black, crimson and gold, rows of cannons along her side, and one giant balloon with two smaller ones under it, all striped crimson and black with gold rings and gold nose caps. Her bow points left, towards us, so the cannons on her near side point right. On the right, much smaller, flies a small wooden airship with a cream and red striped hull, a little cabin with three lit windows, one cream sail at the bow, and two long, narrow gas balloons side by side above it, striped red and cream. She flies to the right and leads the others. Behind her at the upper right, three more small airships of the same kind, two with green and cream balloons and one with brown and cream, follow in a loose line. Around them, a violent purple storm sky with torn clouds and one white fork of lightning at the right, and a floor of dark violet cloud below.",
+      "motion": "Slow push in. The small red and cream airship flies steadily to the right, and the three behind her keep up. The huge warship on the left turns slowly, bringing her cannons round to point at the small ship. Clouds stream past. Lightning flickers once.",
+      "use_audio": false,
+      "check": [
+        "First frame: the warship is on the LEFT and the small red and cream airship on the RIGHT",
+        "First frame: the warship is crimson, black and gold, not the older cream and red",
+        "First frame: the red and cream ship is the only one in those colours, so she stands out from the fleet",
+        "First frame: she has two balloons side by side and one sail",
+        "Clip: the small ship flies right the whole time and nothing changes size suddenly",
+        "Clip: no guns fire yet"
+      ],
+      "fallback": "Free: `camera` tier with `\"zoom\": [1, 1.08]`.",
+      "board": {
+        "function": "Establish",
+        "size": "Very wide, 24mm",
+        "start": "Ria's red runner leads the free fleet. The Gale looms on the left.",
+        "end": "The Gale's guns have come round.",
+        "why": "We need to see how small she is, and that she's in front of a whole fleet.",
+        "light": "Storm purple, one fork of lightning, cabin windows glowing.",
+        "sound": "The Gale's theme, her engines, wind.",
+        "emotion": "Dread",
+        "gives": "Ria is out in front, and the Gale can choose anyone.",
+        "eye": "The Gale, then the one red ship",
+        "details": [
+          "One red runner among green and brown",
+          "Gun ports",
+          "The Gale fills half the sky"
+        ],
+        "join": {
+          "id": "in",
+          "type": "Fade in",
+          "picture": "From the last talk before the attack, over the radio.",
+          "sound": "The same theme was already playing.",
+          "watch": ""
+        },
+        "zoom": [
+          1,
+          1.03
+        ],
+        "turn": [
+          2.2,
+          1.4
+        ],
+        "arrows": [
+          [
+            "start",
+            "M930 600 C1000 604 1060 602 1130 594",
+            "Ria flies right"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "name": "the order",
+      "duration": 3,
+      "tier": "camera",
+      "refs": [
+        "a4_for_the_free_skies/board/shot_02_start.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the layout, the poses, the ship designs and which side everything is on. Medium close-up. On the left, a man of about sixty stands on the quarterdeck of his warship: slicked-back grey hair, a short grey goatee, pale blue eyes, and one thin scar running down over the eye at the left of the picture. He wears a white admiral's coat with blue lapels, a high gold-trimmed blue collar, a polished gold neck plate, thick gold rope epaulettes and medals, and a deep crimson cape. No hat. The gold grips of two curved swords show behind his shoulders, crossed on his back. Strapped across his chest is a brass harness with one round cyan core, glowing weakly. He looks past us to the right, calm and cold. Mouth closed. Behind him, out of focus, a ship's wheel, a rail, and a purple storm sky.",
+      "motion": "Slow push in on his face.",
+      "use_audio": false,
+      "check": [
+        "First frame: he is on the LEFT and looks RIGHT",
+        "First frame: scar over the eye at the LEFT of the picture, no hat, crimson cape",
+        "First frame: mouth closed, no smirk",
+        "First frame: his coat, medals and harness join up with no straight collage edges"
+      ],
+      "fallback": "Already free. If War Room or Price of Power stills exist by then, use one of those for his face.",
+      "board": {
+        "function": "Power",
+        "size": "Medium close-up, 70mm",
+        "start": "Cassian watches one ship.",
+        "end": "Closer. He has chosen.",
+        "why": "The camera moves in because he has made up his mind.",
+        "light": "Pale storm light from the right.",
+        "sound": "The theme drops low. One war horn after his line.",
+        "emotion": "Cold certainty",
+        "gives": "He picked her out. It isn't chance.",
+        "eye": "His eyes",
+        "details": [
+          "Doesn't raise his voice",
+          "Harness glowing on his chest",
+          "Storm behind the wheel"
+        ],
+        "join": {
+          "id": "1>2",
+          "type": "Straight cut",
+          "picture": "The guns turn. We cut to the man turning them.",
+          "sound": "The theme carries on.",
+          "watch": "His eyeline goes right, to where Ria was."
+        },
+        "zoom": [
+          1,
+          1
+        ],
+        "turn": [
+          6,
+          1
+        ],
+        "arrows": []
+      },
+      "camera": {
+        "zoom": [
+          1,
+          1.09
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "name": "broadside",
+      "duration": 3,
+      "tier": "budget",
+      "refs": [
+        "a4_for_the_free_skies/board/shot_03_start.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the layout, the poses, the ship designs and which side everything is on. Close view along the side of a huge warship, which fills the left two thirds of the picture. Her wooden hull is striped crimson, gold and black, with three rows of black iron cannons sticking out of gold-framed gun ports and pointing right. Above them, ropes, dark sails and the lower curve of a crimson and black balloon. At the right, open purple storm sky.",
+      "motion": "The camera holds still. The cannons fire one after another along the rows, from left to right, each with a bright orange flash and a burst of pale smoke. Cannonballs streak away to the right and out of the picture. The hull shudders. By the end, orange light and rolling smoke cover the guns.",
+      "use_audio": false,
+      "check": [
+        "First frame: the cannons point RIGHT and none has fired yet",
+        "First frame: the hull is crimson, gold and black",
+        "Clip: every shot flies RIGHT",
+        "Clip: the hull and cannons keep their shape in the smoke"
+      ],
+      "fallback": "Free: `camera` tier with `\"zoom\": [1, 1.05]`, cut to 1.5 seconds, with the flash and sound doing the work.",
+      "board": {
+        "function": "Pressure",
+        "size": "Medium, 40mm",
+        "start": "The gun deck, ready.",
+        "end": "All three rows fire to the right.",
+        "why": "The camera holds still, so all the force comes from the guns.",
+        "light": "Orange muzzle flashes against purple.",
+        "sound": "A rolling volley down the row, then thunder after it.",
+        "emotion": "Violence",
+        "gives": "A whole broadside for one small ship.",
+        "eye": "The gun flashes, moving left to right",
+        "details": [
+          "Rows of iron cannons",
+          "Hull shuddering",
+          "Shots leave to the right"
+        ],
+        "join": {
+          "id": "2>3",
+          "type": "Straight cut",
+          "picture": "He gives the order and the guns answer.",
+          "sound": "The horn ends as the first gun fires.",
+          "watch": "Keep everything firing right."
+        },
+        "zoom": [
+          1,
+          1
+        ],
+        "turn": [
+          1.0,
+          0.2
+        ],
+        "arrows": [
+          [
+            "end",
+            "M300 640 C520 664 760 664 980 640",
+            "Shots fly right"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "name": "she sees it",
+      "duration": 3,
+      "tier": "budget",
+      "refs": [
+        "a4_for_the_free_skies/board/shot_04_start.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the layout, the poses, the ship designs and which side everything is on. Medium close-up on the deck of a small wooden airship in a storm. In the middle, a lean woman of about thirty with short, messy black hair, shaved close over the ear at the left of the picture, round brass goggles pushed up on her forehead, brown eyes, freckles across her nose, a small scar on her chin, and a brown leather flying vest with a high buckled collar over a cream shirt. She holds a wooden ship's wheel at the lower right with one hand and looks ahead to the right, busy and confident, with no idea what is coming. Mouth closed. Behind her, out of focus, a wooden cabin with a lit window and a purple storm sky.",
+      "end_refs": [
+        "a4_for_the_free_skies/stills/shot_04.png"
+      ],
+      "end_still": "The same picture, one second later. Change only two things. Her eyes now look sharply to the left, wide with alarm, while her head stays where it is. Bright orange light from cannon fire comes from the left and falls across the left side of her face, her vest and the cabin behind her. Mouth closed. Keep her face, hair, goggles, clothes, the wheel, the framing and the comic ink style exactly the same.",
+      "motion": "She steers, looking ahead to the right. Then orange light flares from the left and falls across her face. Her eyes snap to the left, towards the light, and her hand tightens on the wheel. Her head hardly moves. Mouth closed. The camera holds still.",
+      "use_audio": false,
+      "check": [
+        "First frame: matches Ria's portrait: goggles, freckles, shaved side at the LEFT of the picture",
+        "First frame: she looks RIGHT, mouth closed, no grin",
+        "First frame: one hand on the wheel, five fingers",
+        "Last frame: the same woman, clothes and framing",
+        "Last frame: her eyes look LEFT and orange light comes from the LEFT",
+        "Clip: her eyes move only once, after the light arrives"
+      ],
+      "fallback": "Free: `camera` tier blending from her first still to her last, `\"turn\": [1.3, 0.12]`.",
+      "board": {
+        "function": "Shift",
+        "size": "Medium close-up, 60mm",
+        "start": "Ria at the wheel, looking ahead.",
+        "end": "Gunfire lights her face. Her eyes cut to the left.",
+        "why": "The camera holds still, so the only thing that moves is her eyes.",
+        "light": "Cool purple, then orange from the left.",
+        "sound": "The guns are muffled here. Shots whistle, getting louder. The theme cuts out.",
+        "emotion": "Alarm",
+        "gives": "She didn't see it coming. She wasn't offering herself up.",
+        "eye": "Her eyes",
+        "details": [
+          "Hand tightens on the wheel",
+          "Orange light arrives before the shells",
+          "Whistle getting louder"
+        ],
+        "join": {
+          "id": "3>4",
+          "type": "Straight cut",
+          "picture": "The flash we just saw lights her face from the same side.",
+          "sound": "The boom becomes a muffled thud, far away.",
+          "watch": "The light must come from the left."
+        },
+        "zoom": [
+          1,
+          1.02
+        ],
+        "turn": [
+          1.3,
+          0.12
+        ],
+        "arrows": []
+      }
+    },
+    {
+      "id": 5,
+      "name": "hit",
+      "duration": 4,
+      "tier": "budget",
+      "refs": [
+        "a4_for_the_free_skies/board/shot_05_start.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the layout, the poses, the ship designs and which side everything is on. Wide shot from the side. In the middle flies a small wooden airship with a cream and red striped hull, a little cabin with three lit windows, one cream sail at the bow, and two long, narrow gas balloons side by side above it, striped red and cream, heading right. Three black cannonballs with orange streaks behind them come in from the left edge, about to hit her. One small brown and cream airship is far behind at the upper right. Around them, a violent purple storm sky with torn clouds and one white fork of lightning at the right, and a floor of dark violet cloud below.",
+      "end_refs": [
+        "a4_for_the_free_skies/stills/shot_05.png"
+      ],
+      "end_still": "The same small airship and the same storm, three seconds later. She has been hit. She now tilts with her bow pointing down to the lower right. A bright orange explosion bursts from her cabin, a second smaller one from the back of her balloon, and flames run along her deck. Thick black smoke streams up and to the left behind her. Broken planks and sparks fly. The cannonballs are gone. Keep her red and cream stripes, both balloons, the sail, the camera distance and the comic ink style exactly the same.",
+      "motion": "The cannonballs fly in from the left and hit the small airship. Two explosions tear open her cabin and the back of her balloon. Planks and sparks fly. She rolls, her bow drops towards the lower right, and black smoke streams up behind her. The camera shakes once, then holds.",
+      "use_audio": false,
+      "check": [
+        "First frame: she is whole and heads RIGHT, and the shots come from the LEFT",
+        "Last frame: the same ship, same colours, two balloons and one sail",
+        "Last frame: her bow points down to the RIGHT",
+        "Clip: she is hit from the left",
+        "Clip: she burns but doesn't break in two or vanish"
+      ],
+      "fallback": "Free: `camera` tier from the first still to the last, `\"turn\": [0.6, 0.08]`. The explosion sound hides the quick blend.",
+      "board": {
+        "function": "Impact",
+        "size": "Wide, 50mm",
+        "start": "Three shots, almost there.",
+        "end": "Burning, with her bow down.",
+        "why": "We go wide so the hit reads in one look.",
+        "light": "Orange fire against purple cloud.",
+        "sound": "Two explosions, wood splitting, then only fire and wind.",
+        "emotion": "Shock",
+        "gives": "The ship is lost.",
+        "eye": "The shots, then the burst in the middle",
+        "details": [
+          "Shots come from the left",
+          "Splintering planks",
+          "Smoke streaming up and back"
+        ],
+        "join": {
+          "id": "4>5",
+          "type": "Straight cut",
+          "picture": "She looks left. The shots come from the left.",
+          "sound": "The whistle peaks on the cut.",
+          "watch": "Start the explosion 2 frames before the picture shows it."
+        },
+        "zoom": [
+          1,
+          1.03
+        ],
+        "turn": [
+          0.6,
+          0.08
+        ],
+        "arrows": [
+          [
+            "start",
+            "M60 560 C160 566 250 560 340 536",
+            "Shots come from the left"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "name": "for the free skies",
+      "duration": 4,
+      "tier": "budget",
+      "refs": [
+        "a4_for_the_free_skies/stills/shot_04.png"
+      ],
+      "still": "The same woman at the same wheel, moments after her ship was hit. Keep her face, hair, goggles, vest and the framing exactly the same. Now the deck tilts, flames rise behind her on both sides and light her orange, and black smoke drifts across the top of the picture. There is a thin cut above the eyebrow at the left of the picture and soot on her cheeks. One hand grips the wheel, and the other is out of the picture. She looks straight ahead to the right with her chin up and her jaw set. She isn't afraid. Mouth closed.",
+      "motion": "The deck lurches and she steadies herself on the wheel. She breathes in, lifts her chin, and looks ahead, steady and proud. Flames ripple behind her and sparks blow past to the left. Mouth closed. Very slow push in.",
+      "use_audio": false,
+      "check": [
+        "First frame: the same woman as shot 4, with a small cut and soot",
+        "First frame: flames are behind her, never on her",
+        "First frame: her chin is above y = 560, clear of the dialogue box",
+        "First frame: she looks RIGHT, mouth closed, no smile and no tears",
+        "Clip: her face holds the whole way through",
+        "Clip: one hand on the wheel, no extra hands"
+      ],
+      "fallback": "Free: `camera` tier with `\"zoom\": [1, 1.08]`. It is the peak, so retake it before you use this.",
+      "board": {
+        "function": "Impact",
+        "size": "Close-up, 75mm",
+        "start": "Ria, cut and sooty, still holding the wheel.",
+        "end": "Closer. Chin up.",
+        "why": "The camera moves in because she has understood, and she chooses how to meet it.",
+        "light": "Firelight from both sides, no more cool light on her.",
+        "sound": "No music. Fire, a groaning hull, and her line.",
+        "emotion": "Defiance",
+        "gives": "She was brave to the end, and her last thought was the cause.",
+        "eye": "Her face",
+        "details": [
+          "Still steering",
+          "Deck tilted",
+          "No music at all"
+        ],
+        "join": {
+          "id": "5>6",
+          "type": "Straight cut",
+          "picture": "From the burning ship to the person on it.",
+          "sound": "The explosion falls away to fire and creaking wood.",
+          "watch": "Same direction: she faces right."
+        },
+        "zoom": [
+          1,
+          1.02
+        ],
+        "turn": [
+          1.6,
+          0.3
+        ],
+        "arrows": []
+      }
+    },
+    {
+      "id": 7,
+      "name": "she falls",
+      "duration": 3,
+      "tier": "budget",
+      "refs": [
+        "a4_for_the_free_skies/board/shot_07_start.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the layout, the poses, the ship designs and which side everything is on. Wide shot, looking slightly down. In the middle, a small wooden airship with a cream and red striped hull, a little cabin with three lit windows, one cream sail at the bow, and two long, narrow gas balloons side by side above it, striped red and cream, burning and falling, with her bow pointing steeply down to the lower right. Flames cover her deck and balloons, and thick black smoke streams up to the upper left. Far off at the upper right, two small airships of the same kind watch. Around them, a violent purple storm sky with torn clouds and one white fork of lightning at the right, and a floor of dark violet cloud below.",
+      "motion": "The burning airship falls away from us, down and to the right, getting smaller. She sinks into the cloud floor and her fire glows orange through it, then dims. Her smoke hangs in the air. The camera holds still.",
+      "use_audio": false,
+      "check": [
+        "First frame: the same ship as shot 5, burning, bow down to the RIGHT",
+        "First frame: no people in the picture",
+        "Clip: she falls away and gets smaller, and never flies back up",
+        "Clip: she goes into the cloud, and the glow fades"
+      ],
+      "fallback": "Free: `camera` tier with `\"zoom\": [1.08, 1]`, cut to 2 seconds.",
+      "board": {
+        "function": "Aftermath",
+        "size": "Wide, 35mm",
+        "start": "The runner falls, burning.",
+        "end": "The clouds close over her fire.",
+        "why": "The camera doesn't follow. Nobody can.",
+        "light": "Her fire is the only warm light, and then it goes.",
+        "sound": "A long falling whistle and one far-off boom under the clouds.",
+        "emotion": "Loss",
+        "gives": "She's gone.",
+        "eye": "The falling ship, then the glow",
+        "details": [
+          "Smoke left hanging in the sky",
+          "The fleet watching",
+          "Glow under the cloud"
+        ],
+        "join": {
+          "id": "6>7",
+          "type": "Straight cut",
+          "picture": "From her face to the whole ship.",
+          "sound": "The fire is suddenly far away.",
+          "watch": ""
+        },
+        "zoom": [
+          1,
+          1
+        ],
+        "turn": [
+          1.5,
+          1.0
+        ],
+        "arrows": [
+          [
+            "start",
+            "M760 560 C800 600 830 640 846 690",
+            "She falls right and down"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 8,
+      "name": "lyra",
+      "duration": 3,
+      "tier": "budget",
+      "refs": [
+        "a4_for_the_free_skies/board/shot_08_start.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the layout, the poses, the ship designs and which side everything is on. Medium close-up. At the right, on the deck of another airship, a woman of about twenty-five with very long, wavy dark brown hair, part of it pinned up with pearls, a tall gold filigree tiara with small green stones and fine gold chains across her forehead, brown eyes, a high white collar embroidered with gold, a gold necklace with a green stone, and an emerald green mantle over a white and gold gown. She faces left and grips a wooden rail with one hand. Her brows are drawn up, her eyes are wide and wet, and her lips are slightly parted in shock. Orange firelight from the left falls on her. At the left, open purple storm sky. Ropes behind her at the right.",
+      "motion": "She stares to the left at something falling. Her lips stay slightly parted and still. Her fingers tighten on the rail and her breath catches. The orange light on her face fades and leaves cold purple. Wind pulls at her hair. Very slow push in.",
+      "use_audio": false,
+      "check": [
+        "First frame: matches Lyra's portrait: tiara, chains, dark wavy hair, green mantle, no harp",
+        "First frame: she is on the RIGHT and faces LEFT",
+        "First frame: lips only slightly parted, not a scream",
+        "First frame: her chin is above y = 560, clear of the dialogue box",
+        "Clip: her mouth doesn't move as if talking",
+        "Clip: one hand on the rail, no extra fingers"
+      ],
+      "fallback": "Free: `camera` tier with `\"zoom\": [1, 1.08]`.",
+      "board": {
+        "function": "Reaction",
+        "size": "Medium close-up, 70mm",
+        "start": "Lyra at the rail, lit by the fire.",
+        "end": "Closer. The firelight has gone.",
+        "why": "The camera moves in as the light goes out on her face.",
+        "light": "Orange from the left, fading to purple.",
+        "sound": "Only wind and her line. Still no music.",
+        "emotion": "Grief",
+        "gives": "Ria was their friend.",
+        "eye": "Her eyes",
+        "details": [
+          "Fingers on the rail",
+          "Light dying on her face",
+          "Wind in her hair"
+        ],
+        "join": {
+          "id": "7>8",
+          "type": "Straight cut",
+          "picture": "We see the glow, then the glow on her face.",
+          "sound": "The boom rolls on under her line.",
+          "watch": "Light from the left."
+        },
+        "zoom": [
+          1,
+          1.03
+        ],
+        "turn": [
+          1.2,
+          0.9
+        ],
+        "arrows": []
+      }
+    },
+    {
+      "id": 9,
+      "name": "the gale is waiting",
+      "duration": 3,
+      "tier": "camera",
+      "refs": [
+        "a4_for_the_free_skies/board/shot_09_end.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the layout, the poses, the ship designs and which side everything is on. Wide shot seen over the wooden rail of an airship. Coming towards us out of drifting black smoke, dead ahead and very large, is a huge warship with a hull striped in black, crimson and gold, rows of cannons along her side, and one giant balloon with two smaller ones under it, all striped crimson and black with gold rings and gold nose caps. Her bow points at us and slightly to the right, and her cannons stick out on both sides. Around them, a violent purple storm sky with torn clouds and one white fork of lightning at the right. Sparks drift in the air. No people in the picture.",
+      "motion": "Slow push towards the warship.",
+      "use_audio": false,
+      "check": [
+        "First frame: only a plain wooden rail and some rope show of our own ship",
+        "First frame: the warship comes towards us, and is crimson, black and gold",
+        "First frame: smoke at both edges leaves her bow clear",
+        "First frame: no people"
+      ],
+      "fallback": "Already free.",
+      "board": {
+        "function": "Power",
+        "size": "Wide, 35mm",
+        "start": "Smoke where Ria was.",
+        "end": "The Gale comes through it.",
+        "why": "Towards the only thing left between him and his crew.",
+        "light": "Storm light behind the Gale. Last sparks from the wreck.",
+        "sound": "Thunder. Her engines come up, and the theme starts again, low.",
+        "emotion": "Threat",
+        "gives": "She's turning on us next.",
+        "eye": "The gold nose and the bow",
+        "details": [
+          "Ria's smoke still in the air",
+          "Our rail in front",
+          "Guns on both sides"
+        ],
+        "join": {
+          "id": "8>9",
+          "type": "Straight cut",
+          "picture": "Lyra looks left at the fall. Now we see what caused it.",
+          "sound": "The theme comes back in under thunder.",
+          "watch": ""
+        },
+        "zoom": [
+          1,
+          1.04
+        ],
+        "turn": [
+          0.9,
+          0.7
+        ],
+        "arrows": []
+      },
+      "camera": {
+        "zoom": [
+          1,
+          1.1
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "name": "let's finish this",
+      "duration": 4,
+      "tier": "camera",
+      "refs": [
+        "a4_for_the_free_skies/board/shot_10_start.png"
+      ],
+      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the layout, the poses, the ship designs and which side everything is on. Close-up of the captain: a rugged man of about thirty with stubble and shaggy dark brown hair over a red headband knotted at the right of the picture, a dark navy coat with a brown strap across the chest, and a cream shirt. He is at the right of the picture and faces LEFT, towards something just out of frame. His brow is low and his jaw is tight. He is angry, and he is grieving. Mouth closed. The last orange firelight from the left touches his face. Behind him, a purple storm sky and two ropes.",
+      "motion": "Slow push in on his eyes.",
+      "use_audio": false,
+      "check": [
+        "First frame: matches `bible/characters/CaptainHeist.png` and faces LEFT",
+        "First frame: headband knot at the RIGHT",
+        "First frame: mouth closed, no smirk",
+        "First frame: his chin is above y = 560, clear of the dialogue box",
+        "First frame: no straight edges left over from the collage in his coat"
+      ],
+      "fallback": "Already free. An edit of the War Room or Price of Power still of him facing left also works.",
+      "board": {
+        "function": "Exit",
+        "size": "Close-up, 85mm",
+        "start": "The captain, looking at the Gale.",
+        "end": "Closer. He has decided.",
+        "why": "The camera moves in as grief turns into purpose.",
+        "light": "Fire fading from the left, then storm light.",
+        "sound": "The theme swells to full, with its drums, into the battle.",
+        "emotion": "Resolve",
+        "gives": "It's personal now.",
+        "eye": "His eyes",
+        "details": [
+          "Jaw tight",
+          "Sparks drifting past",
+          "Theme at full strength"
+        ],
+        "join": {
+          "id": "9>10",
+          "type": "Straight cut",
+          "picture": "We saw what he sees. Now we see him.",
+          "sound": "The theme grows across the cut.",
+          "watch": "The Gale is ahead, and he looks left at her."
+        },
+        "zoom": [
+          1,
+          1
+        ],
+        "turn": [
+          6,
+          1
+        ],
+        "arrows": []
+      },
+      "camera": {
+        "zoom": [
+          1,
+          1.1
+        ]
+      }
+    }
+  ],
+  "music": null,
+  "cues": [
+    {
+      "file": "audio/storm.wav",
+      "at": 0,
+      "gain_db": -13,
+      "seconds": 34,
+      "fade_in": 0.4,
+      "fade_out": 0.9
+    },
+    {
+      "file": "audio/engines.wav",
+      "at": 0,
+      "gain_db": -24,
+      "seconds": 10,
+      "fade_in": 0.4,
+      "fade_out": 0.1
+    },
+    {
+      "file": "audio/score_base_intro.wav",
+      "at": 0,
+      "gain_db": -12,
+      "fade_in": 0.3
+    },
+    {
+      "file": "audio/score_base_loop.wav",
+      "at": 5.647,
+      "gain_db": -13,
+      "seconds": 5.4,
+      "fade_out": 0.12
+    },
+    {
+      "file": "audio/ThunderDistant.wav",
+      "at": 1.6,
+      "gain_db": -22
+    },
+    {
+      "file": "audio/WarHorn.wav",
+      "at": 6.0,
+      "gain_db": -20,
+      "fade_out": 0.4
+    },
+    {
+      "file": "audio/volley.wav",
+      "at": 8.0,
+      "gain_db": 0
+    },
+    {
+      "file": "audio/volley_far.wav",
+      "at": 11.0,
+      "gain_db": -6
+    },
+    {
+      "file": "audio/whistle.wav",
+      "at": 11.1,
+      "gain_db": -10
+    },
+    {
+      "file": "audio/hit.wav",
+      "at": 12.92,
+      "gain_db": 3
+    },
+    {
+      "file": "audio/TimberBreak.wav",
+      "at": 14.1,
+      "gain_db": -16
+    },
+    {
+      "file": "audio/hit.wav",
+      "at": 14.35,
+      "gain_db": -3
+    },
+    {
+      "file": "audio/fire.wav",
+      "at": 13.1,
+      "gain_db": -15,
+      "seconds": 8,
+      "fade_in": 0.2,
+      "fade_out": 0.25
+    },
+    {
+      "file": "audio/HullCreak.wav",
+      "at": 15.8,
+      "gain_db": -17
+    },
+    {
+      "file": "audio/HullCreak.wav",
+      "at": 17.4,
+      "gain_db": -20
+    },
+    {
+      "file": "audio/HullCreak.wav",
+      "at": 19.9,
+      "gain_db": -18
+    },
+    {
+      "file": "audio/fall.wav",
+      "at": 21.0,
+      "gain_db": -4
+    },
+    {
+      "file": "audio/boom_far.wav",
+      "at": 23.3,
+      "gain_db": -9
+    },
+    {
+      "file": "audio/ThunderRumble.wav",
+      "at": 27.0,
+      "gain_db": -19
+    },
+    {
+      "file": "audio/engines.wav",
+      "at": 26.9,
+      "gain_db": -22,
+      "seconds": 7.1,
+      "fade_in": 0.8,
+      "fade_out": 0.9
+    },
+    {
+      "file": "audio/score_base_loop.wav",
+      "at": 27.2,
+      "gain_db": -16,
+      "start": 0,
+      "seconds": 3.1,
+      "fade_in": 0.6,
+      "fade_out": 0.3
+    },
+    {
+      "file": "audio/score_base_loop.wav",
+      "at": 30.0,
+      "gain_db": -5.5,
+      "start": 2.8,
+      "seconds": 4.0,
+      "fade_in": 0.3,
+      "fade_out": 0.9
+    },
+    {
+      "file": "audio/score_danger_loop.wav",
+      "at": 30.0,
+      "gain_db": -6.5,
+      "start": 2.8,
+      "seconds": 4.0,
+      "fade_in": 0.4,
+      "fade_out": 0.9
+    },
+    {
+      "file": "audio/ThunderDistant.wav",
+      "at": 30.2,
+      "gain_db": -19
+    }
+  ],
+  "captions": [
+    {
+      "start": 4.6,
+      "end": 6.7,
+      "speaker": "Grand Admiral Cassian",
+      "portrait": "CassianAdmiral",
+      "text": "Shoot her down."
+    },
+    {
+      "start": 17.8,
+      "end": 20.6,
+      "speaker": "Captain Ria",
+      "portrait": "a4_for_the_free_skies/board/art/RiaBox.png",
+      "text": "For the free skies!"
+    },
+    {
+      "start": 24.4,
+      "end": 26.6,
+      "speaker": "Lyra",
+      "portrait": "a4_for_the_free_skies/board/art/LyraBox.png",
+      "text": "Ria!!"
+    },
+    {
+      "start": 30.9,
+      "end": 33.3,
+      "speaker": "Captain",
+      "portrait": "Vane",
+      "text": "Let's finish this."
+    }
+  ],
+  "board_end": {
+    "id": "out",
+    "type": "Fade to black, 0.85 s",
+    "picture": "His eyes, then black. The sky battle opens with the Gale ahead.",
+    "sound": "The theme fades with it. The battle starts its own song.",
+    "watch": ""
+  }
+}

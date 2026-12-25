@@ -1,0 +1,78 @@
+{
+  "id": "",
+  "title": "",
+  "mission": "",
+  "phase": "",
+  "queue": {
+    "order": 99,
+    "approved": ""
+  },
+  "batches": [],
+  "handoff": [],
+  "shots": [
+    {
+      "id": 1,
+      "name": "establishing",
+      "duration": 5,
+      "tier": "budget",
+      "refs": [],
+      "still": "WIDE SHOT. What the first frame shows: subject, place, light, framing.",
+      "motion": "What moves and how the camera moves. End on a clear final image.",
+      "trim_start": 0,
+      "use_audio": false,
+      "audio_gain_db": 0,
+      "transition": {
+        "type": "cut"
+      },
+      "check": [],
+      "fallback": "",
+      "board": {
+        "function": "Establish",
+        "size": "Wide, 24mm",
+        "start": "What the first frame shows.",
+        "end": "What the last frame shows.",
+        "why": "Why the camera moves, or why it doesn't.",
+        "light": "Main source and side.",
+        "sound": "What we hear.",
+        "emotion": "One feeling.",
+        "gives": "What the viewer learns.",
+        "eye": "Where the eye goes.",
+        "details": [
+          "Place",
+          "Body",
+          "Repeated image or sound"
+        ],
+        "join": {
+          "type": "Straight cut",
+          "picture": "How the last frame before meets this first frame.",
+          "sound": "What carries or changes across it.",
+          "watch": "What would spoil it."
+        },
+        "zoom": [
+          1,
+          1.05
+        ],
+        "turn": [
+          0.5,
+          0.4
+        ],
+        "arrows": [
+          [
+            "end",
+            "M640 640 V560",
+            "push in"
+          ]
+        ]
+      }
+    }
+  ],
+  "music": null,
+  "cues": [],
+  "captions": [],
+  "board_end": {
+    "type": "Fade to black, 0.85 s",
+    "picture": "The final image.",
+    "sound": "How the sound ends.",
+    "watch": ""
+  }
+}
