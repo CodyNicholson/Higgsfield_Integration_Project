@@ -63,3 +63,27 @@ Log every paid job here, including rejected ones.
 
 | Shot | Kind | Model | Job id | Credits | File | Verdict |
 |---|---|---|---|---|---|---|
+| 1 | Still | grok_imagine_image | — | — | shot_01_reject1.png | Rejected: initial pass redone to match First Mate back view and hatch framing |
+| 1 | Still | grok_imagine_image | — | — | shot_01.png | Good (approved by owner) |
+| 2 | Still | grok_imagine_image | — | — | shot_02.png | Good (approved by owner) |
+| 3 | Still | grok_imagine_image | — | — | shot_03.png | Good (approved by owner) |
+| 4 | Still | grok_imagine_image | — | — | shot_04.png | Good (approved by owner) |
+| 4 end | Still | grok_imagine_image | — | — | shot_04_end.png | Good (approved by owner) |
+| 5 | Still | grok_imagine_image | — | — | shot_05.png | Good (approved by owner) |
+| 6 | Still | grok_imagine_image | — | — | shot_06.png | Good (approved by owner) |
+| 7 | Still | grok_imagine_image | — | — | shot_07.png | Good (approved by owner) |
+| 7 end | Still | grok_imagine_image | — | — | shot_07_end.png | Good (approved by owner) |
+| 8 | Still | grok_imagine_image | — | — | shot_08_reject1.png | Rejected: used 2D airship icon instead of 3D Blender models |
+| 8 end | Still | grok_imagine_image | — | — | shot_08_end_reject1.png | Rejected: used 2D airship icon instead of 3D Blender models |
+| 8 end | Still | grok_imagine_image | — | — | shot_08_end_reject2.png | Rejected: interim 3D model pass replaced by final framing above caption safe zone |
+| 8 | Still | grok_imagine_image | — | — | shot_08.png | Good (approved by owner; built from 3D `SM_Ship_SovereignGale` and `SM_Ship_ArmadaFrigate` renders) |
+| 8 end | Still | grok_imagine_image | — | — | shot_08_end.png | Good (approved by owner; built from 3D renders, cleanly above bottom 155 px caption area) |
+| 1 | Clip | grok_imagine_video (720p, 5 s) | `b533fdd2` | — | shot_01.mp4 | Good. All four crew and single tankards hold, First Mate stays back-to-camera, pennant drops limp, hatch stays shut, mouths closed |
+| 2 | Clip | grok_imagine_video (720p, 5 s) | `647a4ba5` | — | shot_02.mp4 | Good. Tobin's warmth fades, eyes climb to slack sail then slide right, sail and pennant stay dead still, mouth closed |
+| 3 | Clip | grok_imagine_video (720p, 4 s) | `93e9be2c` | — | shot_03.mp4 | Good. Cassian raises single tankard cleanly in one hand above hat and holds in frame, scar/plume/strap hold, mouth closed |
+| 4 | Clip | grok_imagine_video (720p, 3 s, flf) | `ac23e1a5` | — | shot_04.mp4 | Good. Blast throws planks, Tobin and First Mate (back-to-camera) stagger back, Cassian holds wheel steady, black smoke rolls right-to-left into `shot_04_end.png` |
+| 5 | Clip | grok_imagine_video (720p, 7 s) | `d6983c13` | — | shot_05_reject1.mp4 | Rejected: Morrow's mouth parted slightly around 4.5–5.5 s |
+| 5 | Clip | grok_imagine_video (720p, 7 s) | `1d22b271` | — | shot_05.mp4 | Good. Smoke clears left uncovering deck rail and sunset, pistol holds level pointing left, firelight flickers in goggles, lips stay firmly closed throughout |
+| 6 | Clip | grok_imagine_video (720p, 4 s) | `2b794933` | — | shot_06.mp4 | Good. Cassian stares right, fire flares at right, eyes drop toward deck below, scar and plume hold, mouth closed |
+| 7 | Clip | grok_imagine_video (720p, 5 s, flf) | `0b17b213` | — | shot_07.mp4 | Good. Odessa raises single lantern and looks up, wrench stays clear on iron door, crystal holds cyan shape until final second then bursts into clean orange fireball covering her into `shot_07_end.png` |
+| 8 | Clip | grok_imagine_video (720p, 9 s, flf) | `845722cc` | — | shot_08.mp4 | Good. Slow pull back, straight vertical black smoke column, Sovereign Gale dips nose-down, two blue-and-white Armada Frigates glide out side-by-side; exactly three ships throughout |
