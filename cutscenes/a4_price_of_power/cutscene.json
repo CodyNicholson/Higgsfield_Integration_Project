@@ -135,7 +135,7 @@
     {
       "id": 2,
       "name": "on one knee",
-      "duration": 5,
+      "duration": 10.75,
       "tier": "budget",
       "refs": [
         "a4_price_of_power/board/shot_02_ref.png"
@@ -194,7 +194,7 @@
     {
       "id": 3,
       "name": "the captain listens",
-      "duration": 3,
+      "duration": 5.5,
       "tier": "camera",
       "refs": [
         "a4_price_of_power/board/shot_03_ref.png"
@@ -252,7 +252,7 @@
     {
       "id": 4,
       "name": "i thought we could be free",
-      "duration": 4,
+      "duration": 6.0,
       "tier": "budget",
       "refs": [
         "a4_price_of_power/board/shot_04_ref.png"
@@ -311,7 +311,7 @@
     {
       "id": 5,
       "name": "the dial",
-      "duration": 4,
+      "duration": 2.5,
       "tier": "budget",
       "refs": [
         "a4_price_of_power/board/shot_05_ref.png"
@@ -451,7 +451,7 @@
     {
       "id": 7,
       "name": "the blast reaches him",
-      "duration": 3,
+      "duration": 5.5,
       "tier": "budget",
       "refs": [
         "a4_price_of_power/stills/shot_03.png"
@@ -567,67 +567,9 @@
       }
     },
     {
-      "id": 9,
-      "name": "the tired moment",
-      "duration": 4,
-      "tier": "budget",
-      "refs": [
-        "a4_price_of_power/board/shot_09_ref.png"
-      ],
-      "still": "This image is a rough collage that shows the layout. Redraw it as one finished, seamless picture, keeping the layout, the poses and which side everyone is on. Close-up of a man about sixty whose long, wild grey hair, streaked with bright blue, blows loose around his face. He has a short grey goatee, pale blue eyes, and a raw, dark red burn scar that forks down over the eye on the left of the picture and across that cheek. He is at the left of the picture, looking to the right at someone just out of frame. For one moment the anger has gone. His brow is smooth, his eyes are tired, old and a little frightened, and his mouth is closed. He wears a white admiral's coat with blue lapels, a high blue collar with gold scrollwork, a polished gold neck plate, thick gold rope epaulettes and medals. No cape and no hat. Cyan light glows on his chin from below. No lightning near his face. Behind him, out of focus and dim, the cracked cyan crystal.",
-      "end_refs": [
-        "a4_price_of_power/stills/shot_09.png"
-      ],
-      "end_still": "Edit this image. A moment later, his fury has come back. His brow is low, his eyes blaze, and his teeth are clenched. Bright cyan light floods up from below, and natural, branching blue-white lightning, thin and jagged like a real storm, spreads behind him but never crosses his face. His hair lifts. The crystal behind him blazes. Keep his face, scar, hair colour, goatee, coat, position and the camera exactly the same.",
-      "motion": "He holds still for two seconds, tired and sad. Then his eyes narrow, his brow drops, and he clenches his teeth in fury. The cyan light flares, lightning spreads behind him, and his hair lifts. His eyes never leave the right of the frame. Camera locked.",
-      "use_audio": false,
-      "check": [
-        "First frame: the same man as shot 6's last frame, but tired, with his mouth CLOSED",
-        "First frame: forked red scar on the LEFT",
-        "Last frame: the same face and place, now furious, teeth clenched. Flick between the two",
-        "Clip: the sadness lasts at least two seconds",
-        "Clip: only his expression changes. His face doesn't change shape",
-        "Clip: he doesn't speak"
-      ],
-      "fallback": "Free: `camera` tier with `\"turn\": [2.7, 0.25]`. The fury arrives on the thunder.",
-      "board": {
-        "function": "Turn",
-        "size": "Close-up, 75mm",
-        "start": "The anger drops. An old, tired man.",
-        "end": "The fury comes back over it.",
-        "why": "The camera doesn't flinch, so we catch him lying.",
-        "light": "Dim. Then the core flares.",
-        "sound": "The theme almost gone. Only the hum. Then thunder.",
-        "emotion": "Pity, then alarm",
-        "gives": "He is old, hurt and afraid of it.",
-        "eye": "His eyes",
-        "details": [
-          "Tired eyes in a warlord's face",
-          "One slow breath",
-          "The mask comes back"
-        ],
-        "join": {
-          "id": "8>9",
-          "type": "Straight cut",
-          "picture": "From the blurred face to the sharp one.",
-          "sound": "The theme stays low.",
-          "watch": "It must be the same man as shot 6."
-        },
-        "zoom": [
-          1,
-          1
-        ],
-        "turn": [
-          2.6,
-          0.4
-        ],
-        "arrows": []
-      }
-    },
-    {
       "id": 10,
       "name": "guard up",
-      "duration": 4,
+      "duration": 4.0,
       "tier": "budget",
       "refs": [
         "a4_price_of_power/board/shot_10_ref.png"
@@ -694,17 +636,17 @@
   "cues": [
     {
       "file": "audio/chamber.wav",
-      "at": 0,
+      "at": 0.0,
       "gain_db": -15,
-      "seconds": 23,
+      "seconds": 33.25,
       "fade_in": 0.5,
       "fade_out": 0.05
     },
     {
       "file": "audio/cassians_reckoning_base_loop.wav",
-      "at": 0,
+      "at": 0.0,
       "gain_db": -18.5,
-      "seconds": 19.05,
+      "seconds": 29.3,
       "fade_in": 0.6,
       "fade_out": 0.12
     },
@@ -725,9 +667,9 @@
     },
     {
       "file": "audio/harness.wav",
-      "at": 7,
+      "at": 7.0,
       "gain_db": -29,
-      "seconds": 12,
+      "seconds": 22.25,
       "fade_in": 0.6,
       "fade_out": 0.3
     },
@@ -738,41 +680,41 @@
     },
     {
       "file": "audio/ThunderDistant.wav",
-      "at": 13.0,
+      "at": 18.75,
       "gain_db": -21
     },
     {
       "file": "audio/HullCreak.wav",
-      "at": 15.0,
+      "at": 23.25,
       "gain_db": -17
     },
     {
       "file": "audio/ShockZap.wav",
-      "at": 17.2,
+      "at": 25.45,
       "gain_db": -20
     },
     {
       "file": "audio/harness.wav",
-      "at": 19.0,
+      "at": 29.25,
       "gain_db": -18,
       "start": 2,
-      "seconds": 4,
+      "seconds": 2.5,
       "fade_in": 0.1,
       "fade_out": 0.05
     },
     {
       "file": "audio/PlasmaCharge.wav",
-      "at": 21.4,
+      "at": 31.65,
       "gain_db": -19
     },
     {
       "file": "audio/PlasmaCharge.wav",
-      "at": 22.05,
+      "at": 32.3,
       "gain_db": -18
     },
     {
       "file": "audio/harness.wav",
-      "at": 22.95,
+      "at": 31.7,
       "gain_db": -34,
       "start": 8,
       "seconds": 0.8,
@@ -781,96 +723,91 @@
     },
     {
       "file": "audio/surge.wav",
-      "at": 23.45,
+      "at": 32.2,
       "gain_db": -6.0
     },
     {
       "file": "audio/chamber.wav",
-      "at": 23.5,
+      "at": 32.25,
       "gain_db": -21,
       "start": 23,
-      "seconds": 18.5,
+      "seconds": 21.0,
       "fade_in": 0.1,
       "fade_out": 0.8
     },
     {
       "file": "audio/score_base_intro.wav",
-      "at": 23.6,
+      "at": 32.35,
       "gain_db": -7
     },
     {
       "file": "audio/chime.wav",
-      "at": 24.6,
+      "at": 33.35,
       "gain_db": -20
     },
     {
       "file": "audio/Burn.wav",
-      "at": 25.0,
+      "at": 33.75,
       "gain_db": -18
     },
     {
       "file": "audio/PlatingCrack.wav",
-      "at": 25.2,
+      "at": 33.95,
       "gain_db": -21
     },
     {
       "file": "audio/Burn.wav",
-      "at": 25.7,
+      "at": 34.45,
       "gain_db": -20
     },
     {
       "file": "audio/LightningCrack.wav",
-      "at": 26.2,
+      "at": 34.95,
       "gain_db": -20
     },
     {
       "file": "audio/score_base_loop.wav",
-      "at": 26.6,
+      "at": 35.35,
       "gain_db": -4,
-      "seconds": 4.6,
+      "seconds": 7.1,
       "fade_out": 0.4
     },
     {
       "file": "audio/ThunderRumble.wav",
-      "at": 27.9,
+      "at": 36.65,
       "gain_db": -20
     },
     {
       "file": "audio/score_base_loop.wav",
-      "at": 31.0,
+      "at": 42.25,
       "gain_db": -13.5,
       "start": 4.4,
-      "seconds": 6.6,
+      "seconds": 2.6,
       "fade_in": 0.2,
       "fade_out": 0.3
     },
     {
       "file": "audio/harness.wav",
-      "at": 31,
+      "at": 42.25,
       "gain_db": -17,
       "start": 6,
-      "seconds": 7,
+      "seconds": 3,
       "fade_in": 0.1,
       "fade_out": 0.3
     },
     {
       "file": "audio/ShockZap.wav",
-      "at": 31.1,
+      "at": 42.35,
       "gain_db": -16
     },
     {
       "file": "audio/ShockZap.wav",
-      "at": 32.6,
+      "at": 43.85,
       "gain_db": -18
     },
     {
-      "file": "audio/fury.wav",
-      "at": 36.75,
-      "gain_db": -7.5
-    },
-    {
       "file": "audio/score_base_loop.wav",
-      "at": 37.6,
+      "at": 44.85,
       "gain_db": -7,
       "start": 11.0,
       "seconds": 4.4,
@@ -879,7 +816,7 @@
     },
     {
       "file": "audio/score_danger_loop.wav",
-      "at": 37.6,
+      "at": 44.85,
       "gain_db": -13,
       "start": 11.0,
       "seconds": 4.4,
@@ -888,12 +825,12 @@
     },
     {
       "file": "audio/GuardUp.wav",
-      "at": 39.6,
+      "at": 47.46,
       "gain_db": -22
     },
     {
       "file": "audio/clash.wav",
-      "at": 40.9,
+      "at": 47.96,
       "gain_db": -5.0
     }
   ],
@@ -914,42 +851,42 @@
     },
     {
       "start": 7.7,
-      "end": 10.0,
+      "end": 11.2,
       "speaker": "Grand Admiral Cassian",
       "portrait": "CassianAdmiral",
-      "text": "Ngh... You still think this is about a ship."
+      "text": "Ngh... I can't just walk away now."
     },
     {
-      "start": 10.0,
-      "end": 11.7,
+      "start": 11.65,
+      "end": 17.15,
       "speaker": "Grand Admiral Cassian",
       "portrait": "CassianAdmiral",
-      "text": "It never was."
+      "text": "It's too late to go back to the way things once were."
     },
     {
-      "start": 12.1,
-      "end": 15.15,
+      "start": 18.2,
+      "end": 22.8,
       "speaker": "Grand Admiral Cassian",
       "portrait": "CassianAdmiral",
       "text": "A pirate goes on stealing until he's locked in Tartarus."
     },
     {
-      "start": 15.4,
-      "end": 18.3,
+      "start": 23.7,
+      "end": 28.7,
       "speaker": "Grand Admiral Cassian",
       "portrait": "CassianAdmiral",
       "text": "In the Empire, I thought we could all finally be free."
     },
     {
-      "start": 28.2,
-      "end": 30.85,
+      "start": 37.3,
+      "end": 41.5,
       "speaker": "Grand Admiral Cassian",
       "portrait": "CassianUnleashed",
       "text": "Let's see what the Emperor's lightning is good for!"
     },
     {
-      "start": 38.2,
-      "end": 39.7,
+      "start": 45.65,
+      "end": 47.65,
       "speaker": "Grand Admiral Cassian",
       "portrait": "CassianUnleashed",
       "text": "Now, guard up!"

@@ -605,6 +605,15 @@
       "gain_db": -24
     },
     {
+      "file": "audio/leviathan_of_the_upper_winds_base_loop.wav",
+      "at": 4.0,
+      "start": 30.647,
+      "gain_db": -18,
+      "seconds": 17.0,
+      "fade_in": 0.8,
+      "fade_out": 0.4
+    },
+    {
       "file": "audio/ChainTaut.wav",
       "at": 8.6,
       "gain_db": -20
@@ -626,11 +635,6 @@
       "gain_db": 5
     },
     {
-      "file": "audio/BodyFall.wav",
-      "at": 21.5,
-      "gain_db": -13
-    },
-    {
       "file": "audio/leviathan_of_the_upper_winds_base_loop.wav",
       "at": 21.0,
       "gain_db": -7,
@@ -639,14 +643,34 @@
       "fade_out": 0.4
     },
     {
+      "file": "audio/BodyFall.wav",
+      "at": 21.5,
+      "gain_db": -13
+    },
+    {
       "file": "audio/clash.wav",
       "at": 22.42,
+      "gain_db": 3
+    },
+    {
+      "file": "audio/clash.wav",
+      "at": 23.29,
       "gain_db": 3
     },
     {
       "file": "audio/RicochetPing.wav",
       "at": 23.9,
       "gain_db": -11
+    },
+    {
+      "file": "audio/clash.wav",
+      "at": 24.83,
+      "gain_db": 3
+    },
+    {
+      "file": "audio/clash.wav",
+      "at": 25.58,
+      "gain_db": 3
     },
     {
       "file": "audio/leviathan_of_the_upper_winds_base_loop.wav",
